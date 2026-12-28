@@ -1,0 +1,872 @@
+{
+  "cases": [
+    {
+      "name": "valid glutes-back 3 days with machines, dumbbells and mats",
+      "inputs": {"focusAreas": ["GLUTES", "BACK"], "injuries": ["LOWER_BACK_PAIN"], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": 12, "hasMats": true, "hasBench": true, "hasBands": false}, "machineExerciseIds": ["lat_pulldown", "hip_abduction_machine"]},
+      "plan": { "days": [
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": []
+    },
+    {
+      "name": "valid upper-muscle 3 days with machines",
+      "inputs": {"focusAreas": ["CHEST", "SHOULDERS"], "injuries": [], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": 20, "hasMats": true, "hasBench": true, "hasBands": false}, "machineExerciseIds": ["chest_press_machine", "shoulder_press_machine"]},
+      "plan": { "days": [
+        { "warmup": ["treadmill_walk_5min", "cat_cow", "bodyweight_squat"],
+          "exercises": [
+            {"exerciseId": "chest_press_machine", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "shoulder_press_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dumbbell_lateral_raise", "sets": 3, "reps": "10-12", "restSec": 60},
+            {"exerciseId": "reverse_lunge", "sets": 3, "reps": "8-10/side", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45}
+          ] },
+        { "warmup": ["treadmill_walk_5min", "cat_cow", "bodyweight_squat"],
+          "exercises": [
+            {"exerciseId": "chest_press_machine", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "shoulder_press_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dumbbell_lateral_raise", "sets": 3, "reps": "10-12", "restSec": 60},
+            {"exerciseId": "reverse_lunge", "sets": 3, "reps": "8-10/side", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45}
+          ] },
+        { "warmup": ["treadmill_walk_5min", "cat_cow", "bodyweight_squat"],
+          "exercises": [
+            {"exerciseId": "chest_press_machine", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "shoulder_press_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dumbbell_lateral_raise", "sets": 3, "reps": "10-12", "restSec": 60},
+            {"exerciseId": "reverse_lunge", "sets": 3, "reps": "8-10/side", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": []
+    },
+    {
+      "name": "valid general 2 days without dumbbells",
+      "inputs": {"focusAreas": ["LEGS", "CORE"], "injuries": [], "trainingDays": 2, "availableEquipment": {"dumbbellsMaxKg": null, "hasMats": true, "hasBench": false, "hasBands": false}, "machineExerciseIds": []},
+      "plan": { "days": [
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "bodyweight_squat", "sets": 3, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "glute_bridge", "sets": 3, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "incline_push_up", "sets": 3, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "reverse_lunge", "sets": 2, "reps": "8-10/side", "restSec": 60}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "bodyweight_squat", "sets": 3, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "glute_bridge", "sets": 3, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "incline_push_up", "sets": 3, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "reverse_lunge", "sets": 2, "reps": "8-10/side", "restSec": 60}
+          ] }
+      ] },
+      "expectedErrors": []
+    },
+    {
+      "name": "valid general 2 days with unanswered equipment questions",
+      "inputs": {"focusAreas": ["LEGS", "CORE"], "injuries": [], "trainingDays": 2, "availableEquipment": null, "machineExerciseIds": []},
+      "plan": { "days": [
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "bodyweight_squat", "sets": 3, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "glute_bridge", "sets": 3, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "incline_push_up", "sets": 3, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "reverse_lunge", "sets": 2, "reps": "8-10/side", "restSec": 60}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "bodyweight_squat", "sets": 3, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "glute_bridge", "sets": 3, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "incline_push_up", "sets": 3, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "reverse_lunge", "sets": 2, "reps": "8-10/side", "restSec": 60}
+          ] }
+      ] },
+      "expectedErrors": []
+    },
+    {
+      "name": "valid upper-muscle without equipment or bands, neck pain rules out the prone Y raise, shoulders exempt from priority",
+      "inputs": {"focusAreas": ["CHEST", "SHOULDERS"], "injuries": ["NECK_PAIN"], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": null, "hasMats": true, "hasBench": false, "hasBands": false}, "machineExerciseIds": []},
+      "plan": { "days": [
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "incline_push_up", "sets": 5, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "bodyweight_squat", "sets": 2, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "glute_bridge", "sets": 2, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "dead_bug", "sets": 2, "reps": "8-10/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "incline_push_up", "sets": 5, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "bodyweight_squat", "sets": 2, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "glute_bridge", "sets": 2, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "dead_bug", "sets": 2, "reps": "8-10/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "incline_push_up", "sets": 5, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "bodyweight_squat", "sets": 2, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "glute_bridge", "sets": 2, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "dead_bug", "sets": 2, "reps": "8-10/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": []
+    },
+    {
+      "name": "upper-muscle shoulders usable through a confirmed machine but without volume",
+      "inputs": {"focusAreas": ["CHEST", "SHOULDERS"], "injuries": [], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": null, "hasMats": true, "hasBench": false, "hasBands": false}, "machineExerciseIds": ["shoulder_press_machine"]},
+      "plan": { "days": [
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "incline_push_up", "sets": 5, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "bodyweight_squat", "sets": 2, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "glute_bridge", "sets": 2, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "dead_bug", "sets": 2, "reps": "8-10/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "incline_push_up", "sets": 5, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "bodyweight_squat", "sets": 2, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "glute_bridge", "sets": 2, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "dead_bug", "sets": 2, "reps": "8-10/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "incline_push_up", "sets": 5, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "bodyweight_squat", "sets": 2, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "glute_bridge", "sets": 2, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "dead_bug", "sets": 2, "reps": "8-10/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": ["weekly sets: SHOULDERS 0 < LEGS 6", "weekly sets: SHOULDERS 0 < GLUTES 12", "weekly sets: SHOULDERS 0 < CORE 6"]
+    },
+    {
+      "name": "upper-muscle shoulders usable through the prone Y raise on a mat but without volume",
+      "inputs": {"focusAreas": ["CHEST", "SHOULDERS"], "injuries": [], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": null, "hasMats": true, "hasBench": false, "hasBands": false}, "machineExerciseIds": []},
+      "plan": { "days": [
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "incline_push_up", "sets": 5, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "bodyweight_squat", "sets": 2, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "glute_bridge", "sets": 2, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "dead_bug", "sets": 2, "reps": "8-10/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "incline_push_up", "sets": 5, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "bodyweight_squat", "sets": 2, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "glute_bridge", "sets": 2, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "dead_bug", "sets": 2, "reps": "8-10/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "incline_push_up", "sets": 5, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "bodyweight_squat", "sets": 2, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "glute_bridge", "sets": 2, "reps": "8-12", "restSec": 60},
+            {"exerciseId": "dead_bug", "sets": 2, "reps": "8-10/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": ["weekly sets: SHOULDERS 0 < LEGS 6", "weekly sets: SHOULDERS 0 < GLUTES 12", "weekly sets: SHOULDERS 0 < CORE 6"]
+    },
+    {
+      "name": "wrong day count",
+      "inputs": {"focusAreas": ["GLUTES", "BACK"], "injuries": ["LOWER_BACK_PAIN"], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": 12, "hasMats": true, "hasBench": true, "hasBands": false}, "machineExerciseIds": ["lat_pulldown", "hip_abduction_machine"]},
+      "plan": { "days": [
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": ["plan has 2 days, profile has 3 training days"]
+    },
+    {
+      "name": "unknown exercise id",
+      "inputs": {"focusAreas": ["GLUTES", "BACK"], "injuries": ["LOWER_BACK_PAIN"], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": 12, "hasMats": true, "hasBench": true, "hasBands": false}, "machineExerciseIds": ["lat_pulldown", "hip_abduction_machine"]},
+      "plan": { "days": [
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45},
+            {"exerciseId": "flying_kick", "sets": 2, "reps": "10-12", "restSec": 60}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": ["day 1: unknown exercise flying_kick"]
+    },
+    {
+      "name": "machine exercise without that machine confirmed",
+      "inputs": {"focusAreas": ["GLUTES", "BACK"], "injuries": ["LOWER_BACK_PAIN"], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": 12, "hasMats": true, "hasBench": true, "hasBands": false}, "machineExerciseIds": ["lat_pulldown", "hip_abduction_machine"]},
+      "plan": { "days": [
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "seated_row_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": ["day 1: seated_row_machine needs equipment the gym lacks"]
+    },
+    {
+      "name": "exercise in avoidIf of an injury",
+      "inputs": {"focusAreas": ["GLUTES", "BACK"], "injuries": ["LOWER_BACK_PAIN"], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": 12, "hasMats": true, "hasBench": true, "hasBands": false}, "machineExerciseIds": ["lat_pulldown", "hip_abduction_machine", "back_extension"]},
+      "plan": { "days": [
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "back_extension", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": ["day 1: back_extension is unsafe with LOWER_BACK_PAIN"]
+    },
+    {
+      "name": "warm-up without cardio first",
+      "inputs": {"focusAreas": ["GLUTES", "BACK"], "injuries": ["LOWER_BACK_PAIN"], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": 12, "hasMats": true, "hasBench": true, "hasBands": false}, "machineExerciseIds": ["lat_pulldown", "hip_abduction_machine"]},
+      "plan": { "days": [
+        { "warmup": ["cat_cow", "glute_bridge", "bike_5min"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": ["day 1: warm-up must be 1 warm-up cardio then 2 activation moves"]
+    },
+    {
+      "name": "warm-up repeating an id",
+      "inputs": {"focusAreas": ["GLUTES", "BACK"], "injuries": ["LOWER_BACK_PAIN"], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": 12, "hasMats": true, "hasBench": true, "hasBands": false}, "machineExerciseIds": ["lat_pulldown", "hip_abduction_machine"]},
+      "plan": { "days": [
+        { "warmup": ["bike_5min", "glute_bridge", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": ["day 1: warm-up repeats glute_bridge"]
+    },
+    {
+      "name": "warm-up only exercise as a working exercise",
+      "inputs": {"focusAreas": ["GLUTES", "BACK"], "injuries": ["LOWER_BACK_PAIN"], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": 12, "hasMats": true, "hasBench": true, "hasBands": false}, "machineExerciseIds": ["lat_pulldown", "hip_abduction_machine"]},
+      "plan": { "days": [
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45},
+            {"exerciseId": "bike_5min", "sets": 1, "reps": "5min", "restSec": 60}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": ["day 1: bike_5min is warm-up only"]
+    },
+    {
+      "name": "finisher walk as a working exercise",
+      "inputs": {"focusAreas": ["GLUTES", "BACK"], "injuries": ["LOWER_BACK_PAIN"], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": 12, "hasMats": true, "hasBench": true, "hasBands": false}, "machineExerciseIds": ["lat_pulldown", "hip_abduction_machine"]},
+      "plan": { "days": [
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45},
+            {"exerciseId": "incline_treadmill_walk", "sets": 1, "reps": "20-30s", "restSec": 60}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": ["day 1: incline_treadmill_walk is finisher only"]
+    },
+    {
+      "name": "sets 6",
+      "inputs": {"focusAreas": ["GLUTES", "BACK"], "injuries": ["LOWER_BACK_PAIN"], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": 12, "hasMats": true, "hasBench": true, "hasBands": false}, "machineExerciseIds": ["lat_pulldown", "hip_abduction_machine"]},
+      "plan": { "days": [
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 6, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": ["day 1: dumbbell_hip_thrust has 6 sets (1-5)"]
+    },
+    {
+      "name": "reps 8-12 on a reps-per-side exercise",
+      "inputs": {"focusAreas": ["GLUTES", "BACK"], "injuries": ["LOWER_BACK_PAIN"], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": 12, "hasMats": true, "hasBench": true, "hasBands": false}, "machineExerciseIds": ["lat_pulldown", "hip_abduction_machine"]},
+      "plan": { "days": [
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-12", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": ["day 1: dead_bug reps \"8-12\" do not fit REPS_PER_SIDE"]
+    },
+    {
+      "name": "21 working sets",
+      "inputs": {"focusAreas": ["GLUTES", "BACK"], "injuries": ["LOWER_BACK_PAIN"], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": 12, "hasMats": true, "hasBench": true, "hasBands": false}, "machineExerciseIds": ["lat_pulldown", "hip_abduction_machine"]},
+      "plan": { "days": [
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45},
+            {"exerciseId": "dumbbell_curl", "sets": 5, "reps": "10-12", "restSec": 60}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": ["day 1: 21 working sets (max 20)"]
+    },
+    {
+      "name": "8 working sets",
+      "inputs": {"focusAreas": ["GLUTES", "BACK"], "injuries": ["LOWER_BACK_PAIN"], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": 12, "hasMats": true, "hasBench": true, "hasBands": false}, "machineExerciseIds": ["lat_pulldown", "hip_abduction_machine"]},
+      "plan": { "days": [
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 2, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 2, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 2, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 2, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": ["day 1: 8 working sets (min 9)"]
+    },
+    {
+      "name": "glutes-back with 1 MAT exercise",
+      "inputs": {"focusAreas": ["GLUTES", "BACK"], "injuries": ["LOWER_BACK_PAIN"], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": 12, "hasMats": true, "hasBench": true, "hasBands": false}, "machineExerciseIds": ["lat_pulldown", "hip_abduction_machine"]},
+      "plan": { "days": [
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "dumbbell_curl", "sets": 3, "reps": "10-12", "restSec": 60}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": ["day 1: 1 MAT exercises (min 2)"]
+    },
+    {
+      "name": "glutes-back with more than half MACHINE/CABLE",
+      "inputs": {"focusAreas": ["GLUTES", "BACK"], "injuries": ["LOWER_BACK_PAIN"], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": 12, "hasMats": true, "hasBench": true, "hasBands": false}, "machineExerciseIds": ["lat_pulldown", "hip_abduction_machine", "seated_row_machine", "glute_kickback_machine"]},
+      "plan": { "days": [
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 2, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 2, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 2, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "seated_row_machine", "sets": 2, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "glute_kickback_machine", "sets": 2, "reps": "10-12/side", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 2, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 2, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": ["day 1: 4 of 7 exercises on MACHINE/CABLE (max half)"]
+    },
+    {
+      "name": "upper-muscle without a floor core exercise",
+      "inputs": {"focusAreas": ["CHEST", "SHOULDERS"], "injuries": [], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": 20, "hasMats": true, "hasBench": true, "hasBands": false}, "machineExerciseIds": ["chest_press_machine", "shoulder_press_machine"]},
+      "plan": { "days": [
+        { "warmup": ["treadmill_walk_5min", "cat_cow", "bodyweight_squat"],
+          "exercises": [
+            {"exerciseId": "chest_press_machine", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "shoulder_press_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dumbbell_lateral_raise", "sets": 3, "reps": "10-12", "restSec": 60},
+            {"exerciseId": "reverse_lunge", "sets": 3, "reps": "8-10/side", "restSec": 90},
+            {"exerciseId": "dumbbell_curl", "sets": 3, "reps": "10-12", "restSec": 60}
+          ] },
+        { "warmup": ["treadmill_walk_5min", "cat_cow", "bodyweight_squat"],
+          "exercises": [
+            {"exerciseId": "chest_press_machine", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "shoulder_press_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dumbbell_lateral_raise", "sets": 3, "reps": "10-12", "restSec": 60},
+            {"exerciseId": "reverse_lunge", "sets": 3, "reps": "8-10/side", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45}
+          ] },
+        { "warmup": ["treadmill_walk_5min", "cat_cow", "bodyweight_squat"],
+          "exercises": [
+            {"exerciseId": "chest_press_machine", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "shoulder_press_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dumbbell_lateral_raise", "sets": 3, "reps": "10-12", "restSec": 60},
+            {"exerciseId": "reverse_lunge", "sets": 3, "reps": "8-10/side", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": ["day 1: no MAT/BODYWEIGHT core exercise"]
+    },
+    {
+      "name": "priority volume: chest below legs for upper-muscle",
+      "inputs": {"focusAreas": ["CHEST", "SHOULDERS"], "injuries": [], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": 20, "hasMats": true, "hasBench": true, "hasBands": false}, "machineExerciseIds": ["chest_press_machine", "shoulder_press_machine", "seated_leg_curl", "hip_adduction_machine"]},
+      "plan": { "days": [
+        { "warmup": ["treadmill_walk_5min", "cat_cow", "bodyweight_squat"],
+          "exercises": [
+            {"exerciseId": "chest_press_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "shoulder_press_machine", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dumbbell_lateral_raise", "sets": 2, "reps": "10-12", "restSec": 60},
+            {"exerciseId": "seated_leg_curl", "sets": 2, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_adduction_machine", "sets": 2, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45}
+          ] },
+        { "warmup": ["treadmill_walk_5min", "cat_cow", "bodyweight_squat"],
+          "exercises": [
+            {"exerciseId": "chest_press_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "shoulder_press_machine", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dumbbell_lateral_raise", "sets": 2, "reps": "10-12", "restSec": 60},
+            {"exerciseId": "seated_leg_curl", "sets": 2, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_adduction_machine", "sets": 2, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45}
+          ] },
+        { "warmup": ["treadmill_walk_5min", "cat_cow", "bodyweight_squat"],
+          "exercises": [
+            {"exerciseId": "chest_press_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "shoulder_press_machine", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dumbbell_lateral_raise", "sets": 2, "reps": "10-12", "restSec": 60},
+            {"exerciseId": "seated_leg_curl", "sets": 2, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_adduction_machine", "sets": 2, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": ["weekly sets: CHEST 9 < LEGS 12"]
+    },
+    {
+      "name": "an exercise appearing twice in a day",
+      "inputs": {"focusAreas": ["GLUTES", "BACK"], "injuries": ["LOWER_BACK_PAIN"], "trainingDays": 3, "availableEquipment": {"dumbbellsMaxKg": 12, "hasMats": true, "hasBench": true, "hasBands": false}, "machineExerciseIds": ["lat_pulldown", "hip_abduction_machine"]},
+      "plan": { "days": [
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45},
+            {"exerciseId": "dead_bug", "sets": 2, "reps": "8-10/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] },
+        { "warmup": ["bike_5min", "cat_cow", "glute_bridge"],
+          "exercises": [
+            {"exerciseId": "dumbbell_hip_thrust", "sets": 4, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "lat_pulldown", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "hip_abduction_machine", "sets": 3, "reps": "8-12", "restSec": 90},
+            {"exerciseId": "dead_bug", "sets": 3, "reps": "8-10/side", "restSec": 45},
+            {"exerciseId": "clamshell", "sets": 3, "reps": "12-15/side", "restSec": 45}
+          ] }
+      ] },
+      "expectedErrors": ["day 1: dead_bug appears twice"]
+    },
+    {
+      "name": "rest outside 15-300 seconds",
+      "inputs": {
+        "focusAreas": [
+          "GLUTES",
+          "BACK"
+        ],
+        "injuries": [
+          "LOWER_BACK_PAIN"
+        ],
+        "trainingDays": 3,
+        "availableEquipment": {
+          "dumbbellsMaxKg": 12,
+          "hasMats": true,
+          "hasBench": true,
+          "hasBands": false
+        },
+        "machineExerciseIds": [
+          "lat_pulldown",
+          "hip_abduction_machine"
+        ]
+      },
+      "plan": {
+        "days": [
+          {
+            "warmup": [
+              "bike_5min",
+              "cat_cow",
+              "glute_bridge"
+            ],
+            "exercises": [
+              {
+                "exerciseId": "dumbbell_hip_thrust",
+                "sets": 4,
+                "reps": "8-12",
+                "restSec": 90
+              },
+              {
+                "exerciseId": "lat_pulldown",
+                "sets": 3,
+                "reps": "8-12",
+                "restSec": 400
+              },
+              {
+                "exerciseId": "hip_abduction_machine",
+                "sets": 3,
+                "reps": "8-12",
+                "restSec": 90
+              },
+              {
+                "exerciseId": "dead_bug",
+                "sets": 3,
+                "reps": "8-10/side",
+                "restSec": 10
+              },
+              {
+                "exerciseId": "clamshell",
+                "sets": 3,
+                "reps": "12-15/side",
+                "restSec": 45
+              }
+            ]
+          },
+          {
+            "warmup": [
+              "bike_5min",
+              "cat_cow",
+              "glute_bridge"
+            ],
+            "exercises": [
+              {
+                "exerciseId": "dumbbell_hip_thrust",
+                "sets": 4,
+                "reps": "8-12",
+                "restSec": 90
+              },
+              {
+                "exerciseId": "lat_pulldown",
+                "sets": 3,
+                "reps": "8-12",
+                "restSec": 90
+              },
+              {
+                "exerciseId": "hip_abduction_machine",
+                "sets": 3,
+                "reps": "8-12",
+                "restSec": 90
+              },
+              {
+                "exerciseId": "dead_bug",
+                "sets": 3,
+                "reps": "8-10/side",
+                "restSec": 45
+              },
+              {
+                "exerciseId": "clamshell",
+                "sets": 3,
+                "reps": "12-15/side",
+                "restSec": 45
+              }
+            ]
+          },
+          {
+            "warmup": [
+              "bike_5min",
+              "cat_cow",
+              "glute_bridge"
+            ],
+            "exercises": [
+              {
+                "exerciseId": "dumbbell_hip_thrust",
+                "sets": 4,
+                "reps": "8-12",
+                "restSec": 90
+              },
+              {
+                "exerciseId": "lat_pulldown",
+                "sets": 3,
+                "reps": "8-12",
+                "restSec": 90
+              },
+              {
+                "exerciseId": "hip_abduction_machine",
+                "sets": 3,
+                "reps": "8-12",
+                "restSec": 90
+              },
+              {
+                "exerciseId": "dead_bug",
+                "sets": 3,
+                "reps": "8-10/side",
+                "restSec": 45
+              },
+              {
+                "exerciseId": "clamshell",
+                "sets": 3,
+                "reps": "12-15/side",
+                "restSec": 45
+              }
+            ]
+          }
+        ]
+      },
+      "expectedErrors": [
+        "day 1: dead_bug rest 10s (15-300)",
+        "day 1: lat_pulldown rest 400s (15-300)"
+      ]
+    }
+  ]
+}

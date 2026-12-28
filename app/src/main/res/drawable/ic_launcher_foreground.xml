@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Simple dumbbell: bar plus two weight plates on each side -->
+    <path
+        android:fillColor="#C8F53C"
+        android:pathData="M38,51h32v6h-32z" />
+    <path
+        android:fillColor="#C8F53C"
+        android:pathData="M30,40h6v28h-6z" />
+    <path
+        android:fillColor="#C8F53C"
+        android:pathData="M72,40h6v28h-6z" />
+    <path
+        android:fillColor="#C8F53C"
+        android:pathData="M24,45h4v18h-4z" />
+    <path
+        android:fillColor="#C8F53C"
+        android:pathData="M80,45h4v18h-4z" />
+</vector>

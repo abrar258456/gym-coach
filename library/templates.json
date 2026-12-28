@@ -1,0 +1,535 @@
+{
+  "templatesVersion": 6,
+  "templates": [
+    {
+      "archetype": "GLUTES_BACK",
+      "days": 3,
+      "toStage": 1,
+      "warmupCardio": ["bike_5min", "elliptical_5min", "treadmill_walk_5min", "march_in_place_5min"],
+      "warmupActivation": ["cat_cow", "glute_bridge", "dead_bug"],
+      "plan": [
+        {
+          "name": "Full body A",
+          "nameKey": "full_body_a",
+          "slots": [
+            { "candidates": ["dumbbell_hip_thrust", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["leg_press", "hip_abduction_machine", "goblet_squat", "bodyweight_squat", "chair_squat", "glute_bridge"], "sets": 3, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["seated_row_machine", "lat_pulldown", "seated_cable_row", "one_arm_dumbbell_row", "band_row", "bird_dog", "dead_bug"], "sets": 3, "reps": "8-12/side", "restSec": 90 },
+            { "candidates": ["dumbbell_lateral_raise", "dumbbell_curl", "band_lateral_raise", "band_biceps_curl"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["dead_bug", "bird_dog"], "sets": 3, "reps": "8-10/side", "restSec": 45, "optional": true },
+            { "candidates": ["glute_kickback_machine", "cable_glute_kickback", "fire_hydrant", "clamshell"], "sets": 2, "reps": "12-15/side", "restSec": 45, "optional": true }
+          ]
+        },
+        {
+          "name": "Full body B",
+          "nameKey": "full_body_b",
+          "slots": [
+            { "candidates": ["reverse_lunge", "chair_squat", "clamshell"], "sets": 3, "reps": "8-10/side", "restSec": 90 },
+            { "candidates": ["dumbbell_hip_thrust", "glute_bridge"], "sets": 3, "reps": "10-12", "restSec": 90, "main": true },
+            { "candidates": ["seated_row_machine", "lat_pulldown", "seated_cable_row", "one_arm_dumbbell_row", "band_row", "bird_dog", "dead_bug"], "sets": 4, "reps": "8-12/side", "restSec": 90 },
+            { "candidates": ["dumbbell_curl", "dumbbell_lateral_raise", "band_biceps_curl", "band_lateral_raise"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["bird_dog", "dead_bug"], "sets": 3, "reps": "8-10/side", "restSec": 45, "optional": true },
+            { "candidates": ["glute_kickback_machine", "cable_glute_kickback", "donkey_kick", "clamshell"], "sets": 3, "reps": "12-15/side", "restSec": 45, "optional": true }
+          ]
+        },
+        {
+          "name": "Full body C",
+          "nameKey": "full_body_c",
+          "slots": [
+            { "candidates": ["dumbbell_hip_thrust", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["step_up", "reverse_lunge", "chair_squat", "clamshell"], "sets": 3, "reps": "8-10/side", "restSec": 90, "optional": true },
+            { "candidates": ["seated_row_machine", "lat_pulldown", "seated_cable_row", "one_arm_dumbbell_row", "band_row", "bird_dog", "dead_bug"], "sets": 3, "reps": "8-12/side", "restSec": 90 },
+            { "candidates": ["dumbbell_lateral_raise", "dumbbell_curl", "band_lateral_raise", "band_biceps_curl"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["dead_bug", "bird_dog"], "sets": 3, "reps": "8-10/side", "restSec": 45, "optional": true },
+            { "candidates": ["glute_kickback_machine", "cable_glute_kickback", "clamshell", "fire_hydrant"], "sets": 2, "reps": "12-15/side", "restSec": 45, "optional": true }
+          ]
+        }
+      ]
+    },
+    {
+      "archetype": "GLUTES_BACK",
+      "days": 2,
+      "warmupCardio": ["bike_5min", "elliptical_5min", "treadmill_walk_5min", "march_in_place_5min"],
+      "warmupActivation": ["cat_cow", "glute_bridge", "dead_bug"],
+      "plan": [
+        {
+          "name": "Full body A",
+          "nameKey": "full_body_a",
+          "slots": [
+            { "candidates": ["dumbbell_hip_thrust", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["leg_press", "hip_abduction_machine", "goblet_squat", "bodyweight_squat", "chair_squat", "glute_bridge"], "sets": 3, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["seated_row_machine", "lat_pulldown", "seated_cable_row", "one_arm_dumbbell_row", "band_row", "bird_dog", "dead_bug"], "sets": 4, "reps": "8-12/side", "restSec": 90, "rotations": [["lat_pulldown", "seated_row_machine", "seated_cable_row", "one_arm_dumbbell_row", "band_row", "bird_dog", "dead_bug"]] },
+            { "candidates": ["dumbbell_lateral_raise", "dumbbell_curl", "band_lateral_raise", "band_biceps_curl"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["dead_bug", "bird_dog"], "sets": 3, "reps": "8-10/side", "restSec": 45, "optional": true },
+            { "candidates": ["glute_kickback_machine", "cable_glute_kickback", "fire_hydrant", "clamshell"], "sets": 3, "reps": "12-15/side", "restSec": 45, "optional": true, "rotations": [["cable_glute_kickback", "glute_kickback_machine", "donkey_kick", "fire_hydrant", "clamshell"]] }
+          ]
+        },
+        {
+          "name": "Full body B",
+          "nameKey": "full_body_b",
+          "slots": [
+            { "candidates": ["reverse_lunge", "chair_squat", "clamshell"], "sets": 3, "reps": "8-10/side", "restSec": 90 },
+            { "candidates": ["dumbbell_hip_thrust", "glute_bridge"], "sets": 4, "reps": "10-12", "restSec": 90, "main": true },
+            { "candidates": ["seated_row_machine", "lat_pulldown", "seated_cable_row", "one_arm_dumbbell_row", "band_row", "bird_dog", "dead_bug"], "sets": 4, "reps": "8-12/side", "restSec": 90, "rotations": [["lat_pulldown", "seated_row_machine", "seated_cable_row", "one_arm_dumbbell_row", "band_row", "bird_dog", "dead_bug"]] },
+            { "candidates": ["dumbbell_curl", "dumbbell_lateral_raise", "band_biceps_curl", "band_lateral_raise"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["bird_dog", "dead_bug"], "sets": 3, "reps": "8-10/side", "restSec": 45, "optional": true },
+            { "candidates": ["glute_kickback_machine", "cable_glute_kickback", "donkey_kick", "clamshell"], "sets": 2, "reps": "12-15/side", "restSec": 45, "optional": true, "rotations": [["cable_glute_kickback", "glute_kickback_machine", "donkey_kick", "fire_hydrant", "clamshell"]] }
+          ]
+        }
+      ]
+    },
+    {
+      "archetype": "UPPER_MUSCLE",
+      "days": 3,
+      "warmupCardio": ["treadmill_walk_5min", "bike_5min", "elliptical_5min", "march_in_place_5min"],
+      "warmupActivation": ["cat_cow", "bodyweight_squat", "glute_bridge", "dead_bug"],
+      "plan": [
+        {
+          "name": "Full body A",
+          "nameKey": "full_body_a",
+          "slots": [
+            { "candidates": ["chest_press_machine", "dumbbell_bench_press", "band_chest_press", "incline_push_up", "knee_push_up", "dumbbell_lateral_raise", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["leg_press", "reverse_lunge", "chair_squat", "clamshell"], "sets": 3, "reps": "8-10/side", "restSec": 90 },
+            { "candidates": ["seated_row_machine", "lat_pulldown", "seated_cable_row", "one_arm_dumbbell_row", "band_pull_apart", "band_row"], "sets": 3, "reps": "8-12/side", "restSec": 90, "optional": true, "rotations": [["seated_cable_row", "seated_row_machine", "lat_pulldown", "one_arm_dumbbell_row", "band_pull_apart", "band_row"]] },
+            { "candidates": ["shoulder_press_machine", "seated_dumbbell_shoulder_press", "band_lateral_raise"], "sets": 3, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["cable_lateral_raise", "dumbbell_lateral_raise", "band_lateral_raise", "dumbbell_curl", "band_biceps_curl", "bodyweight_squat", "glute_bridge"], "sets": 3, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["dead_bug", "bird_dog", "clamshell"], "sets": 2, "reps": "8-10/side", "restSec": 45 }
+          ]
+        },
+        {
+          "name": "Full body B",
+          "nameKey": "full_body_b",
+          "slots": [
+            { "candidates": ["incline_dumbbell_press", "chest_press_machine", "band_chest_press", "incline_push_up", "knee_push_up", "dumbbell_lateral_raise", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["leg_press", "step_up", "reverse_lunge", "chair_squat", "clamshell"], "sets": 3, "reps": "8-10/side", "restSec": 90 },
+            { "candidates": ["seated_row_machine", "lat_pulldown", "seated_cable_row", "one_arm_dumbbell_row", "band_pull_apart", "band_row"], "sets": 3, "reps": "8-12/side", "restSec": 90, "optional": true, "rotations": [["seated_cable_row", "seated_row_machine", "lat_pulldown", "one_arm_dumbbell_row", "band_pull_apart", "band_row"]] },
+            { "candidates": ["bird_dog", "clamshell"], "sets": 2, "reps": "8-10/side", "restSec": 45, "optional": true },
+            { "candidates": ["cable_lateral_raise", "dumbbell_lateral_raise", "band_lateral_raise", "dumbbell_curl", "band_biceps_curl"], "sets": 4, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["dead_bug", "bird_dog"], "sets": 2, "reps": "8-10/side", "restSec": 45 }
+          ]
+        },
+        {
+          "name": "Full body C",
+          "nameKey": "full_body_c",
+          "slots": [
+            { "candidates": ["chest_press_machine", "dumbbell_bench_press", "band_chest_press", "incline_push_up", "knee_push_up", "dumbbell_lateral_raise", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["leg_press", "reverse_lunge", "chair_squat", "clamshell"], "sets": 3, "reps": "8-10/side", "restSec": 90 },
+            { "candidates": ["seated_row_machine", "lat_pulldown", "seated_cable_row", "one_arm_dumbbell_row", "band_pull_apart", "band_row"], "sets": 3, "reps": "8-12/side", "restSec": 90, "optional": true, "rotations": [["seated_cable_row", "seated_row_machine", "lat_pulldown", "one_arm_dumbbell_row", "band_pull_apart", "band_row"]] },
+            { "candidates": ["shoulder_press_machine", "seated_dumbbell_shoulder_press", "dumbbell_lateral_raise", "dumbbell_curl", "band_lateral_raise", "band_biceps_curl"], "sets": 3, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["pec_deck", "cable_chest_fly", "incline_dumbbell_press", "band_chest_press", "incline_push_up", "knee_push_up"], "sets": 2, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["bird_dog", "dead_bug"], "sets": 2, "reps": "8-10/side", "restSec": 45 },
+            { "candidates": ["plank", "wall_sit"], "sets": 2, "reps": "20-30s", "restSec": 45, "optional": true }
+          ]
+        }
+      ]
+    },
+    {
+      "archetype": "UPPER_MUSCLE",
+      "days": 2,
+      "warmupCardio": ["treadmill_walk_5min", "bike_5min", "elliptical_5min", "march_in_place_5min"],
+      "warmupActivation": ["cat_cow", "bodyweight_squat", "glute_bridge", "dead_bug"],
+      "plan": [
+        {
+          "name": "Full body A",
+          "nameKey": "full_body_a",
+          "slots": [
+            { "candidates": ["chest_press_machine", "dumbbell_bench_press", "band_chest_press", "incline_push_up", "knee_push_up", "dumbbell_lateral_raise", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["leg_press", "reverse_lunge", "chair_squat", "clamshell"], "sets": 3, "reps": "8-10/side", "restSec": 90 },
+            { "candidates": ["seated_row_machine", "lat_pulldown", "seated_cable_row", "one_arm_dumbbell_row", "band_pull_apart", "band_row"], "sets": 3, "reps": "8-12/side", "restSec": 90, "optional": true, "rotations": [["seated_cable_row", "seated_row_machine", "lat_pulldown", "one_arm_dumbbell_row", "band_pull_apart", "band_row"]] },
+            { "candidates": ["shoulder_press_machine", "seated_dumbbell_shoulder_press", "band_lateral_raise", "glute_bridge", "bodyweight_squat"], "sets": 2, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["cable_lateral_raise", "dumbbell_lateral_raise", "band_lateral_raise", "dumbbell_curl", "band_biceps_curl", "glute_bridge"], "sets": 4, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["bird_dog", "dead_bug", "clamshell"], "sets": 2, "reps": "8-10/side", "restSec": 45 }
+          ]
+        },
+        {
+          "name": "Full body B",
+          "nameKey": "full_body_b",
+          "slots": [
+            { "candidates": ["incline_dumbbell_press", "chest_press_machine", "band_chest_press", "incline_push_up", "knee_push_up", "dumbbell_lateral_raise", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["leg_press", "step_up", "reverse_lunge", "chair_squat", "clamshell"], "sets": 3, "reps": "8-10/side", "restSec": 90 },
+            { "candidates": ["seated_row_machine", "lat_pulldown", "seated_cable_row", "one_arm_dumbbell_row", "band_pull_apart", "band_row"], "sets": 3, "reps": "8-12/side", "restSec": 90, "optional": true, "rotations": [["seated_cable_row", "seated_row_machine", "lat_pulldown", "one_arm_dumbbell_row", "band_pull_apart", "band_row"]] },
+            { "candidates": ["cable_lateral_raise", "dumbbell_lateral_raise", "band_lateral_raise", "dumbbell_curl", "band_biceps_curl"], "sets": 4, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["dead_bug", "bird_dog", "clamshell"], "sets": 2, "reps": "8-10/side", "restSec": 45 },
+            { "candidates": ["plank", "wall_sit"], "sets": 2, "reps": "20-30s", "restSec": 45, "optional": true }
+          ]
+        }
+      ]
+    },
+    {
+      "archetype": "GENERAL",
+      "days": 3,
+      "warmupCardio": ["bike_5min", "treadmill_walk_5min", "elliptical_5min", "march_in_place_5min"],
+      "warmupActivation": ["cat_cow", "bodyweight_squat", "glute_bridge", "dead_bug"],
+      "plan": [
+        {
+          "name": "Full body A",
+          "nameKey": "full_body_a",
+          "slots": [
+            { "candidates": ["leg_press", "goblet_squat", "bodyweight_squat", "chair_squat", "glute_bridge"], "sets": 3, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["chest_press_machine", "dumbbell_bench_press", "band_chest_press", "incline_push_up", "knee_push_up"], "sets": 3, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["seated_row_machine", "lat_pulldown", "one_arm_dumbbell_row", "band_row", "bird_dog", "reverse_lunge"], "sets": 3, "reps": "8-12/side", "restSec": 90, "optional": true, "rotations": [["lat_pulldown", "seated_row_machine", "one_arm_dumbbell_row", "band_row", "bird_dog", "reverse_lunge"]] },
+            { "candidates": ["dumbbell_lateral_raise", "dumbbell_curl", "band_lateral_raise", "band_biceps_curl"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["clamshell"], "sets": 3, "reps": "12-15/side", "restSec": 45 },
+            { "candidates": ["dead_bug", "bird_dog"], "sets": 3, "reps": "8-10/side", "restSec": 45 }
+          ]
+        },
+        {
+          "name": "Full body B",
+          "nameKey": "full_body_b",
+          "slots": [
+            { "candidates": ["reverse_lunge", "chair_squat", "clamshell"], "sets": 3, "reps": "8-10/side", "restSec": 90 },
+            { "candidates": ["incline_dumbbell_press", "band_chest_press", "incline_push_up", "knee_push_up"], "sets": 3, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["seated_row_machine", "lat_pulldown", "one_arm_dumbbell_row", "band_row", "bird_dog", "clamshell"], "sets": 3, "reps": "8-12/side", "restSec": 90, "optional": true, "rotations": [["lat_pulldown", "seated_row_machine", "one_arm_dumbbell_row", "band_row", "bird_dog", "clamshell"]] },
+            { "candidates": ["dumbbell_hip_thrust", "glute_bridge"], "sets": 3, "reps": "10-12", "restSec": 90, "main": true },
+            { "candidates": ["dumbbell_curl", "band_biceps_curl"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["dead_bug", "bird_dog"], "sets": 3, "reps": "8-10/side", "restSec": 45 }
+          ]
+        },
+        {
+          "name": "Full body C",
+          "nameKey": "full_body_c",
+          "slots": [
+            { "candidates": ["leg_press", "goblet_squat", "bodyweight_squat", "chair_squat", "glute_bridge"], "sets": 3, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["seated_dumbbell_shoulder_press", "dumbbell_lateral_raise", "dumbbell_curl", "band_lateral_raise", "band_biceps_curl"], "sets": 3, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["seated_row_machine", "lat_pulldown", "one_arm_dumbbell_row", "band_row", "bird_dog", "reverse_lunge"], "sets": 3, "reps": "8-12/side", "restSec": 90, "optional": true, "rotations": [["lat_pulldown", "seated_row_machine", "one_arm_dumbbell_row", "band_row", "bird_dog", "reverse_lunge"]] },
+            { "candidates": ["chest_press_machine", "dumbbell_bench_press", "band_chest_press", "incline_push_up", "knee_push_up"], "sets": 2, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["clamshell"], "sets": 3, "reps": "12-15/side", "restSec": 45 },
+            { "candidates": ["dead_bug", "bird_dog"], "sets": 3, "reps": "8-10/side", "restSec": 45 },
+            { "candidates": ["plank"], "sets": 2, "reps": "20-30s", "restSec": 45, "optional": true }
+          ]
+        }
+      ]
+    },
+    {
+      "archetype": "GENERAL",
+      "days": 2,
+      "warmupCardio": ["bike_5min", "treadmill_walk_5min", "elliptical_5min", "march_in_place_5min"],
+      "warmupActivation": ["cat_cow", "bodyweight_squat", "glute_bridge", "dead_bug"],
+      "plan": [
+        {
+          "name": "Full body A",
+          "nameKey": "full_body_a",
+          "slots": [
+            { "candidates": ["leg_press", "goblet_squat", "bodyweight_squat", "chair_squat", "glute_bridge"], "sets": 3, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["chest_press_machine", "dumbbell_bench_press", "band_chest_press", "incline_push_up", "knee_push_up"], "sets": 3, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["seated_row_machine", "lat_pulldown", "one_arm_dumbbell_row", "band_row", "bird_dog", "reverse_lunge"], "sets": 3, "reps": "8-12/side", "restSec": 90, "optional": true, "rotations": [["lat_pulldown", "seated_row_machine", "one_arm_dumbbell_row", "band_row", "bird_dog", "reverse_lunge"]] },
+            { "candidates": ["dumbbell_lateral_raise", "dumbbell_curl", "band_lateral_raise", "band_biceps_curl"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["clamshell"], "sets": 3, "reps": "12-15/side", "restSec": 45 },
+            { "candidates": ["dead_bug", "bird_dog"], "sets": 3, "reps": "8-10/side", "restSec": 45 },
+            { "candidates": ["plank"], "sets": 2, "reps": "20-30s", "restSec": 45, "optional": true }
+          ]
+        },
+        {
+          "name": "Full body B",
+          "nameKey": "full_body_b",
+          "slots": [
+            { "candidates": ["reverse_lunge", "chair_squat", "clamshell"], "sets": 3, "reps": "8-10/side", "restSec": 90 },
+            { "candidates": ["incline_dumbbell_press", "band_chest_press", "incline_push_up", "knee_push_up"], "sets": 3, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["seated_row_machine", "lat_pulldown", "one_arm_dumbbell_row", "band_row", "bird_dog", "clamshell"], "sets": 3, "reps": "8-12/side", "restSec": 90, "optional": true, "rotations": [["lat_pulldown", "seated_row_machine", "one_arm_dumbbell_row", "band_row", "bird_dog", "clamshell"]] },
+            { "candidates": ["dumbbell_hip_thrust", "glute_bridge"], "sets": 3, "reps": "10-12", "restSec": 90, "main": true },
+            { "candidates": ["dumbbell_curl", "band_biceps_curl"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["dead_bug", "bird_dog"], "sets": 3, "reps": "8-10/side", "restSec": 45 },
+            { "candidates": ["side_plank"], "sets": 2, "reps": "15-20s/side", "restSec": 45, "optional": true }
+          ]
+        }
+      ]
+    },
+    {
+      "archetype": "UPPER_MUSCLE",
+      "days": 4,
+      "fromStage": 2,
+      "warmupCardio": ["treadmill_walk_5min", "bike_5min", "elliptical_5min", "march_in_place_5min"],
+      "warmupActivation": ["cat_cow", "bodyweight_squat", "glute_bridge", "dead_bug"],
+      "plan": [
+        {
+          "name": "Upper A",
+          "nameKey": "upper_a",
+          "slots": [
+            { "candidates": ["chest_press_machine", "incline_chest_press_machine", "pec_deck", "cable_chest_fly", "dumbbell_bench_press", "band_chest_press", "incline_push_up", "knee_push_up", "dumbbell_lateral_raise", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["incline_chest_press_machine", "chest_press_machine", "pec_deck", "cable_chest_fly", "incline_dumbbell_press", "band_chest_press", "incline_push_up", "knee_push_up", "dumbbell_curl", "band_biceps_curl", "bodyweight_squat", "glute_bridge", "chair_squat"], "sets": 3, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["shoulder_press_machine", "cable_lateral_raise", "seated_dumbbell_shoulder_press", "dumbbell_lateral_raise", "band_lateral_raise"], "sets": 3, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["cable_lateral_raise", "shoulder_press_machine", "dumbbell_lateral_raise", "band_lateral_raise"], "sets": 3, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["chest_supported_row_machine", "seated_row_machine", "seated_cable_row", "one_arm_dumbbell_row", "band_pull_apart", "band_row"], "sets": 3, "reps": "8-12/side", "restSec": 90, "optional": true, "rotations": [["seated_row_machine", "chest_supported_row_machine", "seated_cable_row", "one_arm_dumbbell_row", "band_pull_apart", "band_row"]] },
+            { "candidates": ["triceps_pushdown", "overhead_dumbbell_triceps_extension"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true, "rotations": [["overhead_cable_triceps_extension", "triceps_pushdown", "overhead_dumbbell_triceps_extension"]] },
+            { "candidates": ["dumbbell_hammer_curl", "dumbbell_curl", "band_biceps_curl"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true, "rotations": [["dumbbell_curl", "dumbbell_hammer_curl", "band_biceps_curl"]] },
+            { "candidates": ["dead_bug", "bird_dog", "reverse_crunch", "clamshell"], "sets": 2, "reps": "8-10/side", "restSec": 45 }
+          ]
+        },
+        {
+          "name": "Lower A",
+          "nameKey": "lower_a",
+          "slots": [
+            { "candidates": ["hack_squat", "leg_press", "goblet_squat", "bodyweight_squat", "chair_squat", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["lying_leg_curl", "seated_leg_curl", "dumbbell_romanian_deadlift", "reverse_lunge", "glute_bridge", "clamshell"], "sets": 2, "reps": "10-12", "restSec": 60, "rotations": [["seated_leg_curl", "lying_leg_curl", "dumbbell_romanian_deadlift", "reverse_lunge", "glute_bridge", "clamshell"]] },
+            { "candidates": ["cable_lateral_raise", "shoulder_press_machine", "dumbbell_lateral_raise", "band_lateral_raise", "dumbbell_hammer_curl"], "sets": 3, "reps": "12-15", "restSec": 60, "optional": true },
+            { "candidates": ["dead_bug", "bird_dog", "reverse_crunch", "clamshell"], "sets": 3, "reps": "8-10/side", "restSec": 45 }
+          ]
+        },
+        {
+          "name": "Upper B",
+          "nameKey": "upper_b",
+          "slots": [
+            { "candidates": ["lat_pulldown", "seated_row_machine", "chest_supported_row_machine", "seated_cable_row", "one_arm_dumbbell_row", "band_row", "band_pull_apart"], "sets": 4, "reps": "8-12", "restSec": 90, "optional": true, "main": true },
+            { "candidates": ["chest_press_machine", "incline_chest_press_machine", "dumbbell_bench_press", "band_chest_press", "incline_push_up", "knee_push_up", "dumbbell_lateral_raise", "bodyweight_squat", "glute_bridge", "chair_squat"], "sets": 4, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["pec_deck", "cable_chest_fly", "chest_press_machine", "incline_chest_press_machine", "incline_dumbbell_press", "incline_push_up", "knee_push_up", "glute_bridge", "chair_squat"], "sets": 3, "reps": "10-12", "restSec": 60, "optional": true, "rotations": [["cable_chest_fly", "pec_deck", "chest_press_machine", "incline_chest_press_machine", "incline_dumbbell_press", "incline_push_up", "knee_push_up", "glute_bridge", "chair_squat"]] },
+            { "candidates": ["seated_cable_row", "chest_supported_row_machine", "seated_row_machine", "one_arm_dumbbell_row", "band_row", "band_pull_apart"], "sets": 3, "reps": "8-12/side", "restSec": 90, "optional": true },
+            { "candidates": ["rear_delt_fly_machine", "face_pull", "cable_lateral_raise", "shoulder_press_machine", "band_pull_apart"], "sets": 2, "reps": "12-15", "restSec": 60, "optional": true, "rotations": [["face_pull", "rear_delt_fly_machine", "cable_lateral_raise", "shoulder_press_machine", "band_pull_apart"]] },
+            { "candidates": ["preacher_curl_machine", "cable_biceps_curl", "dumbbell_curl", "band_biceps_curl"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true, "rotations": [["cable_biceps_curl", "preacher_curl_machine", "dumbbell_hammer_curl", "band_biceps_curl"]] },
+            { "candidates": ["overhead_cable_triceps_extension", "triceps_pushdown", "overhead_dumbbell_triceps_extension"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["cable_lateral_raise", "shoulder_press_machine", "dumbbell_lateral_raise", "band_lateral_raise"], "sets": 3, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["dead_bug", "bird_dog", "reverse_crunch", "clamshell"], "sets": 2, "reps": "8-10/side", "restSec": 45 }
+          ]
+        },
+        {
+          "name": "Lower B",
+          "nameKey": "lower_b",
+          "slots": [
+            { "candidates": ["smith_squat", "leg_press", "goblet_squat", "bodyweight_squat", "chair_squat", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["cable_pull_through", "dumbbell_romanian_deadlift", "reverse_lunge", "glute_bridge", "clamshell"], "sets": 2, "reps": "10-12", "restSec": 60 },
+            { "candidates": ["cable_lateral_raise", "shoulder_press_machine", "dumbbell_lateral_raise", "band_lateral_raise", "dumbbell_hammer_curl"], "sets": 4, "reps": "12-15", "restSec": 60, "optional": true },
+            { "candidates": ["dead_bug", "bird_dog", "reverse_crunch", "clamshell"], "sets": 3, "reps": "8-10/side", "restSec": 45 },
+            { "candidates": ["knee_raise_station", "kneeling_cable_crunch", "ab_crunch_machine", "cable_wood_chop", "reverse_crunch"], "sets": 2, "reps": "10-12", "restSec": 45, "optional": true, "rotations": [["kneeling_cable_crunch", "knee_raise_station", "cable_wood_chop", "ab_crunch_machine", "reverse_crunch"]] }
+          ]
+        }
+      ]
+    },
+    {
+      "archetype": "UPPER_MUSCLE",
+      "days": 5,
+      "fromStage": 4,
+      "warmupCardio": ["treadmill_walk_5min", "bike_5min", "elliptical_5min", "march_in_place_5min"],
+      "warmupActivation": ["cat_cow", "bodyweight_squat", "glute_bridge", "dead_bug"],
+      "plan": [
+        {
+          "name": "Upper A",
+          "nameKey": "upper_a",
+          "slots": [
+            { "candidates": ["chest_press_machine", "incline_chest_press_machine", "pec_deck", "cable_chest_fly", "dumbbell_bench_press", "band_chest_press", "incline_push_up", "knee_push_up", "dumbbell_lateral_raise", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["incline_chest_press_machine", "chest_press_machine", "pec_deck", "cable_chest_fly", "incline_dumbbell_press", "band_chest_press", "incline_push_up", "knee_push_up", "dumbbell_curl", "band_biceps_curl", "bodyweight_squat", "glute_bridge", "chair_squat"], "sets": 3, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["shoulder_press_machine", "cable_lateral_raise", "seated_dumbbell_shoulder_press", "dumbbell_lateral_raise", "band_lateral_raise"], "sets": 3, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["cable_lateral_raise", "shoulder_press_machine", "dumbbell_lateral_raise", "band_lateral_raise"], "sets": 3, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["chest_supported_row_machine", "seated_row_machine", "seated_cable_row", "one_arm_dumbbell_row", "band_pull_apart", "band_row"], "sets": 3, "reps": "8-12/side", "restSec": 90, "optional": true, "rotations": [["seated_row_machine", "chest_supported_row_machine", "seated_cable_row", "one_arm_dumbbell_row", "band_pull_apart", "band_row"]] },
+            { "candidates": ["triceps_pushdown", "overhead_dumbbell_triceps_extension"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true, "rotations": [["overhead_cable_triceps_extension", "triceps_pushdown", "overhead_dumbbell_triceps_extension"]] },
+            { "candidates": ["dumbbell_hammer_curl", "dumbbell_curl", "band_biceps_curl"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true, "rotations": [["dumbbell_curl", "dumbbell_hammer_curl", "band_biceps_curl"]] },
+            { "candidates": ["dead_bug", "bird_dog", "reverse_crunch", "clamshell"], "sets": 2, "reps": "8-10/side", "restSec": 45 }
+          ]
+        },
+        {
+          "name": "Lower A",
+          "nameKey": "lower_a",
+          "slots": [
+            { "candidates": ["hack_squat", "leg_press", "goblet_squat", "bodyweight_squat", "chair_squat", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["lying_leg_curl", "seated_leg_curl", "dumbbell_romanian_deadlift", "reverse_lunge", "glute_bridge", "clamshell"], "sets": 2, "reps": "10-12", "restSec": 60, "rotations": [["seated_leg_curl", "lying_leg_curl", "dumbbell_romanian_deadlift", "reverse_lunge", "glute_bridge", "clamshell"]] },
+            { "candidates": ["cable_lateral_raise", "shoulder_press_machine", "dumbbell_lateral_raise", "band_lateral_raise", "dumbbell_hammer_curl"], "sets": 3, "reps": "12-15", "restSec": 60, "optional": true },
+            { "candidates": ["dead_bug", "bird_dog", "reverse_crunch", "clamshell"], "sets": 3, "reps": "8-10/side", "restSec": 45 }
+          ]
+        },
+        {
+          "name": "Upper B",
+          "nameKey": "upper_b",
+          "slots": [
+            { "candidates": ["lat_pulldown", "seated_row_machine", "chest_supported_row_machine", "seated_cable_row", "one_arm_dumbbell_row", "band_row", "band_pull_apart"], "sets": 4, "reps": "8-12", "restSec": 90, "optional": true, "main": true },
+            { "candidates": ["chest_press_machine", "incline_chest_press_machine", "dumbbell_bench_press", "band_chest_press", "incline_push_up", "knee_push_up", "dumbbell_lateral_raise", "bodyweight_squat", "glute_bridge", "chair_squat"], "sets": 4, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["pec_deck", "cable_chest_fly", "chest_press_machine", "incline_chest_press_machine", "incline_dumbbell_press", "incline_push_up", "knee_push_up", "glute_bridge", "chair_squat"], "sets": 3, "reps": "10-12", "restSec": 60, "optional": true, "rotations": [["cable_chest_fly", "pec_deck", "chest_press_machine", "incline_chest_press_machine", "incline_dumbbell_press", "incline_push_up", "knee_push_up", "glute_bridge", "chair_squat"]] },
+            { "candidates": ["seated_cable_row", "chest_supported_row_machine", "seated_row_machine", "one_arm_dumbbell_row", "band_row", "band_pull_apart"], "sets": 3, "reps": "8-12/side", "restSec": 90, "optional": true },
+            { "candidates": ["rear_delt_fly_machine", "face_pull", "cable_lateral_raise", "shoulder_press_machine", "band_pull_apart"], "sets": 2, "reps": "12-15", "restSec": 60, "optional": true, "rotations": [["face_pull", "rear_delt_fly_machine", "cable_lateral_raise", "shoulder_press_machine", "band_pull_apart"]] },
+            { "candidates": ["preacher_curl_machine", "cable_biceps_curl", "dumbbell_curl", "band_biceps_curl"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true, "rotations": [["cable_biceps_curl", "preacher_curl_machine", "dumbbell_hammer_curl", "band_biceps_curl"]] },
+            { "candidates": ["overhead_cable_triceps_extension", "triceps_pushdown", "overhead_dumbbell_triceps_extension"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["cable_lateral_raise", "shoulder_press_machine", "dumbbell_lateral_raise", "band_lateral_raise"], "sets": 3, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["dead_bug", "bird_dog", "reverse_crunch", "clamshell"], "sets": 2, "reps": "8-10/side", "restSec": 45 }
+          ]
+        },
+        {
+          "name": "Lower B",
+          "nameKey": "lower_b",
+          "slots": [
+            { "candidates": ["smith_squat", "leg_press", "goblet_squat", "bodyweight_squat", "chair_squat", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["cable_pull_through", "dumbbell_romanian_deadlift", "reverse_lunge", "glute_bridge", "clamshell"], "sets": 2, "reps": "10-12", "restSec": 60 },
+            { "candidates": ["cable_lateral_raise", "shoulder_press_machine", "dumbbell_lateral_raise", "band_lateral_raise", "dumbbell_hammer_curl"], "sets": 4, "reps": "12-15", "restSec": 60, "optional": true },
+            { "candidates": ["dead_bug", "bird_dog", "reverse_crunch", "clamshell"], "sets": 3, "reps": "8-10/side", "restSec": 45 },
+            { "candidates": ["knee_raise_station", "kneeling_cable_crunch", "ab_crunch_machine", "cable_wood_chop", "reverse_crunch"], "sets": 2, "reps": "10-12", "restSec": 45, "optional": true, "rotations": [["kneeling_cable_crunch", "knee_raise_station", "cable_wood_chop", "ab_crunch_machine", "reverse_crunch"]] }
+          ]
+        },
+        {
+          "name": "Upper pump",
+          "nameKey": "upper_pump",
+          "slots": [
+            { "candidates": ["incline_dumbbell_press", "incline_chest_press_machine", "chest_press_machine", "pec_deck", "cable_chest_fly", "band_chest_press", "incline_push_up", "knee_push_up", "dumbbell_lateral_raise", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["pec_deck", "cable_chest_fly", "chest_press_machine", "incline_chest_press_machine", "dumbbell_bench_press", "band_chest_press", "incline_push_up", "knee_push_up", "dumbbell_curl", "band_biceps_curl", "bodyweight_squat", "glute_bridge", "chair_squat"], "sets": 3, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["cable_lateral_raise", "shoulder_press_machine", "dumbbell_lateral_raise", "band_lateral_raise"], "sets": 3, "reps": "12-15", "restSec": 60, "optional": true },
+            { "candidates": ["shoulder_press_machine", "cable_lateral_raise", "seated_dumbbell_shoulder_press", "band_lateral_raise"], "sets": 3, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["rear_delt_fly_machine", "face_pull", "cable_lateral_raise", "shoulder_press_machine", "band_pull_apart"], "sets": 2, "reps": "12-15", "restSec": 60, "optional": true },
+            { "candidates": ["cable_biceps_curl", "dumbbell_curl", "band_biceps_curl"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true, "rotations": [["preacher_curl_machine", "dumbbell_hammer_curl", "band_biceps_curl"]] },
+            { "candidates": ["triceps_pushdown", "overhead_dumbbell_triceps_extension"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["dead_bug", "bird_dog", "reverse_crunch", "clamshell"], "sets": 2, "reps": "8-10/side", "restSec": 45 }
+          ]
+        }
+      ]
+    },
+    {
+      "archetype": "GLUTES_BACK",
+      "days": 3,
+      "fromStage": 2,
+      "warmupCardio": ["bike_5min", "elliptical_5min", "treadmill_walk_5min", "march_in_place_5min"],
+      "warmupActivation": ["cat_cow", "glute_bridge", "dead_bug"],
+      "plan": [
+        {
+          "name": "Glutes and legs",
+          "nameKey": "glutes_legs",
+          "slots": [
+            { "candidates": ["smith_squat", "hack_squat", "leg_press", "goblet_squat", "bodyweight_squat", "chair_squat", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["dumbbell_hip_thrust", "glute_bridge", "clamshell"], "sets": 3, "reps": "10-12", "restSec": 90 },
+            { "candidates": ["seated_row_machine", "seated_cable_row", "one_arm_dumbbell_row", "dumbbell_reverse_fly", "band_row", "prone_y_raise", "bird_dog", "dumbbell_curl"], "sets": 3, "reps": "8-12/side", "restSec": 90, "optional": true },
+            { "candidates": ["glute_kickback_machine", "cable_glute_kickback", "donkey_kick", "fire_hydrant", "clamshell"], "sets": 2, "reps": "12-15/side", "restSec": 45, "optional": true, "rotations": [["cable_glute_kickback", "glute_kickback_machine", "donkey_kick", "fire_hydrant", "clamshell"]] },
+            { "candidates": ["bird_dog", "dead_bug", "reverse_crunch", "glute_bridge", "clamshell"], "sets": 3, "reps": "8-10/side", "restSec": 45 },
+            { "candidates": ["reverse_crunch", "dead_bug", "bird_dog"], "sets": 2, "reps": "10-12", "restSec": 45, "optional": true }
+          ]
+        },
+        {
+          "name": "Upper body and core",
+          "nameKey": "upper_core",
+          "slots": [
+            { "candidates": ["lat_pulldown", "seated_row_machine", "chest_supported_row_machine", "seated_cable_row", "one_arm_dumbbell_row", "band_row", "dumbbell_reverse_fly", "prone_y_raise", "superman", "bird_dog", "dead_bug"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["seated_cable_row", "chest_supported_row_machine", "seated_row_machine", "one_arm_dumbbell_row", "band_row", "prone_y_raise"], "sets": 3, "reps": "8-12/side", "restSec": 90, "optional": true, "rotations": [["chest_supported_row_machine", "seated_cable_row", "seated_row_machine", "one_arm_dumbbell_row", "band_row", "prone_y_raise"]] },
+            { "candidates": ["dumbbell_romanian_deadlift", "glute_bridge"], "sets": 2, "reps": "10-12", "restSec": 90, "optional": true },
+            { "candidates": ["seated_dumbbell_shoulder_press", "dumbbell_lateral_raise", "band_lateral_raise"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["rear_delt_fly_machine", "face_pull", "dumbbell_reverse_fly", "band_pull_apart", "prone_y_raise"], "sets": 2, "reps": "12-15", "restSec": 60, "optional": true, "rotations": [["face_pull", "rear_delt_fly_machine", "dumbbell_reverse_fly", "band_pull_apart", "prone_y_raise"]] },
+            { "candidates": ["cable_biceps_curl", "dumbbell_curl", "band_biceps_curl"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["bird_dog", "dead_bug", "reverse_crunch", "glute_bridge", "clamshell"], "sets": 3, "reps": "8-10/side", "restSec": 45 },
+            { "candidates": ["cable_wood_chop", "pallof_press", "dead_bug", "reverse_crunch"], "sets": 2, "reps": "10-12/side", "restSec": 45, "optional": true, "rotations": [["pallof_press", "cable_wood_chop", "dead_bug", "reverse_crunch"]] }
+          ]
+        },
+        {
+          "name": "Glutes and hamstrings",
+          "nameKey": "glutes_hamstrings",
+          "slots": [
+            { "candidates": ["smith_hip_thrust", "dumbbell_hip_thrust", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["cable_pull_through", "dumbbell_romanian_deadlift", "glute_bridge", "clamshell"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["step_up", "reverse_lunge", "chair_squat", "clamshell"], "sets": 2, "reps": "8-10/side", "restSec": 90, "optional": true },
+            { "candidates": ["hip_abduction_machine", "banded_side_walk", "clamshell", "fire_hydrant"], "sets": 2, "reps": "12-15", "restSec": 45, "optional": true },
+            { "candidates": ["reverse_crunch", "dead_bug", "bird_dog", "glute_bridge", "clamshell"], "sets": 3, "reps": "10-12", "restSec": 45 },
+            { "candidates": ["back_extension", "seated_cable_row", "one_arm_dumbbell_row", "band_row", "superman", "bird_dog", "prone_y_raise", "dumbbell_curl"], "sets": 2, "reps": "12-15", "restSec": 60, "optional": true }
+          ]
+        }
+      ]
+    },
+    {
+      "archetype": "GLUTES_BACK",
+      "days": 4,
+      "fromStage": 4,
+      "warmupCardio": ["bike_5min", "elliptical_5min", "treadmill_walk_5min", "march_in_place_5min"],
+      "warmupActivation": ["cat_cow", "glute_bridge", "dead_bug"],
+      "plan": [
+        {
+          "name": "Glutes and legs",
+          "nameKey": "glutes_legs",
+          "slots": [
+            { "candidates": ["smith_squat", "hack_squat", "leg_press", "goblet_squat", "bodyweight_squat", "chair_squat", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["dumbbell_hip_thrust", "glute_bridge", "clamshell"], "sets": 3, "reps": "10-12", "restSec": 90 },
+            { "candidates": ["seated_row_machine", "seated_cable_row", "one_arm_dumbbell_row", "dumbbell_reverse_fly", "band_row", "prone_y_raise", "bird_dog", "dumbbell_curl"], "sets": 3, "reps": "8-12/side", "restSec": 90, "optional": true },
+            { "candidates": ["glute_kickback_machine", "cable_glute_kickback", "donkey_kick", "fire_hydrant", "clamshell"], "sets": 2, "reps": "12-15/side", "restSec": 45, "optional": true, "rotations": [["cable_glute_kickback", "glute_kickback_machine", "donkey_kick", "fire_hydrant", "clamshell"]] },
+            { "candidates": ["bird_dog", "dead_bug", "reverse_crunch", "glute_bridge", "clamshell"], "sets": 3, "reps": "8-10/side", "restSec": 45 },
+            { "candidates": ["reverse_crunch", "dead_bug", "bird_dog"], "sets": 2, "reps": "10-12", "restSec": 45, "optional": true }
+          ]
+        },
+        {
+          "name": "Upper body and core",
+          "nameKey": "upper_core",
+          "slots": [
+            { "candidates": ["lat_pulldown", "seated_row_machine", "chest_supported_row_machine", "seated_cable_row", "one_arm_dumbbell_row", "band_row", "dumbbell_reverse_fly", "prone_y_raise", "superman", "bird_dog", "dead_bug"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["seated_cable_row", "chest_supported_row_machine", "seated_row_machine", "one_arm_dumbbell_row", "band_row", "prone_y_raise"], "sets": 3, "reps": "8-12/side", "restSec": 90, "optional": true, "rotations": [["chest_supported_row_machine", "seated_cable_row", "seated_row_machine", "one_arm_dumbbell_row", "band_row", "prone_y_raise"]] },
+            { "candidates": ["dumbbell_romanian_deadlift", "glute_bridge"], "sets": 2, "reps": "10-12", "restSec": 90, "optional": true },
+            { "candidates": ["seated_dumbbell_shoulder_press", "dumbbell_lateral_raise", "band_lateral_raise"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["rear_delt_fly_machine", "face_pull", "dumbbell_reverse_fly", "band_pull_apart", "prone_y_raise"], "sets": 2, "reps": "12-15", "restSec": 60, "optional": true, "rotations": [["face_pull", "rear_delt_fly_machine", "dumbbell_reverse_fly", "band_pull_apart", "prone_y_raise"]] },
+            { "candidates": ["cable_biceps_curl", "dumbbell_curl", "band_biceps_curl"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["bird_dog", "dead_bug", "reverse_crunch", "glute_bridge", "clamshell"], "sets": 3, "reps": "8-10/side", "restSec": 45 },
+            { "candidates": ["cable_wood_chop", "pallof_press", "dead_bug", "reverse_crunch"], "sets": 2, "reps": "10-12/side", "restSec": 45, "optional": true, "rotations": [["pallof_press", "cable_wood_chop", "dead_bug", "reverse_crunch"]] }
+          ]
+        },
+        {
+          "name": "Glutes and hamstrings",
+          "nameKey": "glutes_hamstrings",
+          "slots": [
+            { "candidates": ["smith_hip_thrust", "dumbbell_hip_thrust", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["cable_pull_through", "dumbbell_romanian_deadlift", "glute_bridge", "clamshell"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["step_up", "reverse_lunge", "chair_squat", "clamshell"], "sets": 2, "reps": "8-10/side", "restSec": 90, "optional": true },
+            { "candidates": ["hip_abduction_machine", "banded_side_walk", "clamshell", "fire_hydrant"], "sets": 2, "reps": "12-15", "restSec": 45, "optional": true },
+            { "candidates": ["reverse_crunch", "dead_bug", "bird_dog", "glute_bridge", "clamshell"], "sets": 3, "reps": "10-12", "restSec": 45 },
+            { "candidates": ["back_extension", "seated_cable_row", "one_arm_dumbbell_row", "band_row", "superman", "bird_dog", "prone_y_raise", "dumbbell_curl"], "sets": 2, "reps": "12-15", "restSec": 60, "optional": true }
+          ]
+        },
+        {
+          "name": "Glute pump and core",
+          "nameKey": "glute_pump",
+          "slots": [
+            { "candidates": ["dumbbell_sumo_squat", "goblet_squat", "bodyweight_squat", "chair_squat", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["smith_hip_thrust", "dumbbell_hip_thrust", "glute_bridge", "clamshell"], "sets": 3, "reps": "10-12", "restSec": 90 },
+            { "candidates": ["seated_row_machine", "seated_cable_row", "one_arm_dumbbell_row", "dumbbell_reverse_fly", "band_row", "prone_y_raise", "bird_dog", "dumbbell_curl"], "sets": 3, "reps": "8-12/side", "restSec": 90, "optional": true },
+            { "candidates": ["glute_kickback_machine", "cable_glute_kickback", "donkey_kick", "fire_hydrant", "clamshell"], "sets": 3, "reps": "12-15/side", "restSec": 45, "optional": true, "rotations": [["cable_glute_kickback", "glute_kickback_machine", "donkey_kick", "fire_hydrant", "clamshell"]] },
+            { "candidates": ["bird_dog", "dead_bug", "reverse_crunch", "glute_bridge", "clamshell"], "sets": 3, "reps": "8-10/side", "restSec": 45 },
+            { "candidates": ["plank"], "sets": 2, "reps": "20-30s", "restSec": 45, "optional": true }
+          ]
+        }
+      ]
+    },
+    {
+      "archetype": "GENERAL",
+      "days": 4,
+      "fromStage": 4,
+      "warmupCardio": ["bike_5min", "treadmill_walk_5min", "elliptical_5min", "march_in_place_5min"],
+      "warmupActivation": ["cat_cow", "bodyweight_squat", "glute_bridge", "dead_bug"],
+      "plan": [
+        {
+          "name": "Upper A",
+          "nameKey": "upper_a",
+          "slots": [
+            { "candidates": ["chest_press_machine", "incline_chest_press_machine", "pec_deck", "cable_chest_fly", "dumbbell_bench_press", "band_chest_press", "incline_push_up", "knee_push_up", "dumbbell_lateral_raise", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["incline_chest_press_machine", "chest_press_machine", "pec_deck", "cable_chest_fly", "incline_dumbbell_press", "band_chest_press", "incline_push_up", "knee_push_up", "dumbbell_curl", "band_biceps_curl", "bodyweight_squat", "glute_bridge", "chair_squat"], "sets": 3, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["shoulder_press_machine", "cable_lateral_raise", "seated_dumbbell_shoulder_press", "dumbbell_lateral_raise", "band_lateral_raise"], "sets": 3, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["cable_lateral_raise", "shoulder_press_machine", "dumbbell_lateral_raise", "band_lateral_raise"], "sets": 3, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["chest_supported_row_machine", "seated_row_machine", "seated_cable_row", "one_arm_dumbbell_row", "band_pull_apart", "band_row"], "sets": 3, "reps": "8-12/side", "restSec": 90, "optional": true, "rotations": [["seated_row_machine", "chest_supported_row_machine", "seated_cable_row", "one_arm_dumbbell_row", "band_pull_apart", "band_row"]] },
+            { "candidates": ["triceps_pushdown", "overhead_dumbbell_triceps_extension"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true, "rotations": [["overhead_cable_triceps_extension", "triceps_pushdown", "overhead_dumbbell_triceps_extension"]] },
+            { "candidates": ["dumbbell_hammer_curl", "dumbbell_curl", "band_biceps_curl"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true, "rotations": [["dumbbell_curl", "dumbbell_hammer_curl", "band_biceps_curl"]] },
+            { "candidates": ["dead_bug", "bird_dog", "reverse_crunch", "clamshell"], "sets": 2, "reps": "8-10/side", "restSec": 45 }
+          ]
+        },
+        {
+          "name": "Lower A",
+          "nameKey": "lower_a",
+          "slots": [
+            { "candidates": ["hack_squat", "leg_press", "goblet_squat", "bodyweight_squat", "chair_squat", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["lying_leg_curl", "seated_leg_curl", "dumbbell_romanian_deadlift", "reverse_lunge", "glute_bridge", "clamshell"], "sets": 2, "reps": "10-12", "restSec": 60, "rotations": [["seated_leg_curl", "lying_leg_curl", "dumbbell_romanian_deadlift", "reverse_lunge", "glute_bridge", "clamshell"]] },
+            { "candidates": ["cable_lateral_raise", "shoulder_press_machine", "dumbbell_lateral_raise", "band_lateral_raise", "dumbbell_hammer_curl"], "sets": 3, "reps": "12-15", "restSec": 60, "optional": true },
+            { "candidates": ["dead_bug", "bird_dog", "reverse_crunch", "clamshell"], "sets": 3, "reps": "8-10/side", "restSec": 45 }
+          ]
+        },
+        {
+          "name": "Upper B",
+          "nameKey": "upper_b",
+          "slots": [
+            { "candidates": ["lat_pulldown", "seated_row_machine", "chest_supported_row_machine", "seated_cable_row", "one_arm_dumbbell_row", "band_row", "band_pull_apart"], "sets": 4, "reps": "8-12", "restSec": 90, "optional": true, "main": true },
+            { "candidates": ["chest_press_machine", "incline_chest_press_machine", "dumbbell_bench_press", "band_chest_press", "incline_push_up", "knee_push_up", "dumbbell_lateral_raise", "bodyweight_squat", "glute_bridge", "chair_squat"], "sets": 4, "reps": "8-12", "restSec": 90, "optional": true },
+            { "candidates": ["pec_deck", "cable_chest_fly", "chest_press_machine", "incline_chest_press_machine", "incline_dumbbell_press", "incline_push_up", "knee_push_up", "glute_bridge", "chair_squat"], "sets": 3, "reps": "10-12", "restSec": 60, "optional": true, "rotations": [["cable_chest_fly", "pec_deck", "chest_press_machine", "incline_chest_press_machine", "incline_dumbbell_press", "incline_push_up", "knee_push_up", "glute_bridge", "chair_squat"]] },
+            { "candidates": ["seated_cable_row", "chest_supported_row_machine", "seated_row_machine", "one_arm_dumbbell_row", "band_row", "band_pull_apart"], "sets": 3, "reps": "8-12/side", "restSec": 90, "optional": true },
+            { "candidates": ["rear_delt_fly_machine", "face_pull", "cable_lateral_raise", "shoulder_press_machine", "band_pull_apart"], "sets": 2, "reps": "12-15", "restSec": 60, "optional": true, "rotations": [["face_pull", "rear_delt_fly_machine", "cable_lateral_raise", "shoulder_press_machine", "band_pull_apart"]] },
+            { "candidates": ["preacher_curl_machine", "cable_biceps_curl", "dumbbell_curl", "band_biceps_curl"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true, "rotations": [["cable_biceps_curl", "preacher_curl_machine", "dumbbell_hammer_curl", "band_biceps_curl"]] },
+            { "candidates": ["overhead_cable_triceps_extension", "triceps_pushdown", "overhead_dumbbell_triceps_extension"], "sets": 2, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["cable_lateral_raise", "shoulder_press_machine", "dumbbell_lateral_raise", "band_lateral_raise"], "sets": 3, "reps": "10-12", "restSec": 60, "optional": true },
+            { "candidates": ["dead_bug", "bird_dog", "reverse_crunch", "clamshell"], "sets": 2, "reps": "8-10/side", "restSec": 45 }
+          ]
+        },
+        {
+          "name": "Lower B",
+          "nameKey": "lower_b",
+          "slots": [
+            { "candidates": ["smith_squat", "leg_press", "goblet_squat", "bodyweight_squat", "chair_squat", "glute_bridge"], "sets": 4, "reps": "8-12", "restSec": 90, "main": true },
+            { "candidates": ["cable_pull_through", "dumbbell_romanian_deadlift", "reverse_lunge", "glute_bridge", "clamshell"], "sets": 2, "reps": "10-12", "restSec": 60 },
+            { "candidates": ["cable_lateral_raise", "shoulder_press_machine", "dumbbell_lateral_raise", "band_lateral_raise", "dumbbell_hammer_curl"], "sets": 4, "reps": "12-15", "restSec": 60, "optional": true },
+            { "candidates": ["dead_bug", "bird_dog", "reverse_crunch", "clamshell"], "sets": 3, "reps": "8-10/side", "restSec": 45 },
+            { "candidates": ["knee_raise_station", "kneeling_cable_crunch", "ab_crunch_machine", "cable_wood_chop", "reverse_crunch"], "sets": 2, "reps": "10-12", "restSec": 45, "optional": true, "rotations": [["kneeling_cable_crunch", "knee_raise_station", "cable_wood_chop", "ab_crunch_machine", "reverse_crunch"]] }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+# Android / Gradle
+.gradle/
+.kotlin/
+build/
+/local.properties
+/captures
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+.idea/
+*.iml
+.DS_Store
+
+# Firebase config (kept out of git)
+google-services.json
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Cloud Functions
+functions/node_modules/
+functions/lib/
+functions/.env*
+
+
+# Crash dumps
+*.stackdump
+
+# Firebase admin credentials
+functions/service-account.json
+
+# Generated from library/exercises.json and library/templates.json at build time
+app/src/main/assets/exercises.json
+app/src/main/assets/templates.json

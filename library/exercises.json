@@ -1,0 +1,4960 @@
+{
+  "libraryVersion": 7,
+  "exercises": [
+    {
+      "id": "chest_press_machine",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "shoulder_pain"
+      ],
+      "avoidReason": "Pressing with the arms in front loads the front of the shoulder joint.",
+      "name": {
+        "en": "Chest press machine",
+        "fr": "Presse à pectoraux (machine)",
+        "ar": "جهاز ضغط الصدر"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the seat so the handles are level with the middle of your chest.",
+          "Sit with your back and head against the pad and feet flat.",
+          "Grip the handles with wrists straight.",
+          "Breathe out and push forward until your arms are almost straight.",
+          "Return slowly until your hands are beside your chest."
+        ],
+        "fr": [
+          "Réglez le siège pour que les poignées soient au milieu de la poitrine.",
+          "Gardez le dos et la tête contre le dossier, pieds à plat.",
+          "Saisissez les poignées, poignets bien droits.",
+          "Expirez et poussez jusqu'à ce que les bras soient presque tendus.",
+          "Revenez lentement jusqu'à ce que les mains soient près de la poitrine."
+        ],
+        "ar": [
+          "اضبط المقعد بحيث تكون المقابض في مستوى منتصف صدرك.",
+          "اجلس وظهرك ورأسك ملتصقان بالمسند وقدماك على الأرض.",
+          "أمسك المقابض مع إبقاء المعصمين مستقيمين.",
+          "ازفر وادفع إلى الأمام حتى تصبح ذراعاك شبه مستقيمتين.",
+          "عُد ببطء حتى تصبح يداك بجانب صدرك."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Seat too low, so you press upward instead of forward.",
+          "Locking the elbows hard at the end.",
+          "Lifting the back off the pad."
+        ],
+        "fr": [
+          "Siège trop bas : vous poussez vers le haut au lieu de devant.",
+          "Verrouiller les coudes en fin de mouvement.",
+          "Décoller le dos du dossier."
+        ],
+        "ar": [
+          "المقعد منخفض جدًا فتدفع إلى الأعلى بدل الأمام.",
+          "قفل المرفقين بقوة في نهاية الحركة.",
+          "إبعاد الظهر عن المسند."
+        ]
+      },
+      "videoIds": {
+        "en": "xUm0BiZCWlQ",
+        "fr": "r8CG2MjEwmc",
+        "ar": "_RHM6c8M_ws"
+      }
+    },
+    {
+      "id": "pec_deck",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [
+        "shoulders"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "shoulder_pain"
+      ],
+      "avoidReason": "The open-arm stretch position strains the front of the shoulder.",
+      "name": {
+        "en": "Pec deck",
+        "fr": "Butterfly (pec deck)",
+        "ar": "جهاز الفراشة للصدر"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the seat so the handles are at chest height.",
+          "Sit tall with your back against the pad.",
+          "Hold the handles with a slight bend in your elbows.",
+          "Breathe out and bring the handles together in front of your chest.",
+          "Open slowly only until you feel a light stretch."
+        ],
+        "fr": [
+          "Réglez le siège pour que les poignées soient à hauteur de poitrine.",
+          "Asseyez-vous droit, le dos contre le dossier.",
+          "Tenez les poignées, coudes légèrement fléchis.",
+          "Expirez et rapprochez les poignées devant la poitrine.",
+          "Ouvrez lentement, juste jusqu'à un léger étirement."
+        ],
+        "ar": [
+          "اضبط المقعد بحيث تكون المقابض في مستوى الصدر.",
+          "اجلس مستقيمًا وظهرك على المسند.",
+          "أمسك المقابض مع ثني خفيف في المرفقين.",
+          "ازفر واجمع المقابض أمام صدرك.",
+          "افتح ببطء فقط حتى تشعر بتمدد خفيف."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Letting the arms go too far back.",
+          "Swinging the weight with momentum.",
+          "Shrugging the shoulders up."
+        ],
+        "fr": [
+          "Laisser les bras partir trop loin en arrière.",
+          "Utiliser l'élan pour bouger la charge.",
+          "Hausser les épaules."
+        ],
+        "ar": [
+          "ترك الذراعين تعودان إلى الخلف أكثر من اللازم.",
+          "تحريك الوزن بالاندفاع.",
+          "رفع الكتفين نحو الأذنين."
+        ]
+      },
+      "videoIds": {
+        "en": "3jYo5cMU3d4",
+        "fr": "jRQ0cKGdNMs"
+      }
+    },
+    {
+      "id": "shoulder_press_machine",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "triceps"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "shoulder_pain"
+      ],
+      "avoidReason": "Pressing overhead compresses a painful shoulder joint.",
+      "name": {
+        "en": "Shoulder press machine",
+        "fr": "Développé épaules (machine)",
+        "ar": "جهاز ضغط الكتفين"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the seat so the handles start at shoulder height.",
+          "Sit with your back against the pad and brace your core.",
+          "Grip the handles with wrists straight.",
+          "Breathe out and press up until your arms are almost straight.",
+          "Lower slowly back to shoulder height."
+        ],
+        "fr": [
+          "Réglez le siège pour que les poignées partent à hauteur d'épaules.",
+          "Dos contre le dossier, gainez le ventre.",
+          "Saisissez les poignées, poignets droits.",
+          "Expirez et poussez vers le haut jusqu'à ce que les bras soient presque tendus.",
+          "Redescendez lentement à hauteur d'épaules."
+        ],
+        "ar": [
+          "اضبط المقعد بحيث تبدأ المقابض في مستوى الكتفين.",
+          "اجلس وظهرك على المسند وشدّ عضلات البطن.",
+          "أمسك المقابض مع إبقاء المعصمين مستقيمين.",
+          "ازفر وادفع إلى الأعلى حتى تصبح ذراعاك شبه مستقيمتين.",
+          "أنزل ببطء إلى مستوى الكتفين."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Arching the lower back off the pad.",
+          "Locking the elbows at the top.",
+          "Lowering too fast."
+        ],
+        "fr": [
+          "Cambrer le bas du dos en le décollant du dossier.",
+          "Verrouiller les coudes en haut.",
+          "Redescendre trop vite."
+        ],
+        "ar": [
+          "زيادة انحناء أسفل الظهر وإبعاده عن المسند.",
+          "قفل المرفقين في الأعلى.",
+          "الإنزال بسرعة كبيرة."
+        ]
+      },
+      "videoIds": {
+        "en": "BAZkFGeUy5U",
+        "fr": "qrCPnVYJEo0"
+      }
+    },
+    {
+      "id": "lat_pulldown",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "lats"
+      ],
+      "secondaryMuscles": [
+        "upper_back",
+        "biceps"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "shoulder_pain"
+      ],
+      "avoidReason": "Reaching overhead under load can pinch a painful shoulder.",
+      "name": {
+        "en": "Lat pulldown",
+        "fr": "Tirage vertical",
+        "ar": "السحب العلوي"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the knee pad so your thighs are held snugly.",
+          "Grip the bar a little wider than your shoulders.",
+          "Sit tall, chest up, and lean back very slightly.",
+          "Breathe out and pull the bar to your upper chest.",
+          "Let the bar rise slowly until your arms are straight."
+        ],
+        "fr": [
+          "Réglez le boudin pour bien bloquer les cuisses.",
+          "Saisissez la barre un peu plus large que les épaules.",
+          "Asseyez-vous droit, poitrine sortie, très légèrement penché en arrière.",
+          "Expirez et tirez la barre vers le haut de la poitrine.",
+          "Laissez remonter la barre lentement jusqu'à bras tendus."
+        ],
+        "ar": [
+          "اضبط مسند الركبتين بحيث يثبّت فخذيك جيدًا.",
+          "أمسك العارضة بعرض أوسع قليلًا من كتفيك.",
+          "اجلس مستقيمًا وصدرك مرفوع مع ميل خفيف جدًا إلى الخلف.",
+          "ازفر واسحب العارضة إلى أعلى صدرك.",
+          "اترك العارضة ترتفع ببطء حتى تستقيم ذراعاك."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Pulling the bar behind the neck.",
+          "Leaning far back and swinging.",
+          "Letting the bar fly up at the end."
+        ],
+        "fr": [
+          "Tirer la barre derrière la nuque.",
+          "Se pencher fort en arrière avec de l'élan.",
+          "Laisser la barre remonter d'un coup."
+        ],
+        "ar": [
+          "سحب العارضة خلف الرقبة.",
+          "الميل كثيرًا إلى الخلف والتأرجح.",
+          "ترك العارضة ترتفع فجأة في النهاية."
+        ]
+      },
+      "videoIds": {
+        "en": "AOpi-p0cJkc",
+        "fr": "QCt8kf-4imI",
+        "ar": "jDwfoPmHd1k"
+      }
+    },
+    {
+      "id": "seated_row_machine",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "upper_back",
+        "lats"
+      ],
+      "secondaryMuscles": [
+        "biceps"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Seated row machine",
+        "fr": "Tirage horizontal (machine)",
+        "ar": "جهاز التجديف جالسًا"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the seat so the handles are at chest height.",
+          "Rest your chest on the pad and keep your spine neutral.",
+          "Grip the handles with arms straight.",
+          "Breathe out and pull, squeezing your shoulder blades together.",
+          "Return slowly until your arms are straight."
+        ],
+        "fr": [
+          "Réglez le siège pour que les poignées soient à hauteur de poitrine.",
+          "Appuyez la poitrine sur le coussin, dos neutre.",
+          "Saisissez les poignées, bras tendus.",
+          "Expirez et tirez en serrant les omoplates.",
+          "Revenez lentement jusqu'à bras tendus."
+        ],
+        "ar": [
+          "اضبط المقعد بحيث تكون المقابض في مستوى الصدر.",
+          "أسند صدرك على الوسادة وحافظ على استقامة ظهرك.",
+          "أمسك المقابض والذراعان مستقيمتان.",
+          "ازفر واسحب مع ضم لوحي الكتفين.",
+          "عُد ببطء حتى تستقيم ذراعاك."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Leaning back to move the weight.",
+          "Shrugging the shoulders toward the ears.",
+          "Pulling with the arms only."
+        ],
+        "fr": [
+          "Se pencher en arrière pour bouger la charge.",
+          "Hausser les épaules vers les oreilles.",
+          "Tirer uniquement avec les bras."
+        ],
+        "ar": [
+          "الميل إلى الخلف لتحريك الوزن.",
+          "رفع الكتفين نحو الأذنين.",
+          "السحب بالذراعين فقط."
+        ]
+      },
+      "videoIds": {
+        "en": "TeFo51Q_Nsc"
+      }
+    },
+    {
+      "id": "leg_press",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "quads",
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "knee_pain"
+      ],
+      "avoidReason": "Deep knee bending under load can aggravate knee pain.",
+      "name": {
+        "en": "Leg press",
+        "fr": "Presse à cuisses",
+        "ar": "جهاز دفع الساقين"
+      },
+      "setupSteps": {
+        "en": [
+          "Sit with your back and hips flat against the pad.",
+          "Place your feet hip-width apart in the middle of the platform.",
+          "Brace your core and release the safety handles.",
+          "Lower slowly until your knees reach about 90 degrees.",
+          "Breathe out and push through your whole foot, without locking your knees."
+        ],
+        "fr": [
+          "Asseyez-vous, dos et bassin bien collés au dossier.",
+          "Placez les pieds écartés largeur de hanches au milieu du plateau.",
+          "Gainez le ventre et débloquez les sécurités.",
+          "Descendez lentement jusqu'à environ 90 degrés aux genoux.",
+          "Expirez et poussez avec tout le pied, sans verrouiller les genoux."
+        ],
+        "ar": [
+          "اجلس وظهرك وحوضك ملتصقان بالمسند.",
+          "ضع قدميك بعرض الوركين في منتصف المنصة.",
+          "شدّ عضلات البطن وحرّر مقابض الأمان.",
+          "أنزل ببطء حتى تصل ركبتاك إلى نحو 90 درجة.",
+          "ازفر وادفع بكامل القدم دون قفل الركبتين."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Going so deep that the hips lift and the lower back rounds.",
+          "Letting the knees fall inward.",
+          "Locking the knees at the top."
+        ],
+        "fr": [
+          "Descendre si bas que le bassin décolle et que le bas du dos s'arrondit.",
+          "Laisser les genoux rentrer vers l'intérieur.",
+          "Verrouiller les genoux en haut."
+        ],
+        "ar": [
+          "النزول كثيرًا حتى يرتفع الحوض ويتحدّب أسفل الظهر.",
+          "ترك الركبتين تميلان إلى الداخل.",
+          "قفل الركبتين في الأعلى."
+        ]
+      },
+      "videoIds": {
+        "en": "p5dCqF7wWUw"
+      }
+    },
+    {
+      "id": "leg_extension",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "quads"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "knee_pain"
+      ],
+      "avoidReason": "The pad loads the front of the knee directly.",
+      "name": {
+        "en": "Leg extension",
+        "fr": "Leg extension",
+        "ar": "جهاز مدّ الساقين"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the back pad so your knees line up with the machine's pivot.",
+          "Place the ankle pad just above your feet.",
+          "Hold the side handles and sit tall.",
+          "Breathe out and straighten your legs.",
+          "Lower slowly with control."
+        ],
+        "fr": [
+          "Réglez le dossier pour aligner les genoux avec l'axe de la machine.",
+          "Placez le boudin juste au-dessus des pieds.",
+          "Tenez les poignées latérales et asseyez-vous droit.",
+          "Expirez et tendez les jambes.",
+          "Redescendez lentement en contrôlant."
+        ],
+        "ar": [
+          "اضبط مسند الظهر بحيث تكون ركبتاك على محور الجهاز.",
+          "ضع وسادة الكاحل فوق قدميك مباشرة.",
+          "أمسك المقابض الجانبية واجلس مستقيمًا.",
+          "ازفر ومدّ ساقيك.",
+          "أنزل ببطء مع التحكم."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Kicking the weight up with momentum.",
+          "Letting the weight drop on the way down."
+        ],
+        "fr": [
+          "Lancer la charge avec de l'élan.",
+          "Laisser tomber la charge en descente."
+        ],
+        "ar": [
+          "رفع الوزن بالركل والاندفاع.",
+          "ترك الوزن يسقط عند النزول."
+        ]
+      },
+      "videoIds": {
+        "en": "ljO4jkwv8wQ",
+        "fr": "FzKZ1xe4cQw"
+      }
+    },
+    {
+      "id": "seated_leg_curl",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "calves"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Seated leg curl",
+        "fr": "Leg curl assis",
+        "ar": "ثني الساقين جالسًا"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the back pad so your knees line up with the machine's pivot.",
+          "Place the lower pad just above your heels.",
+          "Lower the thigh pad so it holds your legs snugly.",
+          "Breathe out and bend your knees to pull the pad down.",
+          "Return slowly until your legs are almost straight."
+        ],
+        "fr": [
+          "Réglez le dossier pour aligner les genoux avec l'axe.",
+          "Placez le boudin du bas juste au-dessus des talons.",
+          "Abaissez le boudin des cuisses pour bien les maintenir.",
+          "Expirez et fléchissez les genoux pour tirer le boudin vers le bas.",
+          "Revenez lentement jusqu'à jambes presque tendues."
+        ],
+        "ar": [
+          "اضبط مسند الظهر بحيث تكون ركبتاك على محور الجهاز.",
+          "ضع الوسادة السفلية فوق الكعبين مباشرة.",
+          "أنزل وسادة الفخذين لتثبّت ساقيك جيدًا.",
+          "ازفر واثنِ ركبتيك لسحب الوسادة إلى الأسفل.",
+          "عُد ببطء حتى تصبح ساقاك شبه مستقيمتين."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Lifting the hips off the seat.",
+          "Rushing the return phase."
+        ],
+        "fr": [
+          "Décoller les hanches du siège.",
+          "Remonter trop vite."
+        ],
+        "ar": [
+          "رفع الوركين عن المقعد.",
+          "العودة بسرعة كبيرة."
+        ]
+      },
+      "videoIds": {
+        "en": "t9sTSr-JYSs",
+        "fr": "ku8CpHoHe6E"
+      }
+    },
+    {
+      "id": "hip_abduction_machine",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "hip_abductors",
+        "glutes"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Hip abduction machine",
+        "fr": "Machine à abducteurs",
+        "ar": "جهاز إبعاد الوركين"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the pads so they rest on the outside of your knees.",
+          "Sit tall with your back against the pad.",
+          "Hold the handles and brace your core.",
+          "Breathe out and push your knees apart.",
+          "Bring them back together slowly."
+        ],
+        "fr": [
+          "Placez les coussins contre l'extérieur des genoux.",
+          "Asseyez-vous droit, dos contre le dossier.",
+          "Tenez les poignées et gainez le ventre.",
+          "Expirez et écartez les genoux.",
+          "Revenez lentement."
+        ],
+        "ar": [
+          "اضبط الوسائد بحيث تكون على الجهة الخارجية لركبتيك.",
+          "اجلس مستقيمًا وظهرك على المسند.",
+          "أمسك المقابض وشدّ عضلات البطن.",
+          "ازفر وباعد بين ركبتيك.",
+          "أعدهما ببطء إلى الوسط."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Letting the weight stack slam between reps.",
+          "Rocking the upper body forward and back."
+        ],
+        "fr": [
+          "Laisser les plaques claquer entre les répétitions.",
+          "Balancer le buste d'avant en arrière."
+        ],
+        "ar": [
+          "ترك الأثقال تصطدم بين التكرارات.",
+          "تأرجح الجزء العلوي من الجسم إلى الأمام والخلف."
+        ]
+      },
+      "videoIds": {
+        "en": "OjI5OpV6IWA",
+        "fr": "H8y4t2Qdb_E"
+      }
+    },
+    {
+      "id": "hip_adduction_machine",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "hip_adductors"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Hip adduction machine",
+        "fr": "Machine à adducteurs",
+        "ar": "جهاز ضم الوركين"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the start width to a comfortable stretch, not a deep one.",
+          "Sit tall with the pads on the inside of your knees.",
+          "Hold the handles and brace your core.",
+          "Breathe out and squeeze your knees together.",
+          "Open slowly back to the start."
+        ],
+        "fr": [
+          "Réglez l'écart de départ sur un étirement confortable, pas profond.",
+          "Asseyez-vous droit, coussins à l'intérieur des genoux.",
+          "Tenez les poignées et gainez le ventre.",
+          "Expirez et serrez les genoux.",
+          "Rouvrez lentement jusqu'au départ."
+        ],
+        "ar": [
+          "اضبط عرض البداية على تمدد مريح وليس عميقًا.",
+          "اجلس مستقيمًا والوسائد على الجهة الداخلية لركبتيك.",
+          "أمسك المقابض وشدّ عضلات البطن.",
+          "ازفر واضمم ركبتيك.",
+          "افتح ببطء حتى وضع البداية."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Starting with the legs opened too wide.",
+          "Letting the legs snap open on the way back."
+        ],
+        "fr": [
+          "Partir avec les jambes trop écartées.",
+          "Laisser les jambes s'ouvrir d'un coup au retour."
+        ],
+        "ar": [
+          "البدء والساقان مفتوحتان أكثر من اللازم.",
+          "ترك الساقين تنفتحان فجأة عند العودة."
+        ]
+      },
+      "videoIds": {
+        "en": "HPR_Opslke0",
+        "fr": "QWUSIA06rsM"
+      }
+    },
+    {
+      "id": "glute_kickback_machine",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings"
+      ],
+      "measure": "REPS_PER_SIDE",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Glute kickback machine",
+        "fr": "Machine kickback fessiers",
+        "ar": "جهاز ركل الأرداف للخلف"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the pad so it sits on the sole or back of your working foot.",
+          "Hold the handles and rest your chest on the pad if there is one.",
+          "Brace your core and keep your spine neutral.",
+          "Breathe out and push your leg back by squeezing your glute.",
+          "Return slowly, then switch sides after the set."
+        ],
+        "fr": [
+          "Placez le coussin sous la plante ou derrière le pied qui travaille.",
+          "Tenez les poignées, poitrine sur le coussin s'il y en a un.",
+          "Gainez le ventre et gardez le dos neutre.",
+          "Expirez et poussez la jambe en arrière en serrant le fessier.",
+          "Revenez lentement, puis changez de côté après la série."
+        ],
+        "ar": [
+          "اضبط الوسادة بحيث تكون تحت باطن القدم العاملة أو خلفها.",
+          "أمسك المقابض وأسند صدرك على الوسادة إن وُجدت.",
+          "شدّ عضلات البطن وحافظ على استقامة ظهرك.",
+          "ازفر وادفع ساقك إلى الخلف بشدّ عضلة الأرداف.",
+          "عُد ببطء ثم بدّل الجهة بعد المجموعة."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Arching the lower back to push the leg higher.",
+          "Using momentum instead of the glute."
+        ],
+        "fr": [
+          "Cambrer le bas du dos pour monter la jambe plus haut.",
+          "Utiliser l'élan au lieu du fessier."
+        ],
+        "ar": [
+          "زيادة انحناء أسفل الظهر لرفع الساق أعلى.",
+          "الاعتماد على الاندفاع بدل عضلة الأرداف."
+        ]
+      },
+      "videoIds": {
+        "en": "WhtxQnm4254"
+      }
+    },
+    {
+      "id": "back_extension",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "lower_back",
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "lower_back_pain"
+      ],
+      "avoidReason": "Repeated bending and extending of the spine can flare up lower back pain.",
+      "name": {
+        "en": "Back extension (45°)",
+        "fr": "Extension lombaire (45°)",
+        "ar": "تمديد الظهر (45°)"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the hip pad just below your hip bones.",
+          "Hook your heels under the foot pads.",
+          "Cross your arms over your chest and keep your spine neutral.",
+          "Lower your upper body slowly by bending at the hips.",
+          "Squeeze your glutes to rise until your body is in a straight line."
+        ],
+        "fr": [
+          "Réglez le coussin juste sous les os du bassin.",
+          "Calez les talons sous les boudins.",
+          "Croisez les bras sur la poitrine, dos neutre.",
+          "Descendez lentement le buste en pliant les hanches.",
+          "Serrez les fessiers pour remonter jusqu'à former une ligne droite."
+        ],
+        "ar": [
+          "اضبط وسادة الوركين أسفل عظمتي الحوض مباشرة.",
+          "ثبّت كعبيك تحت وسائد القدمين.",
+          "ضع ذراعيك متقاطعتين على صدرك وحافظ على استقامة ظهرك.",
+          "أنزل الجزء العلوي ببطء بثني الوركين.",
+          "اشدد عضلات الأرداف لترتفع حتى يصبح جسمك خطًا مستقيمًا."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Arching past a straight line at the top.",
+          "Jerking up quickly.",
+          "Rounding the back at the bottom."
+        ],
+        "fr": [
+          "Se cambrer au-delà de la ligne droite en haut.",
+          "Remonter brusquement.",
+          "Arrondir le dos en bas."
+        ],
+        "ar": [
+          "زيادة انحناء أسفل الظهر إلى ما بعد الخط المستقيم في الأعلى.",
+          "الصعود بحركة سريعة مفاجئة.",
+          "تحدّب الظهر في الأسفل."
+        ]
+      },
+      "videoIds": {
+        "en": "H8Swl1N-uis"
+      }
+    },
+    {
+      "id": "calf_raise_machine",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "calves"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "lower_back_pain"
+      ],
+      "name": {
+        "en": "Calf raise machine",
+        "fr": "Machine à mollets",
+        "ar": "جهاز رفع السمانة"
+      },
+      "setupSteps": {
+        "en": [
+          "Place the balls of your feet on the edge of the platform.",
+          "Set the pads on your shoulders (standing) or thighs (seated). Use the seated calf machine if your back hurts.",
+          "Stand or sit tall with knees soft, not locked.",
+          "Breathe out and rise onto your toes as high as you can.",
+          "Lower slowly until you feel a light stretch in your calves."
+        ],
+        "fr": [
+          "Placez l'avant des pieds au bord de la plateforme.",
+          "Réglez les coussins sur les épaules (debout) ou sur les cuisses (assis). Prenez la machine à mollets assise si vous avez mal au dos.",
+          "Tenez-vous droit, genoux souples, non verrouillés.",
+          "Expirez et montez sur la pointe des pieds le plus haut possible.",
+          "Redescendez lentement jusqu'à un léger étirement des mollets."
+        ],
+        "ar": [
+          "ضع مقدمة قدميك على حافة المنصة.",
+          "اضبط الوسائد على كتفيك (وقوفًا) أو على فخذيك (جلوسًا). استخدم جهاز رفع السمانة جلوسًا إذا كان ظهرك يؤلمك.",
+          "قف أو اجلس مستقيمًا مع ركبتين مرنتين غير مقفلتين.",
+          "ازفر وارتفع على أطراف أصابعك قدر الإمكان.",
+          "أنزل ببطء حتى تشعر بتمدد خفيف في السمانة."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Bouncing quickly at the bottom.",
+          "Using only half the range."
+        ],
+        "fr": [
+          "Rebondir rapidement en bas.",
+          "N'utiliser que la moitié de l'amplitude."
+        ],
+        "ar": [
+          "الارتداد بسرعة في الأسفل.",
+          "استخدام نصف مدى الحركة فقط."
+        ]
+      },
+      "videoIds": {
+        "en": "30ygzcJw4v4"
+      },
+      "avoidReason": "Standing machine loads the spine through the shoulder pads."
+    },
+    {
+      "id": "ab_crunch_machine",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "core"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "lower_back_pain",
+        "neck_pain"
+      ],
+      "avoidReason": "Loaded spinal flexion and pulling on the head can strain the lower back and neck.",
+      "name": {
+        "en": "Ab crunch machine",
+        "fr": "Machine à abdominaux",
+        "ar": "جهاز تمارين البطن"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the seat so the handles or pads sit at your upper chest.",
+          "Choose a light weight to start.",
+          "Hold the handles without pulling on your head or neck.",
+          "Breathe out and curl your ribs toward your hips.",
+          "Return slowly without letting the weight stack touch down."
+        ],
+        "fr": [
+          "Réglez le siège pour que les poignées soient en haut de la poitrine.",
+          "Commencez avec une charge légère.",
+          "Tenez les poignées sans tirer sur la tête ni la nuque.",
+          "Expirez et enroulez les côtes vers le bassin.",
+          "Revenez lentement sans poser les plaques."
+        ],
+        "ar": [
+          "اضبط المقعد بحيث تكون المقابض أو الوسائد عند أعلى صدرك.",
+          "ابدأ بوزن خفيف.",
+          "أمسك المقابض دون شدّ رأسك أو رقبتك.",
+          "ازفر وقرّب أضلاعك نحو وركيك.",
+          "عُد ببطء دون أن تلمس الأثقال بعضها."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Pulling with the arms instead of the abs.",
+          "Using a weight that is too heavy.",
+          "Jerking the head forward."
+        ],
+        "fr": [
+          "Tirer avec les bras au lieu des abdominaux.",
+          "Prendre une charge trop lourde.",
+          "Projeter la tête en avant."
+        ],
+        "ar": [
+          "السحب بالذراعين بدل عضلات البطن.",
+          "استخدام وزن ثقيل جدًا.",
+          "دفع الرأس إلى الأمام بقوة."
+        ]
+      },
+      "videoIds": {
+        "en": "_O1xunCfYEM"
+      }
+    },
+    {
+      "id": "hack_squat",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "quads",
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "knee_pain",
+        "lower_back_pain"
+      ],
+      "avoidReason": "Deep loaded knee bending with the spine under the pads can strain the knees and lower back.",
+      "name": {
+        "en": "Hack squat",
+        "fr": "Hack squat",
+        "ar": "هاك سكوات"
+      },
+      "setupSteps": {
+        "en": [
+          "Stand with your back and shoulders flat against the pads.",
+          "Place your feet mid-platform, shoulder-width apart.",
+          "Release the safety handles and lower until your thighs are parallel to the platform.",
+          "Push through your whole foot to stand back up without locking your knees.",
+          "Lock the safety handles before you step out."
+        ],
+        "fr": [
+          "Dos et épaules bien plaqués contre les coussins.",
+          "Pieds au milieu de la plateforme, écartés de la largeur des épaules.",
+          "Libérez les sécurités et descendez jusqu'à cuisses parallèles à la plateforme.",
+          "Poussez sur tout le pied pour remonter sans verrouiller les genoux.",
+          "Remettez les sécurités avant de sortir de la machine."
+        ],
+        "ar": [
+          "ضع ظهرك وكتفيك ملتصقين بالوسائد.",
+          "ضع قدميك في منتصف المنصة بعرض الكتفين.",
+          "حرّر مقابض الأمان وانزل حتى تصبح فخذاك موازيتين للمنصة.",
+          "ادفع بكامل القدم لتصعد دون قفل الركبتين.",
+          "أعد قفل مقابض الأمان قبل الخروج من الجهاز."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Knees caving inward.",
+          "Heels lifting off the platform.",
+          "Bouncing at the bottom."
+        ],
+        "fr": [
+          "Genoux qui rentrent vers l'intérieur.",
+          "Talons qui décollent de la plateforme.",
+          "Rebondir en bas du mouvement."
+        ],
+        "ar": [
+          "دخول الركبتين إلى الداخل.",
+          "رفع الكعبين عن المنصة.",
+          "الارتداد في أسفل الحركة."
+        ]
+      },
+      "videoIds": {
+        "en": "0tn5K9NlCfo",
+        "fr": "4-626tBdAfg",
+        "ar": "DklInvbUsgk"
+      }
+    },
+    {
+      "id": "smith_squat",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "quads",
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "knee_pain",
+        "lower_back_pain"
+      ],
+      "avoidReason": "A loaded bar on the back and deep knee bending can strain the knees and lower back.",
+      "name": {
+        "en": "Smith machine squat",
+        "fr": "Squat à la Smith machine",
+        "ar": "سكوات على جهاز سميث"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the bar at shoulder height and start with the empty bar.",
+          "Bar on your upper back, feet a little in front of the bar, shoulder-width apart.",
+          "Unhook the bar and sit back as if into a chair, chest up, knees following your toes.",
+          "Lower to parallel or as low as is comfortable, then push up through your heels.",
+          "Turn the bar to hook it back on when you finish."
+        ],
+        "fr": [
+          "Réglez la barre à hauteur d'épaules et commencez à vide.",
+          "Barre sur le haut du dos, pieds un peu devant la barre, largeur d'épaules.",
+          "Décrochez la barre et asseyez-vous en arrière comme sur une chaise, buste droit, genoux dans l'axe des pieds.",
+          "Descendez jusqu'à la parallèle ou selon votre confort, puis remontez en poussant sur les talons.",
+          "Tournez la barre pour la raccrocher à la fin."
+        ],
+        "ar": [
+          "اضبط البار في مستوى الكتفين وابدأ بالبار فارغًا.",
+          "ضع البار على أعلى ظهرك والقدمان أمام البار قليلًا بعرض الكتفين.",
+          "حرّر البار واجلس للخلف كأنك تجلس على كرسي، الصدر مرفوع والركبتان باتجاه أصابع القدمين.",
+          "انزل حتى الموازاة أو حسب راحتك ثم اصعد بالدفع من الكعبين.",
+          "أدر البار لتعليقه في مكانه عند الانتهاء."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Feet right under the bar, which pushes the knees far forward.",
+          "Rounding the lower back at the bottom.",
+          "Forgetting to hook the bar back on safely."
+        ],
+        "fr": [
+          "Pieds juste sous la barre, ce qui pousse les genoux loin devant.",
+          "Arrondir le bas du dos en bas du mouvement.",
+          "Oublier de raccrocher la barre correctement."
+        ],
+        "ar": [
+          "وضع القدمين تحت البار مباشرة مما يدفع الركبتين كثيرًا للأمام.",
+          "تقوّس أسفل الظهر في أسفل الحركة.",
+          "نسيان تعليق البار بأمان."
+        ]
+      },
+      "videoIds": {
+        "en": "AHnX-aimA4E",
+        "fr": "P8pLAmgDoLY",
+        "ar": "YUvrQNprl1Q"
+      }
+    },
+    {
+      "id": "smith_hip_thrust",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "requires": [
+        "bench"
+      ],
+      "name": {
+        "en": "Smith machine hip thrust",
+        "fr": "Hip thrust à la Smith machine",
+        "ar": "هيب ثرست على جهاز سميث"
+      },
+      "setupSteps": {
+        "en": [
+          "Place a bench behind you and set the bar low, with a pad on it.",
+          "Sit with your upper back on the bench edge and the bar over your hips. Start with the empty bar.",
+          "Feet flat, about hip-width, knees bent at about 90° at the top.",
+          "Tuck your chin and drive your hips up until they line up with your knees and shoulders.",
+          "Squeeze your glutes for 1 second at the top, then lower slowly."
+        ],
+        "fr": [
+          "Placez un banc derrière vous et réglez la barre bas, avec une mousse dessus.",
+          "Haut du dos sur le bord du banc, barre au-dessus des hanches. Commencez à vide.",
+          "Pieds à plat, largeur de hanches, genoux à environ 90° en haut.",
+          "Menton rentré, montez les hanches jusqu'à l'alignement genoux, hanches et épaules.",
+          "Serrez les fessiers 1 seconde en haut puis redescendez lentement."
+        ],
+        "ar": [
+          "ضع مقعدًا خلفك واضبط البار في وضع منخفض مع وسادة عليه.",
+          "أسند أعلى ظهرك على حافة المقعد والبار فوق الوركين. ابدأ بالبار فارغًا.",
+          "القدمان مسطحتان بعرض الوركين والركبتان بزاوية 90° تقريبًا في الأعلى.",
+          "أدخل ذقنك وارفع الوركين حتى يكونا على خط واحد مع الركبتين والكتفين.",
+          "اعصر عضلات المؤخرة ثانية واحدة في الأعلى ثم انزل ببطء."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Arching the lower back instead of using the glutes.",
+          "Pushing through the toes instead of the heels."
+        ],
+        "fr": [
+          "Cambrer le bas du dos au lieu d'utiliser les fessiers.",
+          "Pousser sur la pointe des pieds au lieu des talons."
+        ],
+        "ar": [
+          "تقويس أسفل الظهر بدل استخدام عضلات المؤخرة.",
+          "الدفع بأطراف القدمين بدل الكعبين."
+        ]
+      },
+      "videoIds": {
+        "en": "5P1sc1h5ef8",
+        "fr": "QmV4LizNRE4",
+        "ar": "BytgvgZiSrw"
+      }
+    },
+    {
+      "id": "incline_chest_press_machine",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "chest",
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "triceps"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "shoulder_pain"
+      ],
+      "avoidReason": "Pressing at an upward angle loads the front of the shoulder joint.",
+      "name": {
+        "en": "Incline chest press machine",
+        "fr": "Presse à pectoraux inclinée (machine)",
+        "ar": "جهاز ضغط الصدر المائل"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the seat so the handles line up with your upper chest.",
+          "Sit with your back against the pad, shoulders down and back.",
+          "Breathe out and press the handles up and away without locking your elbows.",
+          "Return slowly, over about 2 seconds, until you feel a light stretch in the chest."
+        ],
+        "fr": [
+          "Réglez le siège pour que les poignées soient au niveau du haut de la poitrine.",
+          "Dos contre le dossier, épaules basses et en arrière.",
+          "Expirez et poussez les poignées vers le haut sans verrouiller les coudes.",
+          "Revenez lentement, en 2 secondes environ, jusqu'à un léger étirement des pectoraux."
+        ],
+        "ar": [
+          "اضبط المقعد بحيث تكون المقابض في مستوى أعلى صدرك.",
+          "اجلس وظهرك على المسند والكتفان للأسفل وللخلف.",
+          "ازفر وادفع المقابض للأعلى دون قفل المرفقين.",
+          "عُد ببطء خلال ثانيتين تقريبًا حتى تشعر بتمدد خفيف في الصدر."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Shoulders rolling forward off the pad.",
+          "Locking the elbows hard at the top.",
+          "Letting the weight drop back quickly."
+        ],
+        "fr": [
+          "Épaules qui avancent et quittent le dossier.",
+          "Verrouiller les coudes en haut.",
+          "Laisser revenir la charge trop vite."
+        ],
+        "ar": [
+          "تقدّم الكتفين وابتعادهما عن المسند.",
+          "قفل المرفقين بقوة في الأعلى.",
+          "ترك الوزن يرجع بسرعة."
+        ]
+      },
+      "videoIds": {
+        "en": "VesHgJR14E8",
+        "fr": "RUMM3emjvWg",
+        "ar": "2caIbxcYQSU"
+      }
+    },
+    {
+      "id": "chest_supported_row_machine",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "upper_back",
+        "lats"
+      ],
+      "secondaryMuscles": [
+        "biceps",
+        "shoulders"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Chest-supported row machine",
+        "fr": "Rowing machine appui poitrine",
+        "ar": "جهاز السحب بمسند الصدر"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the seat so the chest pad sits at your upper chest and you can just reach the handles.",
+          "Keep your chest on the pad the whole time.",
+          "Pull your elbows back and squeeze your shoulder blades together.",
+          "Return slowly until your arms are straight."
+        ],
+        "fr": [
+          "Réglez le siège pour que l'appui soit en haut de la poitrine et que vous atteigniez juste les poignées.",
+          "Gardez la poitrine contre l'appui pendant tout le mouvement.",
+          "Tirez les coudes vers l'arrière et serrez les omoplates.",
+          "Revenez lentement jusqu'à bras tendus."
+        ],
+        "ar": [
+          "اضبط المقعد بحيث يكون مسند الصدر عند أعلى صدرك وتصل إلى المقابض بالكاد.",
+          "أبقِ صدرك على المسند طوال الحركة.",
+          "اسحب مرفقيك للخلف واضغط لوحي الكتف معًا.",
+          "عُد ببطء حتى تستقيم ذراعاك."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Lifting the chest off the pad to swing the weight.",
+          "Shrugging the shoulders toward the ears."
+        ],
+        "fr": [
+          "Décoller la poitrine pour donner de l'élan.",
+          "Hausser les épaules vers les oreilles."
+        ],
+        "ar": [
+          "إبعاد الصدر عن المسند لأرجحة الوزن.",
+          "رفع الكتفين نحو الأذنين."
+        ]
+      },
+      "videoIds": {
+        "en": "SC_Fg-fbzKQ",
+        "fr": "JSSqzeLFxno",
+        "ar": "I4og0VtFUFg"
+      }
+    },
+    {
+      "id": "rear_delt_fly_machine",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "shoulders",
+        "upper_back"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Rear delt fly machine",
+        "fr": "Oiseau à la machine",
+        "ar": "جهاز الكتف الخلفي"
+      },
+      "setupSteps": {
+        "en": [
+          "Sit facing the pad and set the handles to the rear position.",
+          "Set the seat so the handles are at shoulder height.",
+          "With your arms slightly bent, open them back in a wide arc.",
+          "Squeeze between your shoulder blades, then return slowly."
+        ],
+        "fr": [
+          "Asseyez-vous face au dossier et placez les poignées en position arrière.",
+          "Réglez le siège pour que les poignées soient à hauteur d'épaules.",
+          "Bras légèrement fléchis, ouvrez-les vers l'arrière en arc de cercle.",
+          "Serrez entre les omoplates puis revenez lentement."
+        ],
+        "ar": [
+          "اجلس مواجهًا للمسند واضبط المقابض على الوضع الخلفي.",
+          "اضبط المقعد بحيث تكون المقابض في مستوى الكتفين.",
+          "افتح ذراعيك للخلف بقوس واسع مع ثني خفيف في المرفقين.",
+          "اضغط بين لوحي الكتف ثم عُد ببطء."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Using a weight so heavy that you swing your body.",
+          "Bending the elbows into a row.",
+          "Shrugging the shoulders."
+        ],
+        "fr": [
+          "Prendre une charge si lourde que le corps se balance.",
+          "Plier les coudes comme pour un rowing.",
+          "Hausser les épaules."
+        ],
+        "ar": [
+          "استخدام وزن ثقيل يجعلك تؤرجح جسمك.",
+          "ثني المرفقين كأنها حركة سحب.",
+          "رفع الكتفين نحو الأذنين."
+        ]
+      },
+      "videoIds": {
+        "en": "JL8nHvZcAK8",
+        "fr": "wREyfsgohb0",
+        "ar": "evfADz6GUCc"
+      }
+    },
+    {
+      "id": "lying_leg_curl",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "calves"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Lying leg curl",
+        "fr": "Leg curl allongé",
+        "ar": "ثني الساقين نائمًا على الجهاز"
+      },
+      "setupSteps": {
+        "en": [
+          "Lie face down with your knees just past the edge of the bench.",
+          "Set the pad just above your heels.",
+          "Keep your hips pressed into the bench and hold the handles.",
+          "Curl your heels toward your glutes, then lower slowly."
+        ],
+        "fr": [
+          "Allongez-vous sur le ventre, genoux juste au bord du banc.",
+          "Placez le boudin juste au-dessus des talons.",
+          "Gardez les hanches plaquées sur le banc et tenez les poignées.",
+          "Ramenez les talons vers les fessiers puis redescendez lentement."
+        ],
+        "ar": [
+          "استلقِ على بطنك والركبتان خارج حافة المقعد قليلًا.",
+          "اضبط الوسادة فوق الكعبين مباشرة.",
+          "أبقِ وركيك ملتصقين بالمقعد وأمسك المقابض.",
+          "اثنِ ساقيك لتقريب الكعبين من المؤخرة ثم انزل ببطء."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Hips lifting off the bench.",
+          "Dropping the weight quickly on the way down."
+        ],
+        "fr": [
+          "Hanches qui décollent du banc.",
+          "Laisser retomber la charge rapidement."
+        ],
+        "ar": [
+          "ارتفاع الوركين عن المقعد.",
+          "إنزال الوزن بسرعة."
+        ]
+      },
+      "videoIds": {
+        "en": "i6m3Vp9H40Y",
+        "fr": "RGVl-EhqFN8",
+        "ar": "_Tj3NOuL5gY"
+      }
+    },
+    {
+      "id": "preacher_curl_machine",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "biceps"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Preacher curl machine",
+        "fr": "Curl pupitre à la machine",
+        "ar": "جهاز البايسبس على المسند"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the seat so your armpits rest on the top of the pad.",
+          "Rest your upper arms flat on the pad and hold the handles, palms up.",
+          "Breathe out and curl up without lifting your elbows.",
+          "Lower slowly until your arms are almost straight."
+        ],
+        "fr": [
+          "Réglez le siège pour que les aisselles reposent sur le haut du pupitre.",
+          "Bras à plat sur le pupitre, saisissez les poignées paumes vers le haut.",
+          "Expirez et montez sans décoller les coudes.",
+          "Redescendez lentement jusqu'à bras presque tendus."
+        ],
+        "ar": [
+          "اضبط المقعد بحيث يرتكز إبطاك على أعلى الوسادة.",
+          "ضع ذراعيك مسطحتين على الوسادة وأمسك المقابض والكفان للأعلى.",
+          "ازفر واثنِ ذراعيك دون رفع المرفقين.",
+          "أنزل ببطء حتى تكاد ذراعاك تستقيمان."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Lifting the elbows off the pad.",
+          "Letting the weight snap the arms straight at the bottom."
+        ],
+        "fr": [
+          "Décoller les coudes du pupitre.",
+          "Laisser la charge tendre les bras d'un coup en bas."
+        ],
+        "ar": [
+          "رفع المرفقين عن الوسادة.",
+          "ترك الوزن يفرد الذراعين فجأة في الأسفل."
+        ]
+      },
+      "videoIds": {
+        "en": "AR-oARBkYxI",
+        "fr": "E4EvKpLKBZ4",
+        "ar": "lP9X6XNxFBQ"
+      }
+    },
+    {
+      "id": "knee_raise_station",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "core"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "lower_back_pain"
+      ],
+      "avoidReason": "Lifting the legs from a hanging position pulls on the lower back through the hip flexors.",
+      "name": {
+        "en": "Knee raise station",
+        "fr": "Relevé de genoux (chaise romaine)",
+        "ar": "رفع الركبتين على الكرسي الروماني"
+      },
+      "setupSteps": {
+        "en": [
+          "Step up, rest your forearms on the elbow pads and your back against the back pad.",
+          "Hold the handles and let your legs hang.",
+          "Breathe out and bring your knees toward your chest, tilting your hips up.",
+          "Lower your legs slowly without swinging."
+        ],
+        "fr": [
+          "Montez, posez les avant-bras sur les appuis et le dos contre le dossier.",
+          "Tenez les poignées et laissez pendre les jambes.",
+          "Expirez et ramenez les genoux vers la poitrine en enroulant le bassin.",
+          "Redescendez les jambes lentement sans balancer."
+        ],
+        "ar": [
+          "اصعد وضع ساعديك على وسائد المرفقين وظهرك على المسند.",
+          "أمسك المقابض واترك ساقيك متدليتين.",
+          "ازفر وقرّب ركبتيك من صدرك مع رفع الحوض قليلًا.",
+          "أنزل ساقيك ببطء دون أرجحة."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Swinging the legs to gain momentum.",
+          "Arching the lower back away from the pad."
+        ],
+        "fr": [
+          "Balancer les jambes pour prendre de l'élan.",
+          "Cambrer le bas du dos en le décollant du dossier."
+        ],
+        "ar": [
+          "أرجحة الساقين لأخذ الزخم.",
+          "تقويس أسفل الظهر وإبعاده عن المسند."
+        ]
+      },
+      "videoIds": {
+        "en": "7KDDZtaUaxw",
+        "fr": "HOLVMwSD8Vw",
+        "ar": "rqrXVwVKWcE"
+      }
+    },
+    {
+      "id": "bike_5min",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "quads"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "calves"
+      ],
+      "measure": "DURATION_SEC",
+      "warmupOnly": true,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Stationary bike (5 min)",
+        "fr": "Vélo d'appartement (5 min)",
+        "ar": "الدراجة الثابتة (5 دقائق)"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the seat at hip height when standing next to the bike.",
+          "Sit with a slight bend in your knee at the bottom of the pedal stroke.",
+          "Choose a low resistance.",
+          "Pedal at an easy pace where you can still talk for 5 minutes."
+        ],
+        "fr": [
+          "Réglez la selle à hauteur de hanche, debout à côté du vélo.",
+          "Le genou reste légèrement fléchi quand la pédale est en bas.",
+          "Choisissez une résistance faible.",
+          "Pédalez 5 minutes à un rythme facile qui permet de parler."
+        ],
+        "ar": [
+          "اضبط المقعد في مستوى الورك وأنت واقف بجانب الدراجة.",
+          "اجلس بحيث تبقى الركبة مثنية قليلًا عندما تكون الدواسة في الأسفل.",
+          "اختر مقاومة منخفضة.",
+          "حرّك الدواسات بوتيرة سهلة تسمح لك بالكلام لمدة 5 دقائق."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Seat too low, which strains the knees.",
+          "Starting too hard and getting out of breath."
+        ],
+        "fr": [
+          "Selle trop basse, ce qui sollicite les genoux.",
+          "Partir trop fort et s'essouffler."
+        ],
+        "ar": [
+          "المقعد منخفض جدًا مما يرهق الركبتين.",
+          "البدء بقوة كبيرة وانقطاع النفس."
+        ]
+      },
+      "videoIds": {
+        "en": "NwwDBARCGgo"
+      }
+    },
+    {
+      "id": "treadmill_walk_5min",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "quads",
+        "calves"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "measure": "DURATION_SEC",
+      "warmupOnly": true,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Treadmill walk (5 min)",
+        "fr": "Marche sur tapis (5 min)",
+        "ar": "المشي على جهاز المشي (5 دقائق)"
+      },
+      "setupSteps": {
+        "en": [
+          "Clip the safety key to your clothes.",
+          "Stand on the side rails, start at the slowest speed, then step onto the belt.",
+          "Walk tall with relaxed shoulders, swinging your arms.",
+          "Build up to a brisk pace for 5 minutes."
+        ],
+        "fr": [
+          "Accrochez la clé de sécurité à vos vêtements.",
+          "Placez-vous sur les bords latéraux, démarrez à la vitesse minimale, puis montez sur le tapis.",
+          "Marchez droit, épaules relâchées, en balançant les bras.",
+          "Accélérez jusqu'à une marche rapide pendant 5 minutes."
+        ],
+        "ar": [
+          "ثبّت مفتاح الأمان على ملابسك.",
+          "قف على الحافتين الجانبيتين، وشغّل الجهاز على أبطأ سرعة، ثم اصعد على الحزام.",
+          "امشِ مستقيمًا مع كتفين مرتاحين وحرّك ذراعيك.",
+          "زِد السرعة تدريجيًا إلى مشي سريع لمدة 5 دقائق."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Holding the handrails the whole time.",
+          "Looking down at your feet."
+        ],
+        "fr": [
+          "Se tenir aux barres tout le temps.",
+          "Regarder ses pieds."
+        ],
+        "ar": [
+          "الإمساك بالمقابض طوال الوقت.",
+          "النظر إلى القدمين."
+        ]
+      },
+      "videoIds": {
+        "en": "76XnbF5DBFY"
+      }
+    },
+    {
+      "id": "elliptical_5min",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "quads",
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings",
+        "shoulders"
+      ],
+      "measure": "DURATION_SEC",
+      "warmupOnly": true,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Elliptical (5 min)",
+        "fr": "Vélo elliptique (5 min)",
+        "ar": "الجهاز الإهليلجي (5 دقائق)"
+      },
+      "setupSteps": {
+        "en": [
+          "Step on and hold the moving handles.",
+          "Keep your whole foot on the pedals.",
+          "Stand tall with your core lightly braced.",
+          "Move at an easy, steady pace for 5 minutes."
+        ],
+        "fr": [
+          "Montez et tenez les poignées mobiles.",
+          "Gardez tout le pied sur les pédales.",
+          "Tenez-vous droit, ventre légèrement gainé.",
+          "Avancez à un rythme facile et régulier pendant 5 minutes."
+        ],
+        "ar": [
+          "اصعد وأمسك المقابض المتحركة.",
+          "أبقِ كامل القدم على الدواسات.",
+          "قف مستقيمًا مع شدّ خفيف لعضلات البطن.",
+          "تحرك بوتيرة سهلة ومنتظمة لمدة 5 دقائق."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Leaning heavily on the handles.",
+          "Rising onto the toes."
+        ],
+        "fr": [
+          "S'appuyer fortement sur les poignées.",
+          "Monter sur la pointe des pieds."
+        ],
+        "ar": [
+          "الاتكاء بقوة على المقابض.",
+          "الارتفاع على أطراف الأصابع."
+        ]
+      },
+      "videoIds": {
+        "en": "YWfswVvOaiI"
+      }
+    },
+    {
+      "id": "incline_treadmill_walk",
+      "equipment": "MACHINE",
+      "primaryMuscles": [
+        "quads"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "hamstrings",
+        "calves"
+      ],
+      "measure": "DURATION_SEC",
+      "warmupOnly": false,
+      "finisherOnly": true,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "knee_pain"
+      ],
+      "avoidReason": "A long uphill walk loads the knees.",
+      "name": {
+        "en": "Incline treadmill walk",
+        "fr": "Marche inclinée sur tapis",
+        "ar": "المشي المائل على السير"
+      },
+      "setupSteps": {
+        "en": [
+          "Step on while the belt is stopped, then start at a slow pace.",
+          "Raise the incline and the speed step by step.",
+          "10–12 % incline, a pace where you can still talk, don't hold the rails.",
+          "Stand tall and keep a steady pace until the time is up.",
+          "Lower the incline and the speed for the last minute before you step off."
+        ],
+        "fr": [
+          "Montez sur le tapis à l'arrêt, puis démarrez lentement.",
+          "Augmentez l'inclinaison et la vitesse progressivement.",
+          "10–12 % d'inclinaison, un rythme qui permet encore de parler, sans tenir les barres.",
+          "Restez droit et gardez un rythme régulier jusqu'à la fin du temps.",
+          "Baissez l'inclinaison et la vitesse la dernière minute avant de descendre."
+        ],
+        "ar": [
+          "اصعد على السير وهو متوقف ثم ابدأ بسرعة بطيئة.",
+          "ارفع الميلان والسرعة تدريجيًا.",
+          "ميلان 10–12 %، وبوتيرة تسمح لك بالكلام، ولا تمسك بالمقابض.",
+          "قف مستقيمًا وحافظ على وتيرة ثابتة حتى نهاية الوقت.",
+          "اخفض الميلان والسرعة في الدقيقة الأخيرة قبل النزول."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Holding the rails, which makes the walk much easier.",
+          "Leaning far forward on a steep incline.",
+          "Going so fast that you cannot talk."
+        ],
+        "fr": [
+          "Tenir les barres, ce qui rend la marche bien plus facile.",
+          "Se pencher loin en avant sur une forte pente.",
+          "Aller si vite qu'on ne peut plus parler."
+        ],
+        "ar": [
+          "الإمساك بالمقابض مما يجعل المشي أسهل بكثير.",
+          "الميل كثيرًا للأمام على ميلان شديد.",
+          "المشي بسرعة لا تسمح لك بالكلام."
+        ]
+      },
+      "videoIds": {
+        "en": "9ccVxEvWtpA",
+        "ar": "fQ6gJdjjcQ8"
+      }
+    },
+    {
+      "id": "march_in_place_5min",
+      "equipment": "BODYWEIGHT",
+      "primaryMuscles": [
+        "quads"
+      ],
+      "secondaryMuscles": [
+        "calves",
+        "glutes"
+      ],
+      "measure": "DURATION_SEC",
+      "warmupOnly": true,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "March in place (5 min)",
+        "fr": "Marche sur place (5 min)",
+        "ar": "المشي في المكان (5 دقائق)"
+      },
+      "setupSteps": {
+        "en": [
+          "Stand tall with your feet hip-width apart.",
+          "Lift one knee, then the other, as if walking.",
+          "Swing your arms gently in rhythm.",
+          "Keep an easy pace where you can still talk for 5 minutes."
+        ],
+        "fr": [
+          "Tenez-vous droit, pieds écartés à largeur de hanches.",
+          "Levez un genou puis l'autre, comme pour marcher.",
+          "Balancez doucement les bras en rythme.",
+          "Gardez 5 minutes un rythme facile qui permet de parler."
+        ],
+        "ar": [
+          "قف مستقيمًا وقدماك بعرض الوركين.",
+          "ارفع ركبة ثم الأخرى كأنك تمشي.",
+          "حرّك ذراعيك بلطف مع الإيقاع.",
+          "حافظ لمدة 5 دقائق على وتيرة سهلة تسمح لك بالكلام."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Starting too fast and getting out of breath.",
+          "Slumping forward instead of standing tall."
+        ],
+        "fr": [
+          "Partir trop vite et s'essouffler.",
+          "Se pencher en avant au lieu de rester droit."
+        ],
+        "ar": [
+          "البدء بسرعة كبيرة وانقطاع النفس.",
+          "الانحناء إلى الأمام بدل الوقوف مستقيمًا."
+        ]
+      },
+      "videoIds": {
+        "en": "u1gmWFvEluM",
+        "fr": "pNmyPIsqW3c"
+      }
+    },
+    {
+      "id": "seated_cable_row",
+      "equipment": "CABLE",
+      "primaryMuscles": [
+        "upper_back",
+        "lats"
+      ],
+      "secondaryMuscles": [
+        "biceps"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Seated cable row",
+        "fr": "Tirage horizontal à la poulie",
+        "ar": "التجديف بالكابل جالسًا"
+      },
+      "setupSteps": {
+        "en": [
+          "Sit on the bench with feet on the platform and knees slightly bent.",
+          "Hold the handle with arms straight and sit tall.",
+          "Brace your core and keep your spine neutral.",
+          "Breathe out and pull the handle to your belly, squeezing your shoulder blades.",
+          "Return slowly without rounding your back."
+        ],
+        "fr": [
+          "Asseyez-vous, pieds sur les cales, genoux légèrement fléchis.",
+          "Tenez la poignée bras tendus et redressez-vous.",
+          "Gainez le ventre et gardez le dos neutre.",
+          "Expirez et tirez la poignée vers le ventre en serrant les omoplates.",
+          "Revenez lentement sans arrondir le dos."
+        ],
+        "ar": [
+          "اجلس على المقعد وقدماك على المنصة وركبتاك مثنيتان قليلًا.",
+          "أمسك المقبض والذراعان مستقيمتان واجلس مستقيمًا.",
+          "شدّ عضلات البطن وحافظ على استقامة ظهرك.",
+          "ازفر واسحب المقبض نحو بطنك مع ضم لوحي الكتفين.",
+          "عُد ببطء دون أن يتحدّب ظهرك."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Rocking the torso back and forth.",
+          "Rounding the lower back when reaching forward.",
+          "Shrugging the shoulders."
+        ],
+        "fr": [
+          "Balancer le buste d'avant en arrière.",
+          "Arrondir le bas du dos en allant vers l'avant.",
+          "Hausser les épaules."
+        ],
+        "ar": [
+          "تأرجح الجذع إلى الأمام والخلف.",
+          "تحدّب أسفل الظهر عند الامتداد إلى الأمام.",
+          "رفع الكتفين."
+        ]
+      },
+      "videoIds": {
+        "en": "xQNrFHEMhI4"
+      }
+    },
+    {
+      "id": "cable_lateral_raise",
+      "equipment": "CABLE",
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "upper_back"
+      ],
+      "measure": "REPS_PER_SIDE",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "shoulder_pain"
+      ],
+      "avoidReason": "Raising the arm to the side can pinch a painful shoulder.",
+      "name": {
+        "en": "Cable lateral raise",
+        "fr": "Élévation latérale à la poulie",
+        "ar": "الرفع الجانبي بالكابل"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the pulley at the lowest position and attach a single handle.",
+          "Stand side-on and hold the handle with the far hand.",
+          "Keep a slight bend in your elbow and your core braced.",
+          "Breathe out and raise your arm out to the side to shoulder height.",
+          "Lower slowly, then switch sides after the set."
+        ],
+        "fr": [
+          "Réglez la poulie tout en bas avec une poignée simple.",
+          "Placez-vous de profil et tenez la poignée avec la main éloignée.",
+          "Gardez le coude légèrement fléchi et le ventre gainé.",
+          "Expirez et levez le bras sur le côté jusqu'à hauteur d'épaule.",
+          "Redescendez lentement, puis changez de côté après la série."
+        ],
+        "ar": [
+          "اضبط البكرة في أدنى وضع وثبّت مقبضًا مفردًا.",
+          "قف بشكل جانبي وأمسك المقبض باليد البعيدة.",
+          "أبقِ المرفق مثنيًا قليلًا وشدّ عضلات البطن.",
+          "ازفر وارفع ذراعك جانبيًا حتى مستوى الكتف.",
+          "أنزل ببطء ثم بدّل الجهة بعد المجموعة."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Raising the arm above shoulder height.",
+          "Leaning away to swing the weight up."
+        ],
+        "fr": [
+          "Monter le bras au-dessus de l'épaule.",
+          "Se pencher pour lancer la charge."
+        ],
+        "ar": [
+          "رفع الذراع فوق مستوى الكتف.",
+          "الميل بعيدًا لتأرجح الوزن إلى الأعلى."
+        ]
+      },
+      "videoIds": {
+        "en": "-CAGLnWUkWA"
+      }
+    },
+    {
+      "id": "face_pull",
+      "equipment": "CABLE",
+      "primaryMuscles": [
+        "shoulders",
+        "upper_back"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Face pull",
+        "fr": "Face pull",
+        "ar": "السحب نحو الوجه"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the pulley at upper chest height with a rope attachment.",
+          "Hold the rope ends with palms facing each other.",
+          "Step back until your arms are straight and stand tall.",
+          "Breathe out and pull the rope toward your face, elbows high and wide.",
+          "Return slowly until your arms are straight."
+        ],
+        "fr": [
+          "Réglez la poulie à hauteur du haut de la poitrine avec une corde.",
+          "Tenez les extrémités de la corde, paumes face à face.",
+          "Reculez jusqu'à bras tendus et tenez-vous droit.",
+          "Expirez et tirez la corde vers le visage, coudes hauts et écartés.",
+          "Revenez lentement jusqu'à bras tendus."
+        ],
+        "ar": [
+          "اضبط البكرة في مستوى أعلى الصدر مع حبل.",
+          "أمسك طرفي الحبل وكفاك متقابلتان.",
+          "تراجع حتى تستقيم ذراعاك وقف مستقيمًا.",
+          "ازفر واسحب الحبل نحو وجهك مع رفع المرفقين وإبعادهما.",
+          "عُد ببطء حتى تستقيم ذراعاك."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Leaning back to pull the weight.",
+          "Letting the elbows drop low."
+        ],
+        "fr": [
+          "Se pencher en arrière pour tirer.",
+          "Laisser les coudes descendre."
+        ],
+        "ar": [
+          "الميل إلى الخلف لسحب الوزن.",
+          "ترك المرفقين ينخفضان."
+        ]
+      },
+      "videoIds": {
+        "en": "rep-qVOkqgk"
+      }
+    },
+    {
+      "id": "cable_chest_fly",
+      "equipment": "CABLE",
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [
+        "shoulders"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "shoulder_pain"
+      ],
+      "avoidReason": "The wide-arm stretch strains the front of the shoulder.",
+      "name": {
+        "en": "Cable chest fly",
+        "fr": "Écarté à la poulie",
+        "ar": "تفتيح الصدر بالكابل"
+      },
+      "setupSteps": {
+        "en": [
+          "Set both pulleys at shoulder height with single handles.",
+          "Hold one handle in each hand and take a small step forward.",
+          "Stand in a split stance with a slight bend in your elbows.",
+          "Breathe out and bring your hands together in front of your chest.",
+          "Open slowly only until you feel a light stretch."
+        ],
+        "fr": [
+          "Réglez les deux poulies à hauteur d'épaules avec des poignées simples.",
+          "Prenez une poignée dans chaque main et faites un petit pas en avant.",
+          "Placez-vous en fente légère, coudes un peu fléchis.",
+          "Expirez et rapprochez les mains devant la poitrine.",
+          "Ouvrez lentement, juste jusqu'à un léger étirement."
+        ],
+        "ar": [
+          "اضبط البكرتين في مستوى الكتفين مع مقابض مفردة.",
+          "أمسك مقبضًا بكل يد وتقدّم خطوة صغيرة.",
+          "قف وإحدى القدمين أمام الأخرى مع ثني خفيف في المرفقين.",
+          "ازفر واجمع يديك أمام صدرك.",
+          "افتح ببطء فقط حتى تشعر بتمدد خفيف."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Bending the elbows so it becomes a press.",
+          "Letting the arms go too far back."
+        ],
+        "fr": [
+          "Plier les coudes au point d'en faire un développé.",
+          "Laisser les bras partir trop loin en arrière."
+        ],
+        "ar": [
+          "ثني المرفقين كثيرًا فتتحول الحركة إلى دفع.",
+          "ترك الذراعين تعودان إلى الخلف أكثر من اللازم."
+        ]
+      },
+      "videoIds": {
+        "en": "8Um35Es-ROE"
+      }
+    },
+    {
+      "id": "cable_pull_through",
+      "equipment": "CABLE",
+      "primaryMuscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "lower_back"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "lower_back_pain"
+      ],
+      "avoidReason": "The hip hinge loads the lower back if the spine is not held neutral.",
+      "name": {
+        "en": "Cable pull-through",
+        "fr": "Pull-through à la poulie",
+        "ar": "السحب بين الساقين بالكابل"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the pulley at the lowest position with a rope attachment.",
+          "Face away, hold the rope between your legs and step forward.",
+          "Stand with feet wider than hips and knees soft.",
+          "Push your hips back with a neutral spine until you feel your hamstrings.",
+          "Breathe out and squeeze your glutes to stand tall."
+        ],
+        "fr": [
+          "Réglez la poulie tout en bas avec une corde.",
+          "Dos à la machine, tenez la corde entre les jambes et avancez.",
+          "Pieds plus larges que les hanches, genoux souples.",
+          "Poussez les hanches en arrière, dos neutre, jusqu'à sentir les ischios.",
+          "Expirez et serrez les fessiers pour vous redresser."
+        ],
+        "ar": [
+          "اضبط البكرة في أدنى وضع مع حبل.",
+          "أدر ظهرك للجهاز وأمسك الحبل بين ساقيك ثم تقدّم.",
+          "قف وقدماك أوسع من الوركين وركبتاك مرنتان.",
+          "ادفع وركيك إلى الخلف مع ظهر مستقيم حتى تشعر بأوتار الركبة.",
+          "ازفر واشدد عضلات الأرداف لتقف مستقيمًا."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Rounding the back at the bottom.",
+          "Pulling with the arms instead of the hips.",
+          "Leaning back at the top."
+        ],
+        "fr": [
+          "Arrondir le dos en bas.",
+          "Tirer avec les bras au lieu des hanches.",
+          "Se pencher en arrière en haut."
+        ],
+        "ar": [
+          "تحدّب الظهر في الأسفل.",
+          "السحب بالذراعين بدل الوركين.",
+          "الميل إلى الخلف في الأعلى."
+        ]
+      },
+      "videoIds": {
+        "en": "DbSF7ipBh5Y"
+      }
+    },
+    {
+      "id": "cable_glute_kickback",
+      "equipment": "CABLE",
+      "primaryMuscles": [
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings"
+      ],
+      "measure": "REPS_PER_SIDE",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Cable glute kickback",
+        "fr": "Kickback fessier à la poulie",
+        "ar": "ركل الأرداف للخلف بالكابل"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the pulley at the lowest position and attach an ankle strap.",
+          "Face the machine and hold it for balance.",
+          "Hinge slightly forward, brace your core and keep your spine neutral.",
+          "Breathe out and push your leg straight back by squeezing your glute.",
+          "Return slowly, then switch sides after the set."
+        ],
+        "fr": [
+          "Réglez la poulie tout en bas avec une sangle de cheville.",
+          "Face à la machine, tenez-vous pour l'équilibre.",
+          "Penchez-vous légèrement, gainez le ventre, dos neutre.",
+          "Expirez et poussez la jambe en arrière en serrant le fessier.",
+          "Revenez lentement, puis changez de côté après la série."
+        ],
+        "ar": [
+          "اضبط البكرة في أدنى وضع وثبّت حزام الكاحل.",
+          "قف مواجهًا للجهاز وأمسكه للتوازن.",
+          "انحنِ قليلًا إلى الأمام وشدّ عضلات البطن وحافظ على استقامة ظهرك.",
+          "ازفر وادفع ساقك إلى الخلف بشدّ عضلة الأرداف.",
+          "عُد ببطء ثم بدّل الجهة بعد المجموعة."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Arching the lower back to kick higher.",
+          "Swinging the leg with momentum."
+        ],
+        "fr": [
+          "Cambrer le bas du dos pour monter plus haut.",
+          "Balancer la jambe avec de l'élan."
+        ],
+        "ar": [
+          "زيادة انحناء أسفل الظهر للركل أعلى.",
+          "تأرجح الساق بالاندفاع."
+        ]
+      },
+      "videoIds": {
+        "en": "8UzzL5thzRg"
+      }
+    },
+    {
+      "id": "triceps_pushdown",
+      "equipment": "CABLE",
+      "primaryMuscles": [
+        "triceps"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Triceps pushdown",
+        "fr": "Extension des triceps à la poulie haute",
+        "ar": "دفع الترايسبس للأسفل"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the pulley at the top with a rope or bar.",
+          "Stand tall, feet hip-width apart, core braced.",
+          "Tuck your elbows against your sides.",
+          "Breathe out and push down until your arms are straight.",
+          "Let your hands rise slowly to chest height, elbows still."
+        ],
+        "fr": [
+          "Réglez la poulie en haut avec une corde ou une barre.",
+          "Tenez-vous droit, pieds largeur de hanches, ventre gainé.",
+          "Collez les coudes contre le corps.",
+          "Expirez et poussez vers le bas jusqu'à bras tendus.",
+          "Laissez remonter les mains lentement à hauteur de poitrine, coudes fixes."
+        ],
+        "ar": [
+          "اضبط البكرة في الأعلى مع حبل أو عارضة.",
+          "قف مستقيمًا وقدماك بعرض الوركين مع شدّ البطن.",
+          "ألصق مرفقيك بجانبيك.",
+          "ازفر وادفع إلى الأسفل حتى تستقيم ذراعاك.",
+          "اترك يديك ترتفعان ببطء إلى مستوى الصدر مع ثبات المرفقين."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Letting the elbows drift forward.",
+          "Leaning over the bar to push with body weight."
+        ],
+        "fr": [
+          "Laisser les coudes partir vers l'avant.",
+          "Se pencher sur la barre pour pousser avec le poids du corps."
+        ],
+        "ar": [
+          "ترك المرفقين يتحركان إلى الأمام.",
+          "الانحناء فوق العارضة للدفع بوزن الجسم."
+        ]
+      },
+      "videoIds": {
+        "en": "_w-HpW70nSQ",
+        "fr": "ADRve8qqC1U",
+        "ar": "10TmUJJs13Q"
+      }
+    },
+    {
+      "id": "cable_biceps_curl",
+      "equipment": "CABLE",
+      "primaryMuscles": [
+        "biceps"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Cable biceps curl",
+        "fr": "Curl biceps à la poulie",
+        "ar": "ثني البايسبس بالكابل"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the pulley at the lowest position with a straight bar.",
+          "Hold the bar with palms facing up, hands shoulder-width apart.",
+          "Stand tall with elbows at your sides and core braced.",
+          "Breathe out and curl the bar toward your shoulders.",
+          "Lower slowly until your arms are straight."
+        ],
+        "fr": [
+          "Réglez la poulie tout en bas avec une barre droite.",
+          "Tenez la barre paumes vers le haut, mains largeur d'épaules.",
+          "Tenez-vous droit, coudes le long du corps, ventre gainé.",
+          "Expirez et enroulez la barre vers les épaules.",
+          "Redescendez lentement jusqu'à bras tendus."
+        ],
+        "ar": [
+          "اضبط البكرة في أدنى وضع مع عارضة مستقيمة.",
+          "أمسك العارضة وكفاك إلى الأعلى بعرض الكتفين.",
+          "قف مستقيمًا ومرفقاك بجانبيك مع شدّ البطن.",
+          "ازفر واثنِ ذراعيك لرفع العارضة نحو كتفيك.",
+          "أنزل ببطء حتى تستقيم ذراعاك."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Swinging the back to lift the weight.",
+          "Moving the elbows forward."
+        ],
+        "fr": [
+          "Balancer le dos pour soulever la charge.",
+          "Avancer les coudes."
+        ],
+        "ar": [
+          "تأرجح الظهر لرفع الوزن.",
+          "تحريك المرفقين إلى الأمام."
+        ]
+      },
+      "videoIds": {
+        "en": "2MUEL4nL6hA"
+      }
+    },
+    {
+      "id": "pallof_press",
+      "equipment": "CABLE",
+      "primaryMuscles": [
+        "core"
+      ],
+      "secondaryMuscles": [
+        "glutes"
+      ],
+      "measure": "REPS_PER_SIDE",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Pallof press",
+        "fr": "Pallof press",
+        "ar": "ضغط بالوف"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the pulley at chest height with a single handle.",
+          "Stand side-on and hold the handle with both hands at your chest.",
+          "Step away until you feel the cable pull, feet hip-width apart.",
+          "Brace your core and press your hands straight forward without twisting.",
+          "Bring your hands back slowly, then switch sides after the set."
+        ],
+        "fr": [
+          "Réglez la poulie à hauteur de poitrine avec une poignée simple.",
+          "De profil, tenez la poignée à deux mains contre la poitrine.",
+          "Écartez-vous jusqu'à sentir la tension, pieds largeur de hanches.",
+          "Gainez le ventre et poussez les mains droit devant sans tourner.",
+          "Ramenez les mains lentement, puis changez de côté après la série."
+        ],
+        "ar": [
+          "اضبط البكرة في مستوى الصدر مع مقبض مفرد.",
+          "قف بشكل جانبي وأمسك المقبض بكلتا يديك عند صدرك.",
+          "ابتعد حتى تشعر بشدّ الكابل وقدماك بعرض الوركين.",
+          "شدّ عضلات البطن وادفع يديك إلى الأمام مباشرة دون أن تلتف.",
+          "أعد يديك ببطء ثم بدّل الجهة بعد المجموعة."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Letting the cable twist your body.",
+          "Holding your breath."
+        ],
+        "fr": [
+          "Laisser le câble faire tourner le corps.",
+          "Bloquer la respiration."
+        ],
+        "ar": [
+          "ترك الكابل يلفّ جسمك.",
+          "حبس النفس."
+        ]
+      },
+      "videoIds": {
+        "en": "n8ZZG9gElhs"
+      }
+    },
+    {
+      "id": "cable_wood_chop",
+      "equipment": "CABLE",
+      "primaryMuscles": [
+        "core"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS_PER_SIDE",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "lower_back_pain"
+      ],
+      "avoidReason": "Twisting under load can strain the lower back.",
+      "name": {
+        "en": "Cable wood chop",
+        "fr": "Wood chop à la poulie",
+        "ar": "قطع الخشب بالكابل"
+      },
+      "setupSteps": {
+        "en": [
+          "Set a single handle on a high pulley and stand side-on to the machine.",
+          "Hold the handle with both hands, feet shoulder-width apart, knees soft.",
+          "Pull the handle down and across your body to the opposite hip, turning from your torso.",
+          "Keep your arms long and return slowly. Do all the reps, then switch sides."
+        ],
+        "fr": [
+          "Fixez une poignée simple sur une poulie haute et placez-vous de profil.",
+          "Tenez la poignée à deux mains, pieds largeur d'épaules, genoux souples.",
+          "Tirez la poignée en diagonale vers la hanche opposée en tournant le buste.",
+          "Gardez les bras longs et revenez lentement. Faites toutes les répétitions puis changez de côté."
+        ],
+        "ar": [
+          "ثبّت مقبضًا مفردًا على البكرة العلوية وقف بجانب الجهاز.",
+          "أمسك المقبض بيديك والقدمان بعرض الكتفين والركبتان مرنتان.",
+          "اسحب المقبض قطريًا نحو الورك المقابل مع لف الجذع.",
+          "أبقِ ذراعيك ممدودتين وعُد ببطء. أكمل التكرارات ثم بدّل الجهة."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Pulling with the arms instead of turning the torso.",
+          "Twisting the lower back with locked hips and knees.",
+          "Using a weight that is too heavy."
+        ],
+        "fr": [
+          "Tirer avec les bras au lieu de tourner le buste.",
+          "Tordre le bas du dos avec hanches et genoux bloqués.",
+          "Prendre une charge trop lourde."
+        ],
+        "ar": [
+          "السحب بالذراعين بدل لف الجذع.",
+          "لي أسفل الظهر مع تثبيت الوركين والركبتين.",
+          "استخدام وزن ثقيل جدًا."
+        ]
+      },
+      "videoIds": {
+        "en": "pAplQXk3dkU",
+        "fr": "iwGH_mOd8X0",
+        "ar": "aICsdNLsbKY"
+      }
+    },
+    {
+      "id": "kneeling_cable_crunch",
+      "equipment": "CABLE",
+      "primaryMuscles": [
+        "core"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "lower_back_pain",
+        "neck_pain"
+      ],
+      "avoidReason": "Loaded spinal flexion with the hands by the head can strain the lower back and neck.",
+      "name": {
+        "en": "Kneeling cable crunch",
+        "fr": "Crunch à genoux à la poulie",
+        "ar": "كرانش البطن بالكابل على الركبتين"
+      },
+      "setupSteps": {
+        "en": [
+          "Attach a rope to a high pulley and kneel facing the machine.",
+          "Hold the rope beside your head without pulling on your neck.",
+          "Breathe out and crunch your ribs toward your hips. Your hips stay still.",
+          "Return slowly until your abs are stretched."
+        ],
+        "fr": [
+          "Fixez une corde sur une poulie haute et mettez-vous à genoux face à la machine.",
+          "Tenez la corde de chaque côté de la tête sans tirer sur la nuque.",
+          "Expirez et enroulez les côtes vers le bassin. Les hanches ne bougent pas.",
+          "Revenez lentement jusqu'à étirer les abdominaux."
+        ],
+        "ar": [
+          "ثبّت حبلًا على البكرة العلوية واجثُ على ركبتيك مواجهًا للجهاز.",
+          "أمسك الحبل بجانب رأسك دون شدّ رقبتك.",
+          "ازفر وقرّب أضلاعك نحو وركيك مع إبقاء الوركين ثابتين.",
+          "عُد ببطء حتى تتمدد عضلات البطن."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Sitting back on the heels so the hips do the work.",
+          "Pulling the head down with the arms."
+        ],
+        "fr": [
+          "S'asseoir sur les talons et faire le travail avec les hanches.",
+          "Tirer la tête vers le bas avec les bras."
+        ],
+        "ar": [
+          "الجلوس على الكعبين وترك الوركين يقومان بالعمل.",
+          "سحب الرأس للأسفل بالذراعين."
+        ]
+      },
+      "videoIds": {
+        "en": "kc0PRn372lo",
+        "fr": "VFINAHIeDUQ",
+        "ar": "rXTdyLLI1dE"
+      }
+    },
+    {
+      "id": "overhead_cable_triceps_extension",
+      "equipment": "CABLE",
+      "primaryMuscles": [
+        "triceps"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "shoulder_pain"
+      ],
+      "avoidReason": "Arms overhead under load can pinch a painful shoulder.",
+      "name": {
+        "en": "Overhead cable triceps extension",
+        "fr": "Extension triceps au-dessus de la tête à la poulie",
+        "ar": "تمديد الترايسبس فوق الرأس بالكابل"
+      },
+      "setupSteps": {
+        "en": [
+          "Attach a rope to a low pulley, take it over your head and face away from the machine.",
+          "Step forward into a split stance, elbows pointing up and close to your head.",
+          "Straighten your arms overhead without moving your elbows.",
+          "Lower slowly behind your head until you feel a stretch."
+        ],
+        "fr": [
+          "Fixez une corde sur une poulie basse, passez-la au-dessus de la tête, dos à la machine.",
+          "Avancez d'un pas en fente, coudes vers le haut et près de la tête.",
+          "Tendez les bras au-dessus de la tête sans bouger les coudes.",
+          "Redescendez lentement derrière la tête jusqu'à sentir l'étirement."
+        ],
+        "ar": [
+          "ثبّت حبلًا على البكرة السفلية ومرّره فوق رأسك وأعطِ ظهرك للجهاز.",
+          "تقدّم خطوة بوضعية الطعن والمرفقان للأعلى قريبان من الرأس.",
+          "افرد ذراعيك فوق رأسك دون تحريك المرفقين.",
+          "أنزل ببطء خلف رأسك حتى تشعر بالتمدد."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Elbows flaring out to the sides.",
+          "Arching the lower back to move the weight."
+        ],
+        "fr": [
+          "Coudes qui s'écartent sur les côtés.",
+          "Cambrer le bas du dos pour bouger la charge."
+        ],
+        "ar": [
+          "انفراج المرفقين إلى الجانبين.",
+          "تقويس أسفل الظهر لتحريك الوزن."
+        ]
+      },
+      "videoIds": {
+        "en": "57fWTQID-1Y",
+        "fr": "MpLi7Uc4wbI",
+        "ar": "1WxfkjJC2Ys"
+      }
+    },
+    {
+      "id": "dumbbell_bench_press",
+      "equipment": "DUMBBELL",
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "shoulder_pain"
+      ],
+      "avoidReason": "Pressing from the bottom stretch loads the front of the shoulder joint.",
+      "requires": [
+        "bench"
+      ],
+      "name": {
+        "en": "Dumbbell bench press",
+        "fr": "Développé couché haltères",
+        "ar": "ضغط الصدر بالدمبل على المقعد"
+      },
+      "setupSteps": {
+        "en": [
+          "Sit on a flat bench with a dumbbell on each thigh.",
+          "Lie back and bring the dumbbells beside your chest.",
+          "Keep your feet flat and your upper back against the bench.",
+          "Breathe out and press the dumbbells up over your chest.",
+          "Lower slowly until your elbows are level with the bench."
+        ],
+        "fr": [
+          "Asseyez-vous sur un banc plat, un haltère sur chaque cuisse.",
+          "Allongez-vous et amenez les haltères près de la poitrine.",
+          "Pieds à plat, haut du dos collé au banc.",
+          "Expirez et poussez les haltères au-dessus de la poitrine.",
+          "Redescendez lentement jusqu'à ce que les coudes soient au niveau du banc."
+        ],
+        "ar": [
+          "اجلس على مقعد مستوٍ ودمبل على كل فخذ.",
+          "استلقِ وقرّب الدمبلين من جانبي صدرك.",
+          "أبقِ قدميك على الأرض وأعلى ظهرك على المقعد.",
+          "ازفر وادفع الدمبلين إلى الأعلى فوق صدرك.",
+          "أنزل ببطء حتى يصبح المرفقان في مستوى المقعد."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Flaring the elbows straight out to the sides.",
+          "Lowering the dumbbells too deep.",
+          "Arching the lower back high off the bench."
+        ],
+        "fr": [
+          "Écarter les coudes à 90 degrés du corps.",
+          "Descendre les haltères trop bas.",
+          "Cambrer fortement le bas du dos."
+        ],
+        "ar": [
+          "فتح المرفقين بشكل مستقيم إلى الجانبين.",
+          "إنزال الدمبلين أكثر من اللازم.",
+          "زيادة انحناء أسفل الظهر ورفعه كثيرًا عن المقعد."
+        ]
+      },
+      "videoIds": {
+        "en": "VmB1G1K7v94"
+      }
+    },
+    {
+      "id": "incline_dumbbell_press",
+      "equipment": "DUMBBELL",
+      "primaryMuscles": [
+        "chest",
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "triceps"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "shoulder_pain"
+      ],
+      "avoidReason": "The incline press puts extra load on the front of the shoulder.",
+      "requires": [
+        "bench"
+      ],
+      "name": {
+        "en": "Incline dumbbell press",
+        "fr": "Développé incliné haltères",
+        "ar": "ضغط الصدر المائل بالدمبل"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the bench to a low incline of about 30 degrees.",
+          "Sit back with a dumbbell beside each shoulder.",
+          "Keep your feet flat and your back against the bench.",
+          "Breathe out and press the dumbbells up over your upper chest.",
+          "Lower slowly to the start."
+        ],
+        "fr": [
+          "Inclinez le banc à environ 30 degrés.",
+          "Asseyez-vous, un haltère près de chaque épaule.",
+          "Pieds à plat, dos contre le banc.",
+          "Expirez et poussez les haltères au-dessus du haut de la poitrine.",
+          "Redescendez lentement au départ."
+        ],
+        "ar": [
+          "اضبط المقعد على ميل منخفض بنحو 30 درجة.",
+          "اجلس ودمبل بجانب كل كتف.",
+          "أبقِ قدميك على الأرض وظهرك على المقعد.",
+          "ازفر وادفع الدمبلين إلى الأعلى فوق أعلى صدرك.",
+          "أنزل ببطء إلى وضع البداية."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Setting the bench too steep.",
+          "Bouncing the dumbbells at the bottom."
+        ],
+        "fr": [
+          "Incliner le banc trop fort.",
+          "Rebondir avec les haltères en bas."
+        ],
+        "ar": [
+          "ضبط المقعد بزاوية حادة جدًا.",
+          "ارتداد الدمبلين في الأسفل."
+        ]
+      },
+      "videoIds": {
+        "en": "8iPEnn-ltC8",
+        "fr": "evKkCO7Sbfk"
+      }
+    },
+    {
+      "id": "seated_dumbbell_shoulder_press",
+      "equipment": "DUMBBELL",
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "triceps"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "shoulder_pain"
+      ],
+      "avoidReason": "Pressing overhead compresses a painful shoulder joint.",
+      "requires": [
+        "bench"
+      ],
+      "name": {
+        "en": "Seated dumbbell shoulder press",
+        "fr": "Développé épaules haltères assis",
+        "ar": "ضغط الكتفين بالدمبل جالسًا"
+      },
+      "setupSteps": {
+        "en": [
+          "Set the bench upright with full back support.",
+          "Sit with a dumbbell at each shoulder, palms facing forward.",
+          "Press your back into the pad and brace your core.",
+          "Breathe out and press the dumbbells overhead.",
+          "Lower slowly back to shoulder height."
+        ],
+        "fr": [
+          "Réglez le dossier du banc à la verticale.",
+          "Asseyez-vous, un haltère à chaque épaule, paumes vers l'avant.",
+          "Plaquez le dos contre le dossier et gainez le ventre.",
+          "Expirez et poussez les haltères au-dessus de la tête.",
+          "Redescendez lentement à hauteur d'épaules."
+        ],
+        "ar": [
+          "اضبط مسند المقعد عموديًا ليدعم الظهر بالكامل.",
+          "اجلس ودمبل عند كل كتف والكفان إلى الأمام.",
+          "ألصق ظهرك بالمسند وشدّ عضلات البطن.",
+          "ازفر وادفع الدمبلين فوق رأسك.",
+          "أنزل ببطء إلى مستوى الكتفين."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Arching the lower back away from the pad.",
+          "Banging the dumbbells together at the top."
+        ],
+        "fr": [
+          "Cambrer le bas du dos en le décollant du dossier.",
+          "Cogner les haltères en haut."
+        ],
+        "ar": [
+          "زيادة انحناء أسفل الظهر وإبعاده عن المسند.",
+          "ضرب الدمبلين ببعضهما في الأعلى."
+        ]
+      },
+      "videoIds": {
+        "en": "qEwKCR5JCog",
+        "ar": "GEsvaoL-M7Q"
+      }
+    },
+    {
+      "id": "dumbbell_lateral_raise",
+      "equipment": "DUMBBELL",
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "upper_back"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "shoulder_pain"
+      ],
+      "avoidReason": "Raising the arms to the side can pinch a painful shoulder.",
+      "name": {
+        "en": "Dumbbell lateral raise",
+        "fr": "Élévations latérales haltères",
+        "ar": "الرفع الجانبي بالدمبل"
+      },
+      "setupSteps": {
+        "en": [
+          "Pick light dumbbells and stand tall, feet hip-width apart.",
+          "Hold the dumbbells at your sides with a slight bend in your elbows.",
+          "Brace your core and relax your neck.",
+          "Breathe out and raise your arms out to the sides to shoulder height.",
+          "Lower slowly."
+        ],
+        "fr": [
+          "Prenez des haltères légers, debout, pieds largeur de hanches.",
+          "Tenez les haltères le long du corps, coudes légèrement fléchis.",
+          "Gainez le ventre et relâchez la nuque.",
+          "Expirez et levez les bras sur les côtés jusqu'à hauteur d'épaules.",
+          "Redescendez lentement."
+        ],
+        "ar": [
+          "اختر دمبلين خفيفين وقف مستقيمًا وقدماك بعرض الوركين.",
+          "أمسك الدمبلين بجانبيك مع ثني خفيف في المرفقين.",
+          "شدّ عضلات البطن وأرخِ رقبتك.",
+          "ازفر وارفع ذراعيك جانبيًا حتى مستوى الكتفين.",
+          "أنزل ببطء."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Swinging the body to lift heavier weights.",
+          "Shrugging the shoulders toward the ears.",
+          "Raising above shoulder height."
+        ],
+        "fr": [
+          "Balancer le corps pour soulever plus lourd.",
+          "Hausser les épaules vers les oreilles.",
+          "Monter au-dessus des épaules."
+        ],
+        "ar": [
+          "تأرجح الجسم لرفع أوزان أثقل.",
+          "رفع الكتفين نحو الأذنين.",
+          "الرفع فوق مستوى الكتفين."
+        ]
+      },
+      "videoIds": {
+        "en": "pgrWjBfaFe8",
+        "fr": "DC8ceKPj4TM"
+      }
+    },
+    {
+      "id": "one_arm_dumbbell_row",
+      "equipment": "DUMBBELL",
+      "primaryMuscles": [
+        "lats",
+        "upper_back"
+      ],
+      "secondaryMuscles": [
+        "biceps"
+      ],
+      "measure": "REPS_PER_SIDE",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "requires": [
+        "bench"
+      ],
+      "name": {
+        "en": "One-arm dumbbell row",
+        "fr": "Rowing un bras haltère",
+        "ar": "التجديف بالدمبل بذراع واحدة"
+      },
+      "setupSteps": {
+        "en": [
+          "Place one knee and the same hand on a flat bench.",
+          "Hold a dumbbell in the other hand with your arm straight.",
+          "Keep your back flat and neutral, like a table.",
+          "Breathe out and pull the dumbbell toward your hip.",
+          "Lower slowly, then switch sides after the set."
+        ],
+        "fr": [
+          "Posez un genou et la main du même côté sur un banc plat.",
+          "Tenez un haltère dans l'autre main, bras tendu.",
+          "Gardez le dos plat et neutre, comme une table.",
+          "Expirez et tirez l'haltère vers la hanche.",
+          "Redescendez lentement, puis changez de côté après la série."
+        ],
+        "ar": [
+          "ضع ركبة واليد من الجهة نفسها على مقعد مستوٍ.",
+          "أمسك الدمبل باليد الأخرى والذراع مستقيمة.",
+          "أبقِ ظهرك مستويًا ومستقيمًا مثل الطاولة.",
+          "ازفر واسحب الدمبل نحو وركك.",
+          "أنزل ببطء ثم بدّل الجهة بعد المجموعة."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Twisting the torso to lift the weight.",
+          "Rounding the back."
+        ],
+        "fr": [
+          "Tourner le buste pour soulever la charge.",
+          "Arrondir le dos."
+        ],
+        "ar": [
+          "لفّ الجذع لرفع الوزن.",
+          "تحدّب الظهر."
+        ]
+      },
+      "videoIds": {
+        "en": "pYcpY20QaE8",
+        "fr": "I6jgqLon-ng"
+      }
+    },
+    {
+      "id": "goblet_squat",
+      "equipment": "DUMBBELL",
+      "primaryMuscles": [
+        "quads",
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "core",
+        "hip_adductors"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "knee_pain"
+      ],
+      "avoidReason": "Deep squatting under load can aggravate knee pain.",
+      "name": {
+        "en": "Goblet squat",
+        "fr": "Squat gobelet",
+        "ar": "القرفصاء بالدمبل (غوبلت)"
+      },
+      "setupSteps": {
+        "en": [
+          "Hold one dumbbell upright against your chest with both hands.",
+          "Stand with feet shoulder-width apart, toes slightly out.",
+          "Brace your core and keep your chest up.",
+          "Sit down and back, knees following your toes, as low as feels comfortable.",
+          "Breathe out and push through your whole foot to stand."
+        ],
+        "fr": [
+          "Tenez un haltère vertical contre la poitrine à deux mains.",
+          "Pieds largeur d'épaules, pointes légèrement ouvertes.",
+          "Gainez le ventre et gardez la poitrine haute.",
+          "Descendez en arrière, genoux dans l'axe des pieds, aussi bas que confortable.",
+          "Expirez et poussez avec tout le pied pour remonter."
+        ],
+        "ar": [
+          "أمسك دمبلًا واحدًا بشكل عمودي على صدرك بكلتا يديك.",
+          "قف وقدماك بعرض الكتفين وأصابعهما متجهة قليلًا للخارج.",
+          "شدّ عضلات البطن وأبقِ صدرك مرفوعًا.",
+          "انزل إلى الخلف والأسفل مع اتجاه الركبتين نحو الأصابع قدر ما تشعر بالراحة.",
+          "ازفر وادفع بكامل القدم لتقف."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Letting the knees cave inward.",
+          "Lifting the heels off the floor.",
+          "Rounding the back at the bottom."
+        ],
+        "fr": [
+          "Laisser les genoux rentrer vers l'intérieur.",
+          "Décoller les talons.",
+          "Arrondir le dos en bas."
+        ],
+        "ar": [
+          "ترك الركبتين تميلان إلى الداخل.",
+          "رفع الكعبين عن الأرض.",
+          "تحدّب الظهر في الأسفل."
+        ]
+      },
+      "videoIds": {
+        "en": "CkFzgR55gho"
+      }
+    },
+    {
+      "id": "dumbbell_romanian_deadlift",
+      "equipment": "DUMBBELL",
+      "primaryMuscles": [
+        "hamstrings",
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "lower_back"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "lower_back_pain"
+      ],
+      "avoidReason": "Hinging forward with weight in the hands loads the lower back.",
+      "name": {
+        "en": "Dumbbell Romanian deadlift",
+        "fr": "Soulevé de terre roumain haltères",
+        "ar": "الرفعة الرومانية بالدمبل"
+      },
+      "setupSteps": {
+        "en": [
+          "Stand with feet hip-width apart, a dumbbell in each hand in front of your thighs.",
+          "Soften your knees and brace your core.",
+          "Push your hips back, sliding the dumbbells down your legs with a neutral spine.",
+          "Stop when you feel a stretch in your hamstrings, usually around the knees.",
+          "Breathe out and squeeze your glutes to stand tall."
+        ],
+        "fr": [
+          "Pieds largeur de hanches, un haltère dans chaque main devant les cuisses.",
+          "Fléchissez légèrement les genoux et gainez le ventre.",
+          "Poussez les hanches en arrière en faisant glisser les haltères le long des jambes, dos neutre.",
+          "Arrêtez-vous quand les ischios s'étirent, souvent vers les genoux.",
+          "Expirez et serrez les fessiers pour vous redresser."
+        ],
+        "ar": [
+          "قف وقدماك بعرض الوركين ودمبل بكل يد أمام فخذيك.",
+          "اثنِ ركبتيك قليلًا وشدّ عضلات البطن.",
+          "ادفع وركيك إلى الخلف وأنزل الدمبلين على ساقيك مع ظهر مستقيم.",
+          "توقف عندما تشعر بتمدد في أوتار الركبة، غالبًا عند مستوى الركبتين.",
+          "ازفر واشدد عضلات الأرداف لتقف مستقيمًا."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Rounding the back to reach lower.",
+          "Letting the dumbbells drift away from the legs.",
+          "Bending the knees into a squat."
+        ],
+        "fr": [
+          "Arrondir le dos pour descendre plus bas.",
+          "Éloigner les haltères des jambes.",
+          "Plier les genoux comme un squat."
+        ],
+        "ar": [
+          "تحدّب الظهر للنزول أكثر.",
+          "إبعاد الدمبلين عن الساقين.",
+          "ثني الركبتين كأنها قرفصاء."
+        ]
+      },
+      "videoIds": {
+        "en": "uUjqvxEWcbo"
+      }
+    },
+    {
+      "id": "dumbbell_hip_thrust",
+      "equipment": "DUMBBELL",
+      "primaryMuscles": [
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings",
+        "core"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "requires": [
+        "bench"
+      ],
+      "name": {
+        "en": "Dumbbell hip thrust",
+        "fr": "Hip thrust haltère",
+        "ar": "دفع الورك بالدمبل"
+      },
+      "setupSteps": {
+        "en": [
+          "Sit on the floor with your upper back against a bench.",
+          "Place a dumbbell on your hips and hold it with both hands.",
+          "Put your feet flat, hip-width apart, knees bent.",
+          "Breathe out and drive your hips up until your body is straight from shoulders to knees.",
+          "Squeeze your glutes at the top, then lower slowly."
+        ],
+        "fr": [
+          "Asseyez-vous au sol, haut du dos contre un banc.",
+          "Posez un haltère sur les hanches et tenez-le à deux mains.",
+          "Pieds à plat, largeur de hanches, genoux fléchis.",
+          "Expirez et montez les hanches jusqu'à une ligne droite des épaules aux genoux.",
+          "Serrez les fessiers en haut, puis redescendez lentement."
+        ],
+        "ar": [
+          "اجلس على الأرض وأعلى ظهرك مستند إلى مقعد.",
+          "ضع دمبلًا على وركيك وأمسكه بكلتا يديك.",
+          "ضع قدميك على الأرض بعرض الوركين والركبتان مثنيتان.",
+          "ازفر وارفع وركيك حتى يستقيم جسمك من الكتفين إلى الركبتين.",
+          "اشدد عضلات الأرداف في الأعلى ثم أنزل ببطء."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Arching the lower back at the top instead of using the glutes.",
+          "Feet too far away, so the hamstrings take over.",
+          "Pushing through the toes."
+        ],
+        "fr": [
+          "Cambrer le bas du dos en haut au lieu d'utiliser les fessiers.",
+          "Pieds trop loin : les ischios prennent le relais.",
+          "Pousser sur la pointe des pieds."
+        ],
+        "ar": [
+          "زيادة انحناء أسفل الظهر في الأعلى بدل استخدام الأرداف.",
+          "القدمان بعيدتان جدًا فتعمل أوتار الركبة بدلها.",
+          "الدفع بأطراف الأصابع."
+        ]
+      },
+      "videoIds": {
+        "en": "29OfN4ztW_g"
+      }
+    },
+    {
+      "id": "dumbbell_curl",
+      "equipment": "DUMBBELL",
+      "primaryMuscles": [
+        "biceps"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Dumbbell curl",
+        "fr": "Curl haltères",
+        "ar": "ثني الذراعين بالدمبل"
+      },
+      "setupSteps": {
+        "en": [
+          "Stand tall with a dumbbell in each hand, palms facing forward.",
+          "Keep your elbows at your sides and your core braced.",
+          "Breathe out and curl the dumbbells toward your shoulders.",
+          "Lower slowly until your arms are straight."
+        ],
+        "fr": [
+          "Debout, un haltère dans chaque main, paumes vers l'avant.",
+          "Coudes le long du corps, ventre gainé.",
+          "Expirez et enroulez les haltères vers les épaules.",
+          "Redescendez lentement jusqu'à bras tendus."
+        ],
+        "ar": [
+          "قف مستقيمًا ودمبل بكل يد والكفان إلى الأمام.",
+          "أبقِ مرفقيك بجانبيك وشدّ عضلات البطن.",
+          "ازفر واثنِ ذراعيك لرفع الدمبلين نحو كتفيك.",
+          "أنزل ببطء حتى تستقيم ذراعاك."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Swinging the body to lift the weight.",
+          "Dropping the dumbbells quickly."
+        ],
+        "fr": [
+          "Balancer le corps pour soulever.",
+          "Laisser retomber les haltères rapidement."
+        ],
+        "ar": [
+          "تأرجح الجسم لرفع الوزن.",
+          "إسقاط الدمبلين بسرعة."
+        ]
+      },
+      "videoIds": {
+        "en": "ykJmrZ5v0Oo",
+        "fr": "_O-UxmwbqFc",
+        "ar": "iH8BtSj7GEs"
+      }
+    },
+    {
+      "id": "overhead_dumbbell_triceps_extension",
+      "equipment": "DUMBBELL",
+      "primaryMuscles": [
+        "triceps"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "shoulder_pain"
+      ],
+      "avoidReason": "Holding the arms overhead can irritate a painful shoulder.",
+      "name": {
+        "en": "Overhead dumbbell triceps extension",
+        "fr": "Extension triceps haltère au-dessus de la tête",
+        "ar": "مدّ الترايسبس بالدمبل فوق الرأس"
+      },
+      "setupSteps": {
+        "en": [
+          "Sit on a bench with back support, holding one dumbbell with both hands.",
+          "Raise the dumbbell overhead with arms straight.",
+          "Brace your core and keep your elbows pointing forward.",
+          "Lower the dumbbell slowly behind your head by bending your elbows.",
+          "Breathe out and straighten your arms."
+        ],
+        "fr": [
+          "Asseyez-vous sur un banc avec dossier, un haltère tenu à deux mains.",
+          "Montez l'haltère au-dessus de la tête, bras tendus.",
+          "Gainez le ventre, coudes dirigés vers l'avant.",
+          "Descendez lentement l'haltère derrière la tête en pliant les coudes.",
+          "Expirez et tendez les bras."
+        ],
+        "ar": [
+          "اجلس على مقعد بمسند للظهر وأمسك دمبلًا بكلتا يديك.",
+          "ارفع الدمبل فوق رأسك والذراعان مستقيمتان.",
+          "شدّ عضلات البطن وأبقِ المرفقين متجهين إلى الأمام.",
+          "أنزل الدمبل ببطء خلف رأسك بثني المرفقين.",
+          "ازفر ومدّ ذراعيك."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Letting the elbows flare wide.",
+          "Arching the lower back."
+        ],
+        "fr": [
+          "Écarter les coudes.",
+          "Cambrer le bas du dos."
+        ],
+        "ar": [
+          "فتح المرفقين إلى الجانبين.",
+          "زيادة انحناء أسفل الظهر."
+        ]
+      },
+      "videoIds": {
+        "en": "-Vyt2QdsR7E"
+      }
+    },
+    {
+      "id": "reverse_lunge",
+      "equipment": "DUMBBELL",
+      "primaryMuscles": [
+        "glutes",
+        "quads"
+      ],
+      "secondaryMuscles": [
+        "hamstrings",
+        "core"
+      ],
+      "measure": "REPS_PER_SIDE",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "knee_pain"
+      ],
+      "avoidReason": "Lunging bends the knee deeply under body weight.",
+      "name": {
+        "en": "Reverse lunge",
+        "fr": "Fente arrière",
+        "ar": "الطعن الخلفي"
+      },
+      "setupSteps": {
+        "en": [
+          "Stand tall with a light dumbbell in each hand, or none to start.",
+          "Brace your core and keep your chest up.",
+          "Step one foot back and lower until both knees bend to about 90 degrees.",
+          "Breathe out and push through the front heel to return.",
+          "Do all reps on one side, then switch."
+        ],
+        "fr": [
+          "Debout, un haltère léger dans chaque main, ou sans charge pour débuter.",
+          "Gainez le ventre et gardez la poitrine haute.",
+          "Reculez un pied et descendez jusqu'à environ 90 degrés aux deux genoux.",
+          "Expirez et poussez sur le talon avant pour revenir.",
+          "Faites toutes les répétitions d'un côté, puis changez."
+        ],
+        "ar": [
+          "قف مستقيمًا ودمبل خفيف بكل يد، أو بدون وزن في البداية.",
+          "شدّ عضلات البطن وأبقِ صدرك مرفوعًا.",
+          "أرجع قدمًا إلى الخلف وانزل حتى تنثني الركبتان إلى نحو 90 درجة.",
+          "ازفر وادفع بكعب القدم الأمامية للعودة.",
+          "أكمل كل التكرارات على جهة ثم بدّل."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Letting the front knee cave inward.",
+          "Leaning the torso far forward.",
+          "Taking a step that is too short."
+        ],
+        "fr": [
+          "Laisser le genou avant rentrer vers l'intérieur.",
+          "Pencher fortement le buste en avant.",
+          "Faire un pas trop court."
+        ],
+        "ar": [
+          "ترك الركبة الأمامية تميل إلى الداخل.",
+          "إمالة الجذع كثيرًا إلى الأمام.",
+          "أخذ خطوة قصيرة جدًا."
+        ]
+      },
+      "videoIds": {
+        "en": "Ry-wqegeKlE"
+      }
+    },
+    {
+      "id": "step_up",
+      "equipment": "DUMBBELL",
+      "primaryMuscles": [
+        "glutes",
+        "quads"
+      ],
+      "secondaryMuscles": [
+        "hamstrings",
+        "calves"
+      ],
+      "measure": "REPS_PER_SIDE",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "knee_pain"
+      ],
+      "avoidReason": "Stepping up loads one knee with the whole body weight.",
+      "requires": [
+        "bench"
+      ],
+      "name": {
+        "en": "Step-up",
+        "fr": "Montée sur banc",
+        "ar": "الصعود على المقعد"
+      },
+      "setupSteps": {
+        "en": [
+          "Stand facing a low, stable box or bench, a light dumbbell in each hand.",
+          "Place your whole foot on the box.",
+          "Brace your core and lean slightly forward.",
+          "Breathe out and push through that heel to stand on the box.",
+          "Step down slowly; do all reps on one side, then switch."
+        ],
+        "fr": [
+          "Face à une box ou un banc bas et stable, un haltère léger dans chaque main.",
+          "Posez tout le pied sur la box.",
+          "Gainez le ventre et penchez-vous légèrement en avant.",
+          "Expirez et poussez sur ce talon pour monter sur la box.",
+          "Redescendez lentement ; faites toutes les répétitions d'un côté, puis changez."
+        ],
+        "ar": [
+          "قف أمام صندوق أو مقعد منخفض وثابت ودمبل خفيف بكل يد.",
+          "ضع كامل قدمك على الصندوق.",
+          "شدّ عضلات البطن ومِل قليلًا إلى الأمام.",
+          "ازفر وادفع بكعب تلك القدم لتقف على الصندوق.",
+          "انزل ببطء، وأكمل كل التكرارات على جهة ثم بدّل."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Pushing off with the back foot.",
+          "Using a box that is too high.",
+          "Letting the knee cave inward."
+        ],
+        "fr": [
+          "Pousser avec le pied arrière.",
+          "Choisir une box trop haute.",
+          "Laisser le genou rentrer vers l'intérieur."
+        ],
+        "ar": [
+          "الدفع بالقدم الخلفية.",
+          "استخدام صندوق مرتفع جدًا.",
+          "ترك الركبة تميل إلى الداخل."
+        ]
+      },
+      "videoIds": {
+        "en": "T7PT5nVHE6s"
+      }
+    },
+    {
+      "id": "dumbbell_hammer_curl",
+      "equipment": "DUMBBELL",
+      "primaryMuscles": [
+        "biceps"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Dumbbell hammer curl",
+        "fr": "Curl marteau aux haltères",
+        "ar": "تمرين المطرقة بالدمبل"
+      },
+      "setupSteps": {
+        "en": [
+          "Stand tall with a dumbbell in each hand, palms facing each other.",
+          "Keep your elbows at your sides and your core braced.",
+          "Breathe out and curl the dumbbells up without turning your wrists.",
+          "Lower slowly until your arms are straight."
+        ],
+        "fr": [
+          "Debout, un haltère dans chaque main, paumes face à face.",
+          "Coudes le long du corps, ventre gainé.",
+          "Expirez et montez les haltères sans tourner les poignets.",
+          "Redescendez lentement jusqu'à bras tendus."
+        ],
+        "ar": [
+          "قف مستقيمًا ودمبل بكل يد والكفان متقابلان.",
+          "أبقِ مرفقيك بجانبيك وشدّ عضلات البطن.",
+          "ازفر وارفع الدمبلين دون لف الرسغين.",
+          "أنزل ببطء حتى تستقيم ذراعاك."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Swinging the body to lift the weight.",
+          "Elbows drifting forward."
+        ],
+        "fr": [
+          "Balancer le corps pour soulever.",
+          "Coudes qui partent vers l'avant."
+        ],
+        "ar": [
+          "تأرجح الجسم لرفع الوزن.",
+          "تقدّم المرفقين إلى الأمام."
+        ]
+      },
+      "videoIds": {
+        "en": "zC3nLlEvin4",
+        "fr": "2mZUZkwEzrE",
+        "ar": "E0_PK-ta0jQ"
+      }
+    },
+    {
+      "id": "dumbbell_sumo_squat",
+      "equipment": "DUMBBELL",
+      "primaryMuscles": [
+        "glutes",
+        "hip_adductors"
+      ],
+      "secondaryMuscles": [
+        "quads",
+        "hamstrings"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "knee_pain"
+      ],
+      "avoidReason": "Deep knee bending under load can aggravate knee pain.",
+      "name": {
+        "en": "Dumbbell sumo squat",
+        "fr": "Squat sumo avec haltère",
+        "ar": "سكوات سومو بالدمبل"
+      },
+      "setupSteps": {
+        "en": [
+          "Stand with your feet wider than your shoulders, toes turned out.",
+          "Hold one dumbbell by one end between your legs, arms long.",
+          "Sit straight down, chest up, knees following your toes.",
+          "Push through your heels to stand and squeeze your glutes at the top."
+        ],
+        "fr": [
+          "Pieds plus écartés que les épaules, pointes vers l'extérieur.",
+          "Tenez un haltère par une extrémité entre les jambes, bras tendus.",
+          "Descendez droit, buste haut, genoux dans l'axe des pieds.",
+          "Poussez sur les talons pour remonter et serrez les fessiers en haut."
+        ],
+        "ar": [
+          "قف والقدمان أوسع من الكتفين وأصابعهما للخارج.",
+          "أمسك دمبلًا واحدًا من طرفه بين ساقيك والذراعان ممدودتان.",
+          "انزل بشكل مستقيم مع رفع الصدر والركبتان باتجاه أصابع القدمين.",
+          "ادفع بالكعبين لتصعد واعصر عضلات المؤخرة في الأعلى."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Knees caving inward.",
+          "Leaning far forward with a rounded back."
+        ],
+        "fr": [
+          "Genoux qui rentrent vers l'intérieur.",
+          "Pencher loin en avant, dos arrondi."
+        ],
+        "ar": [
+          "دخول الركبتين إلى الداخل.",
+          "الميل كثيرًا للأمام مع تقوّس الظهر."
+        ]
+      },
+      "videoIds": {
+        "en": "Sq88Uw0roVU",
+        "fr": "avX87TsyNgc",
+        "ar": "QhrexMwGIkc"
+      }
+    },
+    {
+      "id": "dumbbell_reverse_fly",
+      "equipment": "DUMBBELL",
+      "primaryMuscles": [
+        "shoulders",
+        "upper_back"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "lower_back_pain"
+      ],
+      "avoidReason": "Holding a bent-over position loads the lower back.",
+      "name": {
+        "en": "Bent-over dumbbell reverse fly",
+        "fr": "Oiseau buste penché aux haltères",
+        "ar": "الرفرفة العكسية بالدمبل منحنيًا"
+      },
+      "setupSteps": {
+        "en": [
+          "Hold a light dumbbell in each hand and hinge forward from the hips, back flat.",
+          "Let your arms hang below your shoulders, elbows slightly bent.",
+          "Raise your arms out to the sides up to shoulder height, squeezing your shoulder blades.",
+          "Lower slowly."
+        ],
+        "fr": [
+          "Un haltère léger dans chaque main, penchez-vous en avant depuis les hanches, dos plat.",
+          "Bras pendants sous les épaules, coudes légèrement fléchis.",
+          "Montez les bras sur les côtés jusqu'à hauteur d'épaules en serrant les omoplates.",
+          "Redescendez lentement."
+        ],
+        "ar": [
+          "أمسك دمبلًا خفيفًا بكل يد وانحنِ للأمام من الوركين مع ظهر مستقيم.",
+          "اترك ذراعيك متدليتين تحت الكتفين مع ثني خفيف في المرفقين.",
+          "ارفع ذراعيك للجانبين حتى مستوى الكتفين مع ضم لوحي الكتف.",
+          "أنزل ببطء."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Rounding the back.",
+          "Swinging the dumbbells up with momentum.",
+          "Using dumbbells that are too heavy."
+        ],
+        "fr": [
+          "Arrondir le dos.",
+          "Lancer les haltères avec de l'élan.",
+          "Prendre des haltères trop lourds."
+        ],
+        "ar": [
+          "تقوّس الظهر.",
+          "رفع الدمبل بالأرجحة.",
+          "استخدام دمبل ثقيل جدًا."
+        ]
+      },
+      "videoIds": {
+        "en": "d1QEddtoOq0",
+        "fr": "lpq_HirzSMA",
+        "ar": "BU2-E4E1N6Q"
+      }
+    },
+    {
+      "id": "glute_bridge",
+      "equipment": "MAT",
+      "primaryMuscles": [
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings",
+        "core"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Glute bridge",
+        "fr": "Pont fessier",
+        "ar": "جسر الأرداف"
+      },
+      "setupSteps": {
+        "en": [
+          "Lie on your back with knees bent and feet flat, hip-width apart.",
+          "Rest your arms by your sides.",
+          "Brace your core and gently flatten your lower back.",
+          "Breathe out and lift your hips until your body is straight from shoulders to knees.",
+          "Squeeze your glutes, then lower slowly."
+        ],
+        "fr": [
+          "Allongez-vous sur le dos, genoux fléchis, pieds à plat largeur de hanches.",
+          "Posez les bras le long du corps.",
+          "Gainez le ventre et plaquez doucement le bas du dos.",
+          "Expirez et montez les hanches jusqu'à une ligne droite des épaules aux genoux.",
+          "Serrez les fessiers, puis redescendez lentement."
+        ],
+        "ar": [
+          "استلقِ على ظهرك والركبتان مثنيتان والقدمان على الأرض بعرض الوركين.",
+          "ضع ذراعيك بجانبيك.",
+          "شدّ عضلات البطن وألصق أسفل ظهرك بالأرض برفق.",
+          "ازفر وارفع وركيك حتى يستقيم جسمك من الكتفين إلى الركبتين.",
+          "اشدد عضلات الأرداف ثم أنزل ببطء."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Arching the lower back at the top.",
+          "Pushing through the toes instead of the heels."
+        ],
+        "fr": [
+          "Cambrer le bas du dos en haut.",
+          "Pousser sur les orteils au lieu des talons."
+        ],
+        "ar": [
+          "زيادة انحناء أسفل الظهر في الأعلى.",
+          "الدفع بأصابع القدم بدل الكعبين."
+        ]
+      },
+      "videoIds": {
+        "en": "PhTDzR0TpZs",
+        "ar": "pmUPsOuSYsc"
+      }
+    },
+    {
+      "id": "clamshell",
+      "equipment": "MAT",
+      "primaryMuscles": [
+        "hip_abductors",
+        "glutes"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS_PER_SIDE",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Clamshell",
+        "fr": "Clamshell (coquillage)",
+        "ar": "تمرين المحارة"
+      },
+      "setupSteps": {
+        "en": [
+          "Lie on your side with hips and knees bent, feet together.",
+          "Rest your head on your lower arm.",
+          "Stack your hips and brace your core.",
+          "Breathe out and lift your top knee while keeping your feet together.",
+          "Lower slowly; do all reps, then switch sides."
+        ],
+        "fr": [
+          "Allongez-vous sur le côté, hanches et genoux fléchis, pieds joints.",
+          "Posez la tête sur le bras du dessous.",
+          "Alignez les hanches l'une sur l'autre et gainez le ventre.",
+          "Expirez et ouvrez le genou du dessus, pieds toujours joints.",
+          "Redescendez lentement ; faites toutes les répétitions, puis changez de côté."
+        ],
+        "ar": [
+          "استلقِ على جنبك مع ثني الوركين والركبتين والقدمان متلاصقتان.",
+          "أسند رأسك على ذراعك السفلية.",
+          "اجعل الوركين فوق بعضهما وشدّ عضلات البطن.",
+          "ازفر وارفع الركبة العلوية مع إبقاء القدمين متلاصقتين.",
+          "أنزل ببطء، وأكمل كل التكرارات ثم بدّل الجهة."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Rolling the top hip backward.",
+          "Moving too fast."
+        ],
+        "fr": [
+          "Basculer la hanche du dessus vers l'arrière.",
+          "Aller trop vite."
+        ],
+        "ar": [
+          "دوران الورك العلوي إلى الخلف.",
+          "التحرك بسرعة كبيرة."
+        ]
+      },
+      "videoIds": {
+        "en": "gFyIjunfbbg",
+        "fr": "W2jfn3VGR_Y"
+      }
+    },
+    {
+      "id": "bird_dog",
+      "equipment": "MAT",
+      "primaryMuscles": [
+        "core",
+        "lower_back"
+      ],
+      "secondaryMuscles": [
+        "glutes",
+        "shoulders"
+      ],
+      "measure": "REPS_PER_SIDE",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "wrist_pain"
+      ],
+      "avoidReason": "Kneeling on all fours puts body weight on the wrists.",
+      "name": {
+        "en": "Bird dog",
+        "fr": "Bird dog",
+        "ar": "تمرين الطائر والكلب"
+      },
+      "setupSteps": {
+        "en": [
+          "Kneel on all fours, hands under shoulders, knees under hips.",
+          "Brace your core and keep your spine neutral.",
+          "Reach one arm forward and the opposite leg back until both are level with your body.",
+          "Hold for 2 seconds without tilting your hips.",
+          "Return slowly and switch sides."
+        ],
+        "fr": [
+          "À quatre pattes, mains sous les épaules, genoux sous les hanches.",
+          "Gainez le ventre et gardez le dos neutre.",
+          "Tendez un bras devant et la jambe opposée derrière, à l'horizontale.",
+          "Tenez 2 secondes sans basculer le bassin.",
+          "Revenez lentement et changez de côté."
+        ],
+        "ar": [
+          "اجثُ على يديك وركبتيك واليدان تحت الكتفين والركبتان تحت الوركين.",
+          "شدّ عضلات البطن وحافظ على استقامة ظهرك.",
+          "مدّ ذراعًا إلى الأمام والساق المقابلة إلى الخلف حتى تصبحا في مستوى جسمك.",
+          "اثبت ثانيتين دون إمالة الوركين.",
+          "عُد ببطء وبدّل الجهة."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Lifting the leg too high and arching the back.",
+          "Rushing through the reps."
+        ],
+        "fr": [
+          "Monter la jambe trop haut en cambrant le dos.",
+          "Enchaîner les répétitions trop vite."
+        ],
+        "ar": [
+          "رفع الساق أعلى من اللازم مع زيادة انحناء أسفل الظهر.",
+          "أداء التكرارات بسرعة."
+        ]
+      },
+      "videoIds": {
+        "en": "xEDnlOxeJH4",
+        "fr": "19DEhXTzeU4",
+        "ar": "PeaGWkFW4Uw"
+      }
+    },
+    {
+      "id": "dead_bug",
+      "equipment": "MAT",
+      "primaryMuscles": [
+        "core"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS_PER_SIDE",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Dead bug",
+        "fr": "Dead bug",
+        "ar": "تمرين الحشرة الميتة"
+      },
+      "setupSteps": {
+        "en": [
+          "Lie on your back with arms pointing to the ceiling.",
+          "Lift your knees above your hips, bent to 90 degrees.",
+          "Brace your core and keep your lower back gently on the mat.",
+          "Breathe out and lower one arm and the opposite leg toward the floor.",
+          "Return and switch sides."
+        ],
+        "fr": [
+          "Allongez-vous sur le dos, bras tendus vers le plafond.",
+          "Montez les genoux au-dessus des hanches, fléchis à 90 degrés.",
+          "Gainez le ventre, bas du dos doucement plaqué au tapis.",
+          "Expirez et descendez un bras et la jambe opposée vers le sol.",
+          "Revenez et changez de côté."
+        ],
+        "ar": [
+          "استلقِ على ظهرك والذراعان متجهتان نحو السقف.",
+          "ارفع ركبتيك فوق وركيك مثنيتين بزاوية 90 درجة.",
+          "شدّ عضلات البطن وأبقِ أسفل ظهرك على البساط برفق.",
+          "ازفر وأنزل ذراعًا والساق المقابلة نحو الأرض.",
+          "عُد وبدّل الجهة."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Letting the lower back lift off the mat.",
+          "Lowering the leg further than you can control."
+        ],
+        "fr": [
+          "Laisser le bas du dos décoller du tapis.",
+          "Descendre la jambe plus bas que ce que vous contrôlez."
+        ],
+        "ar": [
+          "ترك أسفل الظهر يرتفع عن البساط.",
+          "إنزال الساق أكثر مما تستطيع التحكم به."
+        ]
+      },
+      "videoIds": {
+        "en": "GbSC02oU3To"
+      }
+    },
+    {
+      "id": "plank",
+      "equipment": "MAT",
+      "primaryMuscles": [
+        "core"
+      ],
+      "secondaryMuscles": [
+        "shoulders",
+        "glutes"
+      ],
+      "measure": "DURATION_SEC",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "shoulder_pain",
+        "wrist_pain"
+      ],
+      "avoidReason": "A forearm plank holds your body weight on the forearms and shoulders; a plank on the hands also loads the wrists.",
+      "name": {
+        "en": "Plank",
+        "fr": "Gainage (planche)",
+        "ar": "تمرين البلانك"
+      },
+      "setupSteps": {
+        "en": [
+          "Place your forearms on the mat, elbows under shoulders.",
+          "Step your feet back, or keep your knees down to start.",
+          "Squeeze your glutes and brace your core.",
+          "Hold a straight line from head to heels and breathe steadily."
+        ],
+        "fr": [
+          "Posez les avant-bras au sol, coudes sous les épaules.",
+          "Reculez les pieds, ou gardez les genoux au sol pour débuter.",
+          "Serrez les fessiers et gainez le ventre.",
+          "Gardez une ligne droite de la tête aux talons et respirez calmement."
+        ],
+        "ar": [
+          "ضع ساعديك على البساط والمرفقان تحت الكتفين.",
+          "أرجع قدميك إلى الخلف، أو أبقِ ركبتيك على الأرض في البداية.",
+          "اشدد عضلات الأرداف والبطن.",
+          "حافظ على خط مستقيم من الرأس إلى الكعبين وتنفس بانتظام."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Letting the hips sag and the lower back arch.",
+          "Raising the hips too high.",
+          "Holding your breath."
+        ],
+        "fr": [
+          "Laisser le bassin tomber et le bas du dos se creuser.",
+          "Monter les fesses trop haut.",
+          "Bloquer la respiration."
+        ],
+        "ar": [
+          "ترك الوركين يهبطان مع زيادة انحناء أسفل الظهر.",
+          "رفع الوركين أكثر من اللازم.",
+          "حبس النفس."
+        ]
+      },
+      "videoIds": {
+        "en": "6LqqeBtFn9M",
+        "ar": "6HvLcQclEu0"
+      }
+    },
+    {
+      "id": "side_plank",
+      "equipment": "MAT",
+      "primaryMuscles": [
+        "core"
+      ],
+      "secondaryMuscles": [
+        "hip_abductors",
+        "shoulders"
+      ],
+      "measure": "DURATION_PER_SIDE_SEC",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "wrist_pain",
+        "shoulder_pain"
+      ],
+      "avoidReason": "The whole body weight rests on one forearm and shoulder.",
+      "name": {
+        "en": "Side plank",
+        "fr": "Gainage latéral",
+        "ar": "البلانك الجانبي"
+      },
+      "setupSteps": {
+        "en": [
+          "Lie on your side with your elbow under your shoulder.",
+          "Bend your knees to start, or stack your feet for a harder version.",
+          "Brace your core and lift your hips into a straight line.",
+          "Hold and breathe steadily, then switch sides."
+        ],
+        "fr": [
+          "Allongez-vous sur le côté, coude sous l'épaule.",
+          "Genoux fléchis pour débuter, ou pieds superposés pour plus de difficulté.",
+          "Gainez le ventre et montez les hanches en ligne droite.",
+          "Tenez en respirant calmement, puis changez de côté."
+        ],
+        "ar": [
+          "استلقِ على جنبك والمرفق تحت الكتف.",
+          "اثنِ ركبتيك في البداية، أو ضع قدميك فوق بعضهما لنسخة أصعب.",
+          "شدّ عضلات البطن وارفع وركيك في خط مستقيم.",
+          "اثبت وتنفس بانتظام ثم بدّل الجهة."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Letting the hips drop toward the floor.",
+          "Rolling the chest forward."
+        ],
+        "fr": [
+          "Laisser les hanches tomber vers le sol.",
+          "Basculer la poitrine vers l'avant."
+        ],
+        "ar": [
+          "ترك الوركين يهبطان نحو الأرض.",
+          "دوران الصدر إلى الأمام."
+        ]
+      },
+      "videoIds": {
+        "en": "N_s9em1xTqU",
+        "fr": "ceOIzA6bVOE"
+      }
+    },
+    {
+      "id": "cat_cow",
+      "equipment": "MAT",
+      "primaryMuscles": [
+        "core"
+      ],
+      "secondaryMuscles": [
+        "lower_back",
+        "upper_back"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "wrist_pain"
+      ],
+      "avoidReason": "Kneeling on all fours puts body weight on the wrists.",
+      "name": {
+        "en": "Cat-cow",
+        "fr": "Chat-vache",
+        "ar": "تمرين القطة والبقرة"
+      },
+      "setupSteps": {
+        "en": [
+          "Kneel on all fours, hands under shoulders, knees under hips.",
+          "Make fists or rest on your forearms if your wrists hurt.",
+          "Breathe in and let your belly drop gently as you look slightly up.",
+          "Breathe out and round your back as you tuck your chin.",
+          "Move slowly within a comfortable range."
+        ],
+        "fr": [
+          "À quatre pattes, mains sous les épaules, genoux sous les hanches.",
+          "Si vos poignets vous font mal, fermez les poings ou posez-vous sur les avant-bras.",
+          "Inspirez et laissez le ventre descendre doucement en regardant légèrement vers le haut.",
+          "Expirez et arrondissez le dos en rentrant le menton.",
+          "Bougez lentement dans une amplitude confortable."
+        ],
+        "ar": [
+          "اجثُ على يديك وركبتيك واليدان تحت الكتفين والركبتان تحت الوركين.",
+          "إذا كان معصماك يؤلمانك، فاقبض يديك أو استند إلى ساعديك.",
+          "خذ شهيقًا واترك بطنك ينخفض برفق مع النظر قليلًا إلى الأعلى.",
+          "ازفر وحدّب ظهرك إلى الأعلى مع خفض ذقنك.",
+          "تحرك ببطء ضمن مدى مريح."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Forcing the range until it hurts.",
+          "Moving too quickly."
+        ],
+        "fr": [
+          "Forcer l'amplitude jusqu'à la douleur.",
+          "Bouger trop vite."
+        ],
+        "ar": [
+          "إجبار مدى الحركة حتى الألم.",
+          "التحرك بسرعة كبيرة."
+        ]
+      },
+      "videoIds": {
+        "en": "1Y0YjXS9sKI",
+        "fr": "SSDi30vN2hs"
+      }
+    },
+    {
+      "id": "fire_hydrant",
+      "equipment": "MAT",
+      "primaryMuscles": [
+        "hip_abductors",
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "core"
+      ],
+      "measure": "REPS_PER_SIDE",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "wrist_pain"
+      ],
+      "avoidReason": "Kneeling on all fours puts body weight on the wrists.",
+      "name": {
+        "en": "Fire hydrant",
+        "fr": "Fire hydrant (ouverture de hanche)",
+        "ar": "تمرين صنبور الإطفاء"
+      },
+      "setupSteps": {
+        "en": [
+          "Kneel on all fours, hands under shoulders, knees under hips.",
+          "Brace your core and keep your spine neutral.",
+          "Breathe out and lift one bent knee out to the side.",
+          "Lower slowly; do all reps, then switch sides."
+        ],
+        "fr": [
+          "À quatre pattes, mains sous les épaules, genoux sous les hanches.",
+          "Gainez le ventre et gardez le dos neutre.",
+          "Expirez et levez un genou fléchi sur le côté.",
+          "Redescendez lentement ; faites toutes les répétitions, puis changez de côté."
+        ],
+        "ar": [
+          "اجثُ على يديك وركبتيك واليدان تحت الكتفين والركبتان تحت الوركين.",
+          "شدّ عضلات البطن وحافظ على استقامة ظهرك.",
+          "ازفر وارفع ركبة مثنية إلى الجانب.",
+          "أنزل ببطء، وأكمل كل التكرارات ثم بدّل الجهة."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Leaning the body away to lift higher.",
+          "Letting the back sag."
+        ],
+        "fr": [
+          "Pencher le corps sur le côté pour monter plus haut.",
+          "Laisser le dos se creuser."
+        ],
+        "ar": [
+          "إمالة الجسم بعيدًا للرفع أعلى.",
+          "ترك الظهر يهبط."
+        ]
+      },
+      "videoIds": {
+        "en": "IRkRgk2Gc1E"
+      }
+    },
+    {
+      "id": "donkey_kick",
+      "equipment": "MAT",
+      "primaryMuscles": [
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings",
+        "core"
+      ],
+      "measure": "REPS_PER_SIDE",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "wrist_pain"
+      ],
+      "avoidReason": "Kneeling on all fours puts body weight on the wrists.",
+      "name": {
+        "en": "Donkey kick",
+        "fr": "Donkey kick (ruade)",
+        "ar": "ركلة الحمار"
+      },
+      "setupSteps": {
+        "en": [
+          "Kneel on all fours, hands under shoulders, knees under hips.",
+          "Brace your core and keep your spine neutral.",
+          "Keeping the knee bent, breathe out and push one foot up toward the ceiling.",
+          "Stop when your thigh is level with your body, then lower slowly.",
+          "Do all reps, then switch sides."
+        ],
+        "fr": [
+          "À quatre pattes, mains sous les épaules, genoux sous les hanches.",
+          "Gainez le ventre et gardez le dos neutre.",
+          "Genou fléchi, expirez et poussez un pied vers le plafond.",
+          "Arrêtez quand la cuisse est alignée avec le corps, puis redescendez lentement.",
+          "Faites toutes les répétitions, puis changez de côté."
+        ],
+        "ar": [
+          "اجثُ على يديك وركبتيك واليدان تحت الكتفين والركبتان تحت الوركين.",
+          "شدّ عضلات البطن وحافظ على استقامة ظهرك.",
+          "مع إبقاء الركبة مثنية، ازفر وادفع قدمًا نحو السقف.",
+          "توقف عندما يصبح فخذك في مستوى جسمك ثم أنزل ببطء.",
+          "أكمل كل التكرارات ثم بدّل الجهة."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Arching the lower back to kick higher.",
+          "Swinging the leg instead of squeezing the glute."
+        ],
+        "fr": [
+          "Cambrer le bas du dos pour monter plus haut.",
+          "Balancer la jambe au lieu de contracter le fessier."
+        ],
+        "ar": [
+          "زيادة انحناء أسفل الظهر للركل أعلى.",
+          "تأرجح الساق بدل شدّ عضلة الأرداف."
+        ]
+      },
+      "videoIds": {
+        "en": "0eIRm840mBQ"
+      }
+    },
+    {
+      "id": "reverse_crunch",
+      "equipment": "MAT",
+      "primaryMuscles": [
+        "core"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "lower_back_pain"
+      ],
+      "avoidReason": "Curling the pelvis off the floor flexes the lower spine.",
+      "name": {
+        "en": "Reverse crunch",
+        "fr": "Crunch inversé",
+        "ar": "الكرانش العكسي"
+      },
+      "setupSteps": {
+        "en": [
+          "Lie on your back on the mat, arms by your sides, knees bent at 90° above your hips.",
+          "Press your lower back gently into the mat.",
+          "Breathe out and curl your hips off the mat using your lower abs.",
+          "Lower slowly without letting your feet drop."
+        ],
+        "fr": [
+          "Allongé sur le dos sur le tapis, bras le long du corps, genoux à 90° au-dessus des hanches.",
+          "Plaquez doucement le bas du dos contre le tapis.",
+          "Expirez et décollez le bassin du tapis en contractant le bas des abdominaux.",
+          "Redescendez lentement sans laisser tomber les pieds."
+        ],
+        "ar": [
+          "استلقِ على ظهرك على الحصيرة والذراعان بجانبك والركبتان بزاوية 90° فوق الوركين.",
+          "اضغط أسفل ظهرك برفق على الحصيرة.",
+          "ازفر وارفع الحوض عن الحصيرة باستخدام أسفل البطن.",
+          "انزل ببطء دون إسقاط القدمين."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Swinging the legs instead of curling the hips.",
+          "Pushing down hard with the hands."
+        ],
+        "fr": [
+          "Balancer les jambes au lieu d'enrouler le bassin.",
+          "Appuyer fort avec les mains."
+        ],
+        "ar": [
+          "أرجحة الساقين بدل رفع الحوض.",
+          "الضغط بقوة باليدين."
+        ]
+      },
+      "videoIds": {
+        "en": "tz1J8DJ5Ypc",
+        "fr": "n_Z9HexGyHk",
+        "ar": "2Wd4jvYU3oM"
+      }
+    },
+    {
+      "id": "incline_push_up",
+      "equipment": "BODYWEIGHT",
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [
+        "shoulders",
+        "triceps",
+        "core"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "shoulder_pain",
+        "wrist_pain"
+      ],
+      "avoidReason": "Push-ups load the shoulders and put body weight on bent wrists.",
+      "name": {
+        "en": "Incline push-up",
+        "fr": "Pompes mains surélevées",
+        "ar": "الضغط المائل"
+      },
+      "setupSteps": {
+        "en": [
+          "Place your hands on a bench, a rack bar or a wall, slightly wider than your shoulders.",
+          "Step your feet back until your body is a straight line.",
+          "Brace your core and squeeze your glutes.",
+          "Lower your chest toward your hands, elbows at about 45 degrees.",
+          "Breathe out and push back up."
+        ],
+        "fr": [
+          "Posez les mains sur un banc, une barre de rack ou un mur, un peu plus large que les épaules.",
+          "Reculez les pieds jusqu'à former une ligne droite.",
+          "Gainez le ventre et serrez les fessiers.",
+          "Descendez la poitrine vers vos mains, coudes à environ 45 degrés.",
+          "Expirez et poussez pour remonter."
+        ],
+        "ar": [
+          "ضع يديك على مقعد أو عارضة الحامل أو الجدار بعرض أوسع قليلًا من كتفيك.",
+          "أرجع قدميك حتى يصبح جسمك خطًا مستقيمًا.",
+          "شدّ عضلات البطن والأرداف.",
+          "أنزل صدرك نحو يديك مع المرفقين بزاوية 45 درجة تقريبًا.",
+          "ازفر وادفع لتعود إلى الأعلى."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Letting the hips sag.",
+          "Flaring the elbows straight out.",
+          "Doing half reps."
+        ],
+        "fr": [
+          "Laisser le bassin s'affaisser.",
+          "Écarter les coudes à l'horizontale.",
+          "Faire des demi-répétitions."
+        ],
+        "ar": [
+          "ترك الوركين يهبطان.",
+          "فتح المرفقين بشكل مستقيم إلى الجانبين.",
+          "أداء نصف التكرار."
+        ]
+      },
+      "videoIds": {
+        "en": "49jfZ_z7-us"
+      }
+    },
+    {
+      "id": "wall_sit",
+      "equipment": "BODYWEIGHT",
+      "primaryMuscles": [
+        "quads"
+      ],
+      "secondaryMuscles": [
+        "glutes"
+      ],
+      "measure": "DURATION_SEC",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "knee_pain"
+      ],
+      "avoidReason": "Holding a bent-knee position loads the front of the knee.",
+      "name": {
+        "en": "Wall sit",
+        "fr": "Chaise contre le mur",
+        "ar": "الجلوس على الحائط"
+      },
+      "setupSteps": {
+        "en": [
+          "Stand with your back against a wall, feet a step forward.",
+          "Slide down until your knees are bent, no lower than 90 degrees.",
+          "Keep your back flat on the wall and knees over your ankles.",
+          "Hold and breathe steadily."
+        ],
+        "fr": [
+          "Dos contre un mur, pieds un pas en avant.",
+          "Glissez vers le bas jusqu'à plier les genoux, sans dépasser 90 degrés.",
+          "Gardez le dos plaqué au mur, genoux au-dessus des chevilles.",
+          "Tenez en respirant calmement."
+        ],
+        "ar": [
+          "قف وظهرك على الحائط وقدماك متقدمتان خطوة.",
+          "انزلق إلى الأسفل حتى تنثني ركبتاك دون تجاوز 90 درجة.",
+          "أبقِ ظهرك ملتصقًا بالحائط والركبتين فوق الكاحلين.",
+          "اثبت وتنفس بانتظام."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Letting the knees go past the toes.",
+          "Pushing on the thighs with your hands."
+        ],
+        "fr": [
+          "Laisser les genoux dépasser les orteils.",
+          "S'appuyer avec les mains sur les cuisses."
+        ],
+        "ar": [
+          "ترك الركبتين تتجاوزان أصابع القدمين.",
+          "الضغط على الفخذين باليدين."
+        ]
+      },
+      "videoIds": {
+        "en": "y-wV4Venusw",
+        "fr": "GIubAh9Gh34",
+        "ar": "fAiewr_w7wY"
+      }
+    },
+    {
+      "id": "bodyweight_squat",
+      "equipment": "BODYWEIGHT",
+      "primaryMuscles": [
+        "quads",
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings",
+        "core"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "knee_pain"
+      ],
+      "avoidReason": "Squatting bends the knees deeply under body weight.",
+      "name": {
+        "en": "Bodyweight squat",
+        "fr": "Squat au poids du corps",
+        "ar": "القرفصاء بوزن الجسم"
+      },
+      "setupSteps": {
+        "en": [
+          "Stand with feet shoulder-width apart, toes slightly out.",
+          "Reach your arms forward for balance and brace your core.",
+          "Sit down and back, knees following your toes.",
+          "Go as low as you can with a neutral spine and heels down.",
+          "Breathe out and push through your whole foot to stand."
+        ],
+        "fr": [
+          "Pieds largeur d'épaules, pointes légèrement ouvertes.",
+          "Tendez les bras devant pour l'équilibre et gainez le ventre.",
+          "Descendez en arrière, genoux dans l'axe des pieds.",
+          "Descendez aussi bas que possible, dos neutre et talons au sol.",
+          "Expirez et poussez avec tout le pied pour remonter."
+        ],
+        "ar": [
+          "قف وقدماك بعرض الكتفين وأصابعهما متجهة قليلًا للخارج.",
+          "مدّ ذراعيك إلى الأمام للتوازن وشدّ عضلات البطن.",
+          "انزل إلى الخلف والأسفل مع اتجاه الركبتين نحو الأصابع.",
+          "انزل قدر استطاعتك مع ظهر مستقيم والكعبان على الأرض.",
+          "ازفر وادفع بكامل القدم لتقف."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Letting the knees cave inward.",
+          "Lifting the heels.",
+          "Rounding the back at the bottom."
+        ],
+        "fr": [
+          "Laisser les genoux rentrer vers l'intérieur.",
+          "Décoller les talons.",
+          "Arrondir le dos en bas."
+        ],
+        "ar": [
+          "ترك الركبتين تميلان إلى الداخل.",
+          "رفع الكعبين.",
+          "تحدّب الظهر في الأسفل."
+        ]
+      },
+      "videoIds": {
+        "en": "8uoaYwS6iFM",
+        "fr": "Ipd9a5VjBLw",
+        "ar": "9TDNodr9yYc"
+      }
+    },
+    {
+      "id": "knee_push_up",
+      "equipment": "BODYWEIGHT",
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [
+        "shoulders",
+        "triceps",
+        "core"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "shoulder_pain",
+        "wrist_pain"
+      ],
+      "avoidReason": "Push-ups load the shoulders and put body weight on bent wrists.",
+      "name": {
+        "en": "Knee push-up",
+        "fr": "Pompes sur les genoux",
+        "ar": "الضغط على الركبتين"
+      },
+      "setupSteps": {
+        "en": [
+          "Kneel on a mat and place your hands slightly wider than your shoulders.",
+          "Walk your hands forward until your body is a straight line from knees to head.",
+          "Brace your core and squeeze your glutes.",
+          "Lower your chest toward the floor, elbows at about 45 degrees.",
+          "Breathe out and push back up."
+        ],
+        "fr": [
+          "À genoux sur un tapis, posez les mains un peu plus large que les épaules.",
+          "Avancez les mains jusqu'à former une ligne droite des genoux à la tête.",
+          "Gainez le ventre et serrez les fessiers.",
+          "Descendez la poitrine vers le sol, coudes à environ 45 degrés.",
+          "Expirez et poussez pour remonter."
+        ],
+        "ar": [
+          "اجثُ على بساط وضع يديك بعرض أوسع قليلًا من كتفيك.",
+          "قدّم يديك حتى يصبح جسمك خطًا مستقيمًا من الركبتين إلى الرأس.",
+          "شدّ عضلات البطن والأرداف.",
+          "أنزل صدرك نحو الأرض مع المرفقين بزاوية 45 درجة تقريبًا.",
+          "ازفر وادفع لتعود إلى الأعلى."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Letting the hips sag or stick up.",
+          "Flaring the elbows straight out.",
+          "Doing half reps."
+        ],
+        "fr": [
+          "Laisser le bassin s'affaisser ou monter.",
+          "Écarter les coudes à l'horizontale.",
+          "Faire des demi-répétitions."
+        ],
+        "ar": [
+          "ترك الوركين يهبطان أو يرتفعان.",
+          "فتح المرفقين بشكل مستقيم إلى الجانبين.",
+          "أداء نصف التكرار."
+        ]
+      },
+      "videoIds": {
+        "en": "lFR1GWy1Dcs",
+        "fr": "SWUw2epT8P4",
+        "ar": "FtzQExElQLc"
+      }
+    },
+    {
+      "id": "chair_squat",
+      "equipment": "BODYWEIGHT",
+      "primaryMuscles": [
+        "quads",
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings",
+        "core"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Chair squat",
+        "fr": "Squat sur chaise",
+        "ar": "القرفصاء على الكرسي"
+      },
+      "setupSteps": {
+        "en": [
+          "Put a sturdy chair against a wall and stand in front of it, feet shoulder-width apart.",
+          "Reach your arms forward and brace your core.",
+          "Sit back slowly until you lightly touch the chair.",
+          "Breathe out and push through your whole foot to stand up."
+        ],
+        "fr": [
+          "Placez une chaise stable contre un mur et tenez-vous devant, pieds largeur d'épaules.",
+          "Tendez les bras devant et gainez le ventre.",
+          "Asseyez-vous lentement en arrière jusqu'à effleurer la chaise.",
+          "Expirez et poussez avec tout le pied pour vous relever."
+        ],
+        "ar": [
+          "ضع كرسيًا ثابتًا مقابل الحائط وقف أمامه وقدماك بعرض الكتفين.",
+          "مدّ ذراعيك إلى الأمام وشدّ عضلات البطن.",
+          "اجلس ببطء إلى الخلف حتى تلمس الكرسي بخفة.",
+          "ازفر وادفع بكامل القدم لتقف."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Dropping onto the chair instead of sitting slowly.",
+          "Letting the knees cave inward.",
+          "Lifting the heels."
+        ],
+        "fr": [
+          "Se laisser tomber sur la chaise au lieu de descendre lentement.",
+          "Laisser les genoux rentrer vers l'intérieur.",
+          "Décoller les talons."
+        ],
+        "ar": [
+          "السقوط على الكرسي بدل الجلوس ببطء.",
+          "ترك الركبتين تميلان إلى الداخل.",
+          "رفع الكعبين."
+        ]
+      },
+      "videoIds": {
+        "en": "OViE2ghEop0",
+        "fr": "NXdv3SpVXcc",
+        "ar": "bfDQBPmsdM8"
+      }
+    },
+    {
+      "id": "standing_calf_raise",
+      "equipment": "BODYWEIGHT",
+      "primaryMuscles": [
+        "calves"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "name": {
+        "en": "Standing calf raise",
+        "fr": "Montées sur la pointe des pieds",
+        "ar": "رفع الكعبين وقوفًا"
+      },
+      "setupSteps": {
+        "en": [
+          "Stand with feet hip-width apart, one hand on a wall or chair for balance.",
+          "Rise up onto the balls of your feet, as high as you can.",
+          "Hold for one second at the top.",
+          "Lower your heels slowly to the floor."
+        ],
+        "fr": [
+          "Debout, pieds largeur de hanches, une main sur un mur ou une chaise pour l'équilibre.",
+          "Montez sur la pointe des pieds, le plus haut possible.",
+          "Tenez une seconde en haut.",
+          "Redescendez lentement les talons au sol."
+        ],
+        "ar": [
+          "قف وقدماك بعرض الوركين وإحدى يديك على الحائط أو كرسي للتوازن.",
+          "ارتفع على مقدمة قدميك إلى أعلى ما تستطيع.",
+          "اثبت ثانية واحدة في الأعلى.",
+          "أنزل كعبيك ببطء إلى الأرض."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Bouncing quickly instead of moving slowly.",
+          "Rolling onto the outside of the feet."
+        ],
+        "fr": [
+          "Rebondir vite au lieu de bouger lentement.",
+          "Basculer sur le bord extérieur des pieds."
+        ],
+        "ar": [
+          "الارتداد بسرعة بدل الحركة البطيئة.",
+          "الميل على الحافة الخارجية للقدمين."
+        ]
+      },
+      "videoIds": {
+        "en": "k8ipHzKeAkQ",
+        "fr": "jevKoGaDpLQ",
+        "ar": "cnm_L-zN5OY"
+      }
+    },
+    {
+      "id": "prone_y_raise",
+      "equipment": "MAT",
+      "primaryMuscles": [
+        "upper_back",
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "lower_back"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "neck_pain"
+      ],
+      "avoidReason": "Lying face down and lifting the arms can strain the neck.",
+      "name": {
+        "en": "Prone Y raise",
+        "fr": "Élévation en Y à plat ventre",
+        "ar": "رفع الذراعين بشكل Y على البطن"
+      },
+      "setupSteps": {
+        "en": [
+          "Lie face down on a mat, forehead resting on a folded towel.",
+          "Stretch your arms overhead in a Y shape, thumbs pointing up.",
+          "Squeeze your shoulder blades down and back.",
+          "Lift your arms a few centimetres, hold for one second, then lower slowly."
+        ],
+        "fr": [
+          "Allongez-vous sur le ventre sur un tapis, front posé sur une serviette pliée.",
+          "Tendez les bras au-dessus de la tête en forme de Y, pouces vers le haut.",
+          "Serrez les omoplates vers le bas et l'arrière.",
+          "Levez les bras de quelques centimètres, tenez une seconde, puis redescendez lentement."
+        ],
+        "ar": [
+          "استلقِ على بطنك فوق بساط وجبهتك على منشفة مطوية.",
+          "مدّ ذراعيك فوق رأسك على شكل حرف Y والإبهامان إلى الأعلى.",
+          "اضغط لوحي الكتفين إلى الأسفل والخلف.",
+          "ارفع ذراعيك بضعة سنتيمترات واثبت ثانية ثم أنزلهما ببطء."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Lifting the head and arching the neck.",
+          "Shrugging the shoulders toward the ears."
+        ],
+        "fr": [
+          "Relever la tête et cambrer la nuque.",
+          "Hausser les épaules vers les oreilles."
+        ],
+        "ar": [
+          "رفع الرأس وثني الرقبة إلى الخلف.",
+          "رفع الكتفين نحو الأذنين."
+        ]
+      },
+      "videoIds": {
+        "en": "lNnH5ZbYoEs",
+        "fr": "hzzPhnS3PNE"
+      }
+    },
+    {
+      "id": "superman",
+      "equipment": "MAT",
+      "primaryMuscles": [
+        "lower_back",
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "upper_back",
+        "hamstrings"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "lower_back_pain"
+      ],
+      "avoidReason": "Lifting arms and legs while lying face down arches the lower back.",
+      "name": {
+        "en": "Superman",
+        "fr": "Superman",
+        "ar": "تمرين سوبرمان"
+      },
+      "setupSteps": {
+        "en": [
+          "Lie face down on a mat with your arms stretched forward.",
+          "Look at the floor to keep your neck long.",
+          "Squeeze your glutes and lift your arms and legs a few centimetres.",
+          "Hold for two seconds, then lower slowly."
+        ],
+        "fr": [
+          "Allongez-vous sur le ventre sur un tapis, bras tendus devant.",
+          "Regardez le sol pour garder la nuque allongée.",
+          "Serrez les fessiers et levez bras et jambes de quelques centimètres.",
+          "Tenez deux secondes, puis redescendez lentement."
+        ],
+        "ar": [
+          "استلقِ على بطنك فوق بساط وذراعاك ممدودتان إلى الأمام.",
+          "انظر إلى الأرض لتبقى رقبتك ممدودة.",
+          "شدّ الأرداف وارفع ذراعيك وساقيك بضعة سنتيمترات.",
+          "اثبت ثانيتين ثم أنزلها ببطء."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Lifting too high and pinching the lower back.",
+          "Throwing the head back.",
+          "Swinging up with momentum."
+        ],
+        "fr": [
+          "Monter trop haut et comprimer le bas du dos.",
+          "Rejeter la tête en arrière.",
+          "Monter avec de l'élan."
+        ],
+        "ar": [
+          "الارتفاع كثيرًا والضغط على أسفل الظهر.",
+          "رمي الرأس إلى الخلف.",
+          "الارتفاع بالاندفاع."
+        ]
+      },
+      "videoIds": {
+        "en": "J9zXkxUAfUA",
+        "fr": "1kNr9QzXzjg",
+        "ar": "VtAZyyrvf2k"
+      }
+    },
+    {
+      "id": "band_row",
+      "equipment": "BODYWEIGHT",
+      "primaryMuscles": [
+        "upper_back",
+        "lats"
+      ],
+      "secondaryMuscles": [
+        "biceps"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "requires": [
+        "bands"
+      ],
+      "name": {
+        "en": "Seated band row",
+        "fr": "Rowing assis à l'élastique",
+        "ar": "السحب جلوسًا بشريط المقاومة"
+      },
+      "setupSteps": {
+        "en": [
+          "Sit on the floor with legs straight or knees slightly bent and the band around the soles of your feet.",
+          "Hold one end in each hand and sit tall.",
+          "Pull your elbows back close to your sides, squeezing your shoulder blades.",
+          "Return slowly until your arms are straight."
+        ],
+        "fr": [
+          "Assis au sol, jambes tendues ou genoux légèrement fléchis, l'élastique passé sous la plante des pieds.",
+          "Tenez une extrémité dans chaque main et redressez le dos.",
+          "Tirez les coudes en arrière le long du corps en serrant les omoplates.",
+          "Revenez lentement jusqu'à tendre les bras."
+        ],
+        "ar": [
+          "اجلس على الأرض وساقاك ممدودتان أو ركبتاك مثنيتان قليلًا والشريط حول باطن قدميك.",
+          "أمسك طرفًا بكل يد واجلس مستقيمًا.",
+          "اسحب مرفقيك إلى الخلف قريبًا من جانبيك مع ضم لوحي الكتفين.",
+          "عُد ببطء حتى تستقيم ذراعاك."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Rounding the back.",
+          "Leaning back to pull instead of using the arms.",
+          "Letting the band snap back."
+        ],
+        "fr": [
+          "Arrondir le dos.",
+          "Se pencher en arrière pour tirer au lieu d'utiliser les bras.",
+          "Laisser l'élastique revenir d'un coup."
+        ],
+        "ar": [
+          "تحدّب الظهر.",
+          "الميل إلى الخلف للسحب بدل استخدام الذراعين.",
+          "ترك الشريط يرتد فجأة."
+        ]
+      },
+      "videoIds": {
+        "en": "jix2wqu2MfE",
+        "fr": "LqIrSj7mqV4",
+        "ar": "rGtRA46DbyI"
+      }
+    },
+    {
+      "id": "band_pull_apart",
+      "equipment": "BODYWEIGHT",
+      "primaryMuscles": [
+        "upper_back",
+        "shoulders"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "shoulder_pain"
+      ],
+      "requires": [
+        "bands"
+      ],
+      "avoidReason": "Pulling the band wide works the shoulders at the end of their range.",
+      "name": {
+        "en": "Band pull-apart",
+        "fr": "Écartés à l'élastique",
+        "ar": "فتح شريط المقاومة"
+      },
+      "setupSteps": {
+        "en": [
+          "Stand tall and hold a light band in front of you at shoulder height, hands shoulder-width apart.",
+          "Keep your arms almost straight.",
+          "Pull the band apart until it touches your chest, squeezing your shoulder blades.",
+          "Return slowly to the start."
+        ],
+        "fr": [
+          "Debout, tenez un élastique léger devant vous à hauteur d'épaules, mains écartées de la largeur des épaules.",
+          "Gardez les bras presque tendus.",
+          "Écartez l'élastique jusqu'à la poitrine en serrant les omoplates.",
+          "Revenez lentement au départ."
+        ],
+        "ar": [
+          "قف مستقيمًا وأمسك شريط مقاومة خفيفًا أمامك في مستوى الكتفين واليدان بعرض الكتفين.",
+          "أبقِ ذراعيك شبه مستقيمتين.",
+          "افتح الشريط حتى يلمس صدرك مع ضم لوحي الكتفين.",
+          "عُد ببطء إلى البداية."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Shrugging the shoulders toward the ears.",
+          "Arching the lower back.",
+          "Using a band that is too strong."
+        ],
+        "fr": [
+          "Hausser les épaules vers les oreilles.",
+          "Cambrer le bas du dos.",
+          "Prendre un élastique trop dur."
+        ],
+        "ar": [
+          "رفع الكتفين نحو الأذنين.",
+          "تقوّس أسفل الظهر.",
+          "استخدام شريط مقاومة قوي جدًا."
+        ]
+      },
+      "videoIds": {
+        "en": "bYsgk9SrJ48",
+        "fr": "I0SN3AhU9Zc",
+        "ar": "PWJWemUucs0"
+      }
+    },
+    {
+      "id": "band_chest_press",
+      "equipment": "BODYWEIGHT",
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "shoulder_pain"
+      ],
+      "requires": [
+        "bands"
+      ],
+      "avoidReason": "Pressing with the arms in front loads the front of the shoulder joint.",
+      "name": {
+        "en": "Band chest press",
+        "fr": "Développé pectoraux à l'élastique",
+        "ar": "ضغط الصدر بشريط المقاومة"
+      },
+      "setupSteps": {
+        "en": [
+          "Wrap the band around your upper back, under your arms, one end in each hand.",
+          "Stand tall with one foot slightly forward and hands beside your chest.",
+          "Breathe out and push your hands forward until your arms are almost straight.",
+          "Return slowly until your hands are beside your chest."
+        ],
+        "fr": [
+          "Passez l'élastique dans le haut du dos, sous les bras, une extrémité dans chaque main.",
+          "Debout, un pied légèrement devant, mains près de la poitrine.",
+          "Expirez et poussez les mains devant jusqu'à ce que les bras soient presque tendus.",
+          "Revenez lentement jusqu'à ce que les mains soient près de la poitrine."
+        ],
+        "ar": [
+          "لفّ الشريط حول أعلى ظهرك تحت الذراعين وأمسك طرفًا بكل يد.",
+          "قف مستقيمًا وإحدى قدميك متقدمة قليلًا ويداك بجانب صدرك.",
+          "ازفر وادفع يديك إلى الأمام حتى تصبح ذراعاك شبه مستقيمتين.",
+          "عُد ببطء حتى تصبح يداك بجانب صدرك."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Locking the elbows hard at the end.",
+          "Arching the lower back.",
+          "Letting the band snap back."
+        ],
+        "fr": [
+          "Verrouiller les coudes en fin de mouvement.",
+          "Cambrer le bas du dos.",
+          "Laisser l'élastique revenir d'un coup."
+        ],
+        "ar": [
+          "قفل المرفقين بقوة في نهاية الحركة.",
+          "تقوّس أسفل الظهر.",
+          "ترك الشريط يرتد فجأة."
+        ]
+      },
+      "videoIds": {
+        "en": "6-86jEAXA08",
+        "fr": "dBBodoI2ebM"
+      }
+    },
+    {
+      "id": "band_lateral_raise",
+      "equipment": "BODYWEIGHT",
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "upper_back"
+      ],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "shoulder_pain"
+      ],
+      "requires": [
+        "bands"
+      ],
+      "avoidReason": "Raising the arms to the side can pinch a painful shoulder.",
+      "name": {
+        "en": "Band lateral raise",
+        "fr": "Élévations latérales à l'élastique",
+        "ar": "الرفع الجانبي بشريط المقاومة"
+      },
+      "setupSteps": {
+        "en": [
+          "Stand on the middle of the band, feet hip-width apart, one end in each hand.",
+          "Keep a slight bend in your elbows.",
+          "Raise your arms out to the sides up to shoulder height.",
+          "Lower slowly to your sides."
+        ],
+        "fr": [
+          "Debout sur le milieu de l'élastique, pieds largeur de hanches, une extrémité dans chaque main.",
+          "Gardez les coudes légèrement fléchis.",
+          "Levez les bras sur les côtés jusqu'à hauteur d'épaules.",
+          "Redescendez lentement le long du corps."
+        ],
+        "ar": [
+          "قف على منتصف الشريط وقدماك بعرض الوركين وأمسك طرفًا بكل يد.",
+          "أبقِ المرفقين مثنيين قليلًا.",
+          "ارفع ذراعيك إلى الجانبين حتى مستوى الكتفين.",
+          "أنزلهما ببطء إلى جانبيك."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Lifting the arms above shoulder height.",
+          "Shrugging the shoulders toward the ears."
+        ],
+        "fr": [
+          "Monter les bras plus haut que les épaules.",
+          "Hausser les épaules vers les oreilles."
+        ],
+        "ar": [
+          "رفع الذراعين فوق مستوى الكتفين.",
+          "رفع الكتفين نحو الأذنين."
+        ]
+      },
+      "videoIds": {
+        "en": "gfEyrmxbCbw",
+        "fr": "AOcge5kTgJ4",
+        "ar": "YANm7V1yFq4"
+      }
+    },
+    {
+      "id": "band_biceps_curl",
+      "equipment": "BODYWEIGHT",
+      "primaryMuscles": [
+        "biceps"
+      ],
+      "secondaryMuscles": [],
+      "measure": "REPS",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [],
+      "requires": [
+        "bands"
+      ],
+      "name": {
+        "en": "Band biceps curl",
+        "fr": "Curl biceps à l'élastique",
+        "ar": "ثني الذراعين بشريط المقاومة"
+      },
+      "setupSteps": {
+        "en": [
+          "Stand on the middle of the band, feet hip-width apart, one end in each hand.",
+          "Keep your elbows close to your sides, palms facing forward.",
+          "Breathe out and curl your hands up toward your shoulders.",
+          "Lower slowly until your arms are straight."
+        ],
+        "fr": [
+          "Debout sur le milieu de l'élastique, pieds largeur de hanches, une extrémité dans chaque main.",
+          "Gardez les coudes près du corps, paumes vers l'avant.",
+          "Expirez et montez les mains vers les épaules.",
+          "Redescendez lentement jusqu'à tendre les bras."
+        ],
+        "ar": [
+          "قف على منتصف الشريط وقدماك بعرض الوركين وأمسك طرفًا بكل يد.",
+          "أبقِ مرفقيك قريبين من جانبيك وراحتا يديك إلى الأمام.",
+          "ازفر وارفع يديك نحو كتفيك.",
+          "أنزلهما ببطء حتى تستقيم ذراعاك."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Swinging the body to lift.",
+          "Letting the elbows drift forward."
+        ],
+        "fr": [
+          "Balancer le corps pour monter.",
+          "Laisser les coudes avancer."
+        ],
+        "ar": [
+          "أرجحة الجسم للرفع.",
+          "ترك المرفقين يتقدمان إلى الأمام."
+        ]
+      },
+      "videoIds": {
+        "en": "3g-1J2KkX_8",
+        "fr": "3nj6WwYVph8"
+      }
+    },
+    {
+      "id": "banded_side_walk",
+      "equipment": "BODYWEIGHT",
+      "primaryMuscles": [
+        "hip_abductors",
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "quads"
+      ],
+      "measure": "REPS_PER_SIDE",
+      "warmupOnly": false,
+      "beginnerSafe": true,
+      "avoidIf": [
+        "knee_pain"
+      ],
+      "requires": [
+        "bands"
+      ],
+      "avoidReason": "Stepping in a half squat against a band loads the knees.",
+      "name": {
+        "en": "Banded side walk",
+        "fr": "Marche latérale à l'élastique",
+        "ar": "المشي الجانبي بشريط المقاومة"
+      },
+      "setupSteps": {
+        "en": [
+          "Place a loop band just above your knees.",
+          "Stand with feet hip-width apart and bend your knees slightly.",
+          "Step sideways with one foot, then follow with the other foot, keeping your feet apart.",
+          "Keep tension on the band, take all steps one way, then come back."
+        ],
+        "fr": [
+          "Placez un élastique en boucle juste au-dessus des genoux.",
+          "Pieds largeur de hanches, fléchissez légèrement les genoux.",
+          "Faites un pas de côté avec un pied, puis suivez avec l'autre pied, sans joindre les pieds.",
+          "Gardez l'élastique tendu, faites tous les pas d'un côté, puis revenez."
+        ],
+        "ar": [
+          "ضع شريط مقاومة دائريًا فوق ركبتيك مباشرة.",
+          "قف وقدماك بعرض الوركين واثنِ ركبتيك قليلًا.",
+          "اخطُ إلى الجانب بقدم ثم اتبعها بالقدم الأخرى دون ضم القدمين.",
+          "أبقِ الشريط مشدودًا وأكمل الخطوات في اتجاه ثم عُد."
+        ]
+      },
+      "commonMistakes": {
+        "en": [
+          "Letting the knees cave inward.",
+          "Bringing the feet together and losing tension.",
+          "Rocking the upper body side to side."
+        ],
+        "fr": [
+          "Laisser les genoux rentrer vers l'intérieur.",
+          "Joindre les pieds et relâcher la tension.",
+          "Balancer le haut du corps de gauche à droite."
+        ],
+        "ar": [
+          "ترك الركبتين تميلان إلى الداخل.",
+          "ضم القدمين وفقدان شد الشريط.",
+          "تمايل الجزء العلوي من الجسم يمينًا ويسارًا."
+        ]
+      },
+      "videoIds": {
+        "en": "6eoK_yxY8Ak",
+        "fr": "579IrKrCNBE",
+        "ar": "0C8mNHPzie8"
+      }
+    }
+  ]
+}

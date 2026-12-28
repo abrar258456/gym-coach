@@ -1,0 +1,4 @@
+gradlew text eol=lf
+*.bat text eol=crlf
+library/*.json text eol=lf
+*.sh text eol=lf
