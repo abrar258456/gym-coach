@@ -242,6 +242,15 @@
     <string name="exercise_secondary_muscles">Also works</string>
     <string name="exercise_not_found">Exercise not found</string>
     <string name="exercise_pain_note">Sharp pain during the exercise? Stop. If it is strong, getting worse or lasting, see a doctor or physio.</string>
+    <string name="figure_cd">%1$s: moving drawing of the exercise</string>
+    <string name="figure_pause">pause</string>
+    <string name="figure_play">play</string>
+    <string name="figure_tempo">Go %1$s s, return %2$s s</string>
+    <string name="figure_tempo_hold">Go %1$s s, hold %2$s s, return %3$s s</string>
+    <string name="figure_hold">Hold the position and keep breathing.</string>
+    <string name="figure_loop">Keep a steady rhythm.</string>
+    <string name="video_show">Watch the video</string>
+    <string name="video_hide">Hide the video</string>
     <string name="exercise_muscles_title">Muscles worked</string>
     <string name="exercise_place_both">Gym and home</string>
     <string name="exercise_beginner">Beginner</string>

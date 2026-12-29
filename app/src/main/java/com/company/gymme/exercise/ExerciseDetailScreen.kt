@@ -43,12 +43,13 @@ import com.company.gymme.profile.model.Sex
 import com.company.gymme.profile.model.labelRes
 import com.company.gymme.progress.bestText
 import com.company.gymme.progress.model.LiftSeries
-import com.company.gymme.ui.YouTubeVideo
+import com.company.gymme.ui.VideoOnDemand
 import com.company.gymme.ui.body.BesideBodyMap
 import com.company.gymme.ui.body.BodyMap
 import com.company.gymme.ui.body.ColorKey
 import com.company.gymme.ui.body.bodyMapWidth
 import com.company.gymme.ui.body.muscleNames
+import com.company.gymme.ui.figure.FigureAnimation
 import com.company.gymme.ui.kit.GymCard
 import com.company.gymme.ui.kit.Pill
 import com.company.gymme.ui.theme.GymTheme
@@ -117,7 +118,8 @@ private fun ExerciseDetailContent(
                 )
             }
         }
-        state.videoId?.let { YouTubeVideo(it, onOpenVideoExternally) }
+        FigureAnimation(exercise.id, exercise.name.forLanguage(lang), Modifier.fillMaxWidth())
+        state.videoId?.let { VideoOnDemand(it, onOpenVideoExternally) }
 
         FactChips(exercise)
         MusclesCard(exercise, state.sex)

@@ -1,0 +1,48 @@
+{
+  "goblet_squat": {
+    "view": "side",
+    "tempo": { "go": 2, "hold": 0.5, "back": 1.5, "rest": 0.5 },
+    "poses": [
+      { "hip": [0, 94], "torso": 3, "hand": [17, 138], "ankle": [2, 5] },
+      { "hip": [-27, 48], "torso": 32, "head": 14, "hand": [20, 86], "ankle": [2, 5] }
+    ],
+    "props": [{ "type": "line", "layer": "front", "tone": "main", "width": 9, "points": [{ "joint": "handN", "dx": 5, "dy": 8 }, { "joint": "handN", "dx": 5, "dy": -10 }] }]
+  },
+  "glute_bridge": {
+    "view": "side",
+    "tempo": { "go": 2, "hold": 1, "back": 2, "rest": 0.5 },
+    "poses": [
+      { "shoulder": [-52, 14], "torso": -90, "head": -90, "arm": [90, 90], "ankle": [44, 5] },
+      { "shoulder": [-52, 14], "torso": -110, "head": -88, "arm": [84, 90], "ankle": [44, 5] }
+    ],
+    "props": [{ "type": "line", "width": 5, "points": [[-92, -1], [28, -1]] }]
+  },
+  "dumbbell_lateral_raise": {
+    "view": "front",
+    "tempo": { "go": 2, "hold": 0.5, "back": 2, "rest": 0.5 },
+    "poses": [
+      { "hip": [0, 94.5], "torso": 0, "arm": [8, 4], "ankle": [11, 5] },
+      { "hip": [0, 94.5], "torso": 0, "arm": [84, 78], "ankle": [11, 5] }
+    ],
+    "props": [
+      { "type": "dumbbell", "layer": "front", "at": "handL", "end": true },
+      { "type": "dumbbell", "layer": "front", "at": "handR", "end": true }
+    ]
+  },
+  "chest_press_machine": {
+    "view": "side",
+    "tempo": { "go": 1.5, "hold": 0.5, "back": 2, "rest": 0.5 },
+    "poses": [
+      { "hip": [-8, 52], "torso": -6, "hand": [16, 98], "ankle": [38, 5] },
+      { "hip": [-8, 52], "torso": -6, "hand": [38, 101], "ankle": [38, 5] }
+    ],
+    "props": [
+      { "type": "line", "width": 8, "points": [[-26, 47], [-32, 118]] },
+      { "type": "line", "width": 8, "points": [[-22, 38], [22, 38]] },
+      { "type": "line", "width": 5, "points": [[-4, 36], [-4, 2]] },
+      { "type": "line", "width": 4, "points": [[-30, 118], [-26, 2]] },
+      { "type": "line", "width": 4, "points": [[-32, 132], { "path": [[14, 124], [36, 127]] }, "handN"] },
+      { "type": "line", "layer": "front", "tone": "main", "width": 5, "points": [{ "joint": "handN", "dy": 7 }, { "joint": "handN", "dy": -7 }] }
+    ]
+  }
+}

@@ -267,6 +267,15 @@
     <string name="exercise_secondary_muscles">تعمل أيضًا</string>
     <string name="exercise_not_found">التمرين غير موجود</string>
     <string name="exercise_pain_note">ألم حاد أثناء التمرين؟ توقّف. وإذا كان قويًا أو يزداد سوءًا أو يستمر، فراجع طبيبًا أو أخصائي علاج طبيعي.</string>
+    <string name="figure_cd">%1$s: رسم متحرك للتمرين</string>
+    <string name="figure_pause">إيقاف مؤقت</string>
+    <string name="figure_play">تشغيل</string>
+    <string name="figure_tempo">الحركة %1$s ث، العودة %2$s ث</string>
+    <string name="figure_tempo_hold">الحركة %1$s ث، الثبات %2$s ث، العودة %3$s ث</string>
+    <string name="figure_hold">اثبت على الوضعية واستمر في التنفس.</string>
+    <string name="figure_loop">حافظ على إيقاع منتظم.</string>
+    <string name="video_show">شاهد الفيديو</string>
+    <string name="video_hide">إخفاء الفيديو</string>
     <string name="exercise_muscles_title">العضلات المستهدفة</string>
     <string name="exercise_place_both">النادي والمنزل</string>
     <string name="exercise_beginner">للمبتدئين</string>

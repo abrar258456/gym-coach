@@ -45,9 +45,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.company.gymme.ui.kit.GymCard
-import com.company.gymme.ui.kit.QuietButton
-import com.company.gymme.ui.theme.GymTheme
 import com.company.gymme.R
 import com.company.gymme.exercise.ExerciseSetupSteps
 import com.company.gymme.exercise.labelRes
@@ -55,9 +52,13 @@ import com.company.gymme.exercise.model.Equipment
 import com.company.gymme.exercise.model.Exercise
 import com.company.gymme.exercise.model.Measure
 import com.company.gymme.plan.text
-import com.company.gymme.ui.NumberStepper
-import com.company.gymme.ui.YouTubeVideo
 import com.company.gymme.programme.WeightTips
+import com.company.gymme.ui.NumberStepper
+import com.company.gymme.ui.VideoOnDemand
+import com.company.gymme.ui.figure.FigureAnimation
+import com.company.gymme.ui.kit.GymCard
+import com.company.gymme.ui.kit.QuietButton
+import com.company.gymme.ui.theme.GymTheme
 import com.company.gymme.workout.model.Effort
 import com.company.gymme.workout.model.LoggedSet
 import com.company.gymme.workout.model.ProgressionReason
@@ -228,8 +229,9 @@ private fun ShowHow(
             Text(stringResource(if (state.showHowExpanded) R.string.logger_hide_how else R.string.logger_show_how))
         }
         if (state.showHowExpanded) {
-            state.videoId?.let { YouTubeVideo(it, onOpenVideoExternally) }
+            FigureAnimation(exercise.id, exercise.name.forLanguage(state.language), Modifier.fillMaxWidth())
             ExerciseSetupSteps(exercise, state.language)
+            state.videoId?.let { VideoOnDemand(it, onOpenVideoExternally) }
         }
     }
 }

@@ -2,3 +2,5 @@ gradlew text eol=lf
 *.bat text eol=crlf
 library/*.json text eol=lf
 *.sh text eol=lf
+library/animations/*.json text eol=lf
+app/src/main/assets/animations/*.json text eol=lf

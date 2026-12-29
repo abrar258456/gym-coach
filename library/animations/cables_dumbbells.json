@@ -1,0 +1,312 @@
+{
+  "seated_cable_row": {
+    "view": "side",
+    "tempo": {"go": 2, "hold": 0.5, "back": 2.5, "rest": 0.5},
+    "poses": [
+      {"hip": [-35, 34], "ankle": [46, 30], "toe": 165, "torso": 3, "hand": [21.5, 80]},
+      {"hip": [-35, 34], "ankle": [46, 30], "toe": 165, "torso": -3, "hand": [-14, 68]}
+    ],
+    "props": [
+      {"type": "line", "width": 8, "points": [[-54, 20], [-12, 20]]},
+      {"type": "line", "width": 5, "points": [[-34, 18], [-34, 2]]},
+      {"type": "line", "width": 5, "points": [[56, 12], [64, 52]]},
+      {"type": "line", "width": 4, "points": [[60, 14], [86, 14]]},
+      {"type": "line", "width": 5, "points": [[86, 2], [86, 130]]},
+      {"type": "line", "width": 4, "points": [[86, 76], [76, 76]]},
+      {"type": "dot", "at": [76, 76], "size": 10, "style": "outlined"},
+      {"type": "line", "layer": "front", "width": 2, "points": [[76, 76], "handN"]},
+      {"type": "line", "layer": "front", "tone": "main", "width": 5, "points": [{"joint": "handN", "dx": 0, "dy": 7}, {"joint": "handN", "dx": 0, "dy": -7}]}
+    ]
+  },
+  "cable_lateral_raise": {
+    "view": "front",
+    "muscleSide": "R",
+    "tempo": {"go": 2, "hold": 0.5, "back": 2.5, "rest": 0.5},
+    "poses": [
+      {"hip": [0, 94.5], "torso": 0, "ankle": [11, 5], "armL": [10, 4], "armR": [6, 2]},
+      {"hip": [0, 94.5], "torso": 0, "ankle": [11, 5], "armL": [10, 4], "armR": [84, 80]}
+    ],
+    "props": [
+      {"type": "line", "width": 5, "points": [[-66, 2], [-66, 196]]},
+      {"type": "line", "width": 4, "points": [[-66, 14], [-54, 14]]},
+      {"type": "dot", "at": [-54, 14], "size": 10, "style": "outlined"},
+      {"type": "line", "layer": "front", "width": 2, "points": [[-54, 14], "handR"]},
+      {"type": "line", "layer": "front", "tone": "main", "width": 5, "points": [{"joint": "handR", "dx": -5, "dy": 0}, {"joint": "handR", "dx": 5, "dy": 0}]}
+    ]
+  },
+  "face_pull": {
+    "view": "side",
+    "tempo": {"go": 2, "hold": 0.5, "back": 2.5, "rest": 0.5},
+    "poses": [
+      {"hip": [0, 94], "torso": 0, "ankle": [2, 5], "arm": [86, 92], "armLen": [1, 1]},
+      {"hip": [0, 94], "torso": 0, "ankle": [2, 5], "arm": [84, 125], "armLen": [0.12, 1]}
+    ],
+    "props": [
+      {"type": "line", "width": 5, "points": [[98, 2], [98, 196]]},
+      {"type": "line", "width": 4, "points": [[98, 150], [86, 150]]},
+      {"type": "dot", "at": [86, 150], "size": 10, "style": "outlined"},
+      {"type": "line", "layer": "front", "width": 2, "points": [[86, 150], "handN"]},
+      {"type": "line", "layer": "front", "tone": "main", "width": 4, "points": [{"joint": "handN", "dx": -5, "dy": 0}, {"joint": "handN", "dx": 7, "dy": 0}]}
+    ]
+  },
+  "cable_chest_fly": {
+    "view": "front",
+    "tempo": {"go": 2, "hold": 0.5, "back": 2.5, "rest": 0.5},
+    "poses": [
+      {"hip": [0, 94], "torso": 0, "ankle": [13, 5], "handL": [-71, 143], "handR": [71, 143], "armLenL": [0.95, 0.95], "armLenR": [0.95, 0.95]},
+      {"hip": [0, 94], "torso": 0, "ankle": [13, 5], "handL": [-56, 140], "handR": [56, 140], "armLenL": [0.69, 0.69], "armLenR": [0.69, 0.69]},
+      {"hip": [0, 94], "torso": 0, "ankle": [13, 5], "handL": [-38, 137], "handR": [38, 137], "armLenL": [0.42, 0.42], "armLenR": [0.42, 0.42]},
+      {"hip": [0, 94], "torso": 0, "ankle": [13, 5], "handL": [-20, 133], "handR": [20, 133], "armLenL": [0.36, 0.36], "armLenR": [0.36, 0.36]},
+      {"hip": [0, 94], "torso": 0, "ankle": [13, 5], "handL": [-5, 130], "handR": [5, 130], "armLenL": [0.51, 0.51], "armLenR": [0.51, 0.51]}
+    ],
+    "props": [
+      {"type": "line", "width": 5, "points": [[-106, 2], [-106, 196]]},
+      {"type": "line", "width": 4, "points": [[-106, 152], [-95, 152]]},
+      {"type": "dot", "at": [-95, 152], "size": 10, "style": "outlined"},
+      {"type": "line", "layer": "front", "width": 2, "points": [[-95, 152], "handL"]},
+      {"type": "line", "width": 5, "points": [[106, 2], [106, 196]]},
+      {"type": "line", "width": 4, "points": [[106, 152], [95, 152]]},
+      {"type": "dot", "at": [95, 152], "size": 10, "style": "outlined"},
+      {"type": "line", "layer": "front", "width": 2, "points": [[95, 152], "handR"]},
+      {"type": "line", "layer": "front", "tone": "main", "width": 5, "points": [{"joint": "handL", "dx": 0, "dy": 5}, {"joint": "handL", "dx": 0, "dy": -5}]},
+      {"type": "line", "layer": "front", "tone": "main", "width": 5, "points": [{"joint": "handR", "dx": 0, "dy": 5}, {"joint": "handR", "dx": 0, "dy": -5}]}
+    ]
+  },
+  "cable_pull_through": {
+    "view": "side",
+    "tempo": {"go": 2.5, "hold": 0.3, "back": 2, "rest": 0.5},
+    "poses": [
+      {"hip": [0, 93], "torso": 0, "head": 0, "hand": [11, 98.5], "ankle": [2, 5]},
+      {"hip": [-12.5, 88], "torso": 31, "head": 21, "hand": [3, 85.5], "ankle": [2, 5]},
+      {"hip": [-25, 83], "torso": 62, "head": 42, "hand": [-10, 71], "ankle": [2, 5]}
+    ],
+    "props": [
+      {"type": "line", "width": 5, "points": [[-84, 2], [-84, 196]]},
+      {"type": "line", "width": 4, "points": [[-84, 14], [-72, 14]]},
+      {"type": "dot", "at": [-72, 14], "size": 10, "style": "outlined"},
+      {"type": "line", "layer": "middle", "width": 2, "points": [[-72, 14], "handN"]},
+      {"type": "line", "layer": "front", "tone": "main", "width": 4, "points": [{"joint": "handN", "dx": -4, "dy": -6}, {"joint": "handN", "dx": 2, "dy": 5}]}
+    ]
+  },
+  "cable_glute_kickback": {
+    "view": "side",
+    "tempo": {"go": 2, "hold": 0.5, "back": 2.5, "rest": 0.5},
+    "poses": [
+      {"hip": [0, 92.5], "torso": 15, "hand": [58, 128], "ankleF": [4, 5], "legN": [18, -16], "toeN": 88},
+      {"hip": [0, 92.5], "torso": 15, "hand": [58, 128], "ankleF": [4, 5], "legN": [-31, -34], "toeN": 66}
+    ],
+    "props": [
+      {"type": "line", "width": 5, "points": [[62, 2], [62, 196]]},
+      {"type": "line", "width": 4, "points": [[62, 14], [50, 14]]},
+      {"type": "dot", "at": [50, 14], "size": 10, "style": "outlined"},
+      {"type": "line", "layer": "middle", "width": 2, "points": [[50, 14], "ankleN"]},
+      {"type": "line", "layer": "front", "tone": "main", "width": 6, "points": [{"joint": "ankleN", "dx": -6, "dy": 4}, {"joint": "ankleN", "dx": 6, "dy": 6}]}
+    ]
+  },
+  "triceps_pushdown": {
+    "view": "side",
+    "tempo": {"go": 2, "hold": 0.5, "back": 2.5, "rest": 0.5},
+    "poses": [
+      {"hip": [0, 94], "torso": 6, "ankle": [2, 5], "arm": [0, 125]},
+      {"hip": [0, 94], "torso": 6, "ankle": [2, 5], "arm": [0, 8]}
+    ],
+    "props": [
+      {"type": "line", "width": 5, "points": [[62, 2], [62, 200]]},
+      {"type": "line", "width": 4, "points": [[62, 196], [42, 196]]},
+      {"type": "dot", "at": [42, 196], "size": 10, "style": "outlined"},
+      {"type": "line", "layer": "front", "width": 2, "points": [[42, 196], "handN"]},
+      {"type": "line", "layer": "front", "tone": "main", "width": 4, "points": [{"joint": "handN", "dx": 2, "dy": 9}, {"joint": "handN", "dx": -1, "dy": -5}]}
+    ]
+  },
+  "cable_biceps_curl": {
+    "view": "side",
+    "tempo": {"go": 2, "hold": 0.5, "back": 2.5, "rest": 0.5},
+    "poses": [
+      {"hip": [0, 94], "torso": 0, "ankle": [2, 5], "arm": [0, 10]},
+      {"hip": [0, 94], "torso": 0, "ankle": [2, 5], "arm": [4, 138]}
+    ],
+    "props": [
+      {"type": "line", "width": 5, "points": [[62, 2], [62, 196]]},
+      {"type": "line", "width": 4, "points": [[62, 14], [50, 14]]},
+      {"type": "dot", "at": [50, 14], "size": 10, "style": "outlined"},
+      {"type": "line", "layer": "front", "width": 2, "points": [[50, 14], "handN"]},
+      {"type": "dot", "at": "handN", "size": 8, "layer": "front", "tone": "main"}
+    ]
+  },
+  "pallof_press": {
+    "view": "side",
+    "tempo": {"go": 2, "hold": 0.5, "back": 2.5, "rest": 0.5},
+    "poses": [
+      {"hip": [0, 94], "torso": 0, "ankle": [2, 5], "hand": [20, 134]},
+      {"hip": [0, 94], "torso": 0, "ankle": [2, 5], "hand": [53, 138]}
+    ],
+    "props": [
+      {"type": "line", "width": 5, "points": [[24, 16], [52, 16]]},
+      {"type": "line", "width": 5, "points": [[38, 16], [38, 196]]},
+      {"type": "line", "width": 4, "points": [[38, 166], [38, 166]]},
+      {"type": "dot", "at": [38, 166], "size": 10, "style": "outlined"},
+      {"type": "line", "layer": "middle", "width": 2, "points": [[38, 166], "handN"]},
+      {"type": "line", "layer": "front", "tone": "main", "width": 5, "points": [{"joint": "handN", "dx": 0, "dy": 6}, {"joint": "handN", "dx": 0, "dy": -6}]}
+    ]
+  },
+  "cable_wood_chop": {
+    "view": "front",
+    "tempo": {"go": 2, "hold": 0.5, "back": 2.5, "rest": 0.5},
+    "poses": [
+      {"hip": [-2, 91], "torso": -8, "handL": [-40, 173], "handR": [-36, 171], "ankle": [20, 5], "armLenL": [0.54, 0.54], "armLenR": [0.94, 0.94]},
+      {"hip": [-1, 91], "torso": -4, "handL": [-32, 151], "handR": [-28, 149], "ankle": [20, 5], "armLenL": [0.13, 0.13], "armLenR": [0.81, 0.81]},
+      {"hip": [1, 91], "torso": 1, "handL": [-16, 128], "handR": [-12, 126], "ankle": [20, 5], "armLenL": [0.4, 0.4], "armLenR": [0.77, 0.77]},
+      {"hip": [2, 91], "torso": 7, "handL": [6, 112], "handR": [10, 110], "ankle": [20, 5], "armLenL": [0.8, 0.8], "armLenR": [0.76, 0.76]},
+      {"hip": [3, 91], "torso": 13, "handL": [24, 104], "handR": [28, 102], "ankle": [20, 5], "armLenL": [1.04, 1.04], "armLenR": [0.77, 0.77]}
+    ],
+    "props": [
+      {"type": "line", "width": 5, "points": [[-92, 2], [-92, 200]]},
+      {"type": "line", "width": 4, "points": [[-92, 194], [-78, 194]]},
+      {"type": "dot", "at": [-78, 194], "size": 10, "style": "outlined"},
+      {"type": "line", "layer": "front", "width": 2, "points": [[-78, 194], "handL"]},
+      {"type": "line", "layer": "front", "tone": "main", "width": 5, "points": [{"joint": "handL", "dx": -3, "dy": 2}, {"joint": "handR", "dx": 3, "dy": -2}]}
+    ]
+  },
+  "kneeling_cable_crunch": {
+    "view": "side",
+    "tempo": {"go": 2, "hold": 0.5, "back": 2.5, "rest": 0.5},
+    "poses": [
+      {"hip": [0, 53], "leg": [4, -90], "toe": -88, "torso": 6, "bend": 0, "head": 8, "hand": [25, 126]},
+      {"hip": [0, 53], "leg": [4, -90], "toe": -88, "torso": 50, "bend": 55, "head": 100, "hand": [68, 96]}
+    ],
+    "props": [
+      {"type": "line", "width": 5, "points": [[94, 2], [94, 194]]},
+      {"type": "line", "width": 4, "points": [[94, 190], [74, 190]]},
+      {"type": "dot", "at": [74, 190], "size": 10, "style": "outlined"},
+      {"type": "line", "layer": "front", "width": 2, "points": [[74, 190], "handN"]},
+      {"type": "line", "layer": "front", "tone": "main", "width": 4, "points": [{"joint": "handN", "dx": -2, "dy": -6}, {"joint": "handN", "dx": 2, "dy": 8}]}
+    ]
+  },
+  "overhead_cable_triceps_extension": {
+    "view": "side",
+    "tempo": {"go": 2, "hold": 0.5, "back": 2.5, "rest": 0.5},
+    "poses": [
+      {"hip": [0, 92], "torso": 6, "ankleN": [18, 5], "ankleF": [-18, 8], "toeF": 75, "arm": [165, 298]},
+      {"hip": [0, 92], "torso": 6, "ankleN": [18, 5], "ankleF": [-18, 8], "toeF": 75, "arm": [165, 176]}
+    ],
+    "props": [
+      {"type": "line", "width": 5, "points": [[-76, 2], [-76, 196]]},
+      {"type": "line", "width": 4, "points": [[-76, 14], [-64, 14]]},
+      {"type": "dot", "at": [-64, 14], "size": 10, "style": "outlined"},
+      {"type": "line", "layer": "back", "width": 2, "points": [[-64, 14], "handN"]},
+      {"type": "line", "layer": "front", "tone": "main", "width": 4, "points": [{"joint": "handN", "dx": 0, "dy": -7}, {"joint": "handN", "dx": 0, "dy": 5}]}
+    ]
+  },
+  "dumbbell_bench_press": {
+    "view": "side",
+    "tempo": {"go": 2, "hold": 0.5, "back": 2.5, "rest": 0.5},
+    "poses": [
+      {"shoulder": [-30, 46], "torso": -90, "head": -90, "ankle": [60, 5], "hand": [-14, 72], "armLen": [0.7, 1]},
+      {"shoulder": [-30, 46], "torso": -90, "head": -90, "ankle": [60, 5], "hand": [-26, 100.5], "armLen": [1, 1]}
+    ],
+    "props": [
+      {"type": "line", "width": 8, "points": [[-64, 28], [36, 28]]},
+      {"type": "line", "width": 5, "points": [[-48, 26], [-48, 2]]},
+      {"type": "line", "width": 5, "points": [[22, 26], [22, 2]]},
+      {"type": "dumbbell", "layer": "front", "at": "handN", "end": true}
+    ]
+  },
+  "incline_dumbbell_press": {
+    "view": "side",
+    "tempo": {"go": 2, "hold": 0.5, "back": 2.5, "rest": 0.5},
+    "poses": [
+      {"hip": [10, 44], "torso": -60, "head": -55, "ankle": [54, 5], "hand": [-22, 92], "armLen": [0.7, 1]},
+      {"hip": [10, 44], "torso": -60, "head": -55, "ankle": [54, 5], "hand": [-32, 127], "armLen": [1, 1]}
+    ],
+    "props": [
+      {"type": "line", "width": 8, "points": [[1, 29], [-64, 67]]},
+      {"type": "line", "width": 8, "points": [[4, 29], [34, 29]]},
+      {"type": "line", "width": 5, "points": [[16, 27], [16, 2]]},
+      {"type": "line", "width": 4, "points": [[-40, 52], [-40, 2]]},
+      {"type": "dumbbell", "layer": "front", "at": "handN", "end": true}
+    ]
+  },
+  "seated_dumbbell_shoulder_press": {
+    "view": "front",
+    "tempo": {"go": 2, "hold": 0.5, "back": 2.5, "rest": 0.5},
+    "poses": [
+      {"hip": [0, 52], "torso": 0, "ankle": [19, 5], "legLen": [0.25, 1], "arm": [55, 172]},
+      {"hip": [0, 52], "torso": 0, "ankle": [19, 5], "legLen": [0.25, 1], "arm": [160, 182]}
+    ],
+    "props": [
+      {"type": "line", "width": 56, "points": [[0, 68], [0, 96]]},
+      {"type": "line", "width": 8, "points": [[-28, 40], [28, 40]]},
+      {"type": "line", "width": 6, "points": [[0, 38], [0, 2]]},
+      {"type": "dumbbell", "layer": "front", "at": "handL"},
+      {"type": "dumbbell", "layer": "front", "at": "handR"}
+    ]
+  },
+  "one_arm_dumbbell_row": {
+    "view": "side",
+    "tempo": {"go": 2, "hold": 0.5, "back": 2.5, "rest": 0.5},
+    "poses": [
+      {"hip": [-20, 90], "torso": 80, "head": 72, "legF": [0, -90], "toeF": -90, "ankleN": [-24, 5], "handF": [52, 48.5], "handN": [35, 46.5]},
+      {"hip": [-20, 90], "torso": 80, "head": 72, "legF": [0, -90], "toeF": -90, "ankleN": [-24, 5], "handF": [52, 48.5], "handN": [8, 80]}
+    ],
+    "props": [
+      {"type": "line", "width": 8, "points": [[-72, 35.5], [68, 35.5]]},
+      {"type": "line", "width": 5, "points": [[-52, 32], [-52, 2]]},
+      {"type": "line", "width": 5, "points": [[52, 32], [52, 2]]},
+      {"type": "dumbbell", "layer": "front", "at": "handN"}
+    ]
+  },
+  "dumbbell_curl": {
+    "view": "side",
+    "tempo": {"go": 2, "hold": 0.5, "back": 2.5, "rest": 0.5},
+    "poses": [
+      {"hip": [0, 94], "torso": 0, "ankle": [2, 5], "arm": [0, 6]},
+      {"hip": [0, 94], "torso": 0, "ankle": [2, 5], "arm": [4, 138]}
+    ],
+    "props": [
+      {"type": "dumbbell", "layer": "front", "at": "handN", "end": true}
+    ]
+  },
+  "dumbbell_hammer_curl": {
+    "view": "side",
+    "tempo": {"go": 2, "hold": 0.5, "back": 2.5, "rest": 0.5},
+    "poses": [
+      {"hip": [0, 94], "torso": 0, "arm": [0, 6], "ankle": [2, 5]},
+      {"hip": [0, 94], "torso": 0, "arm": [1, 39], "ankle": [2, 5]},
+      {"hip": [0, 94], "torso": 0, "arm": [2, 72], "ankle": [2, 5]},
+      {"hip": [0, 94], "torso": 0, "arm": [3, 105], "ankle": [2, 5]},
+      {"hip": [0, 94], "torso": 0, "arm": [4, 138], "ankle": [2, 5]}
+    ],
+    "props": [
+      {"type": "line", "layer": "front", "tone": "main", "width": 3.5, "points": [{"path": [[-6.1, 96.2], [10.5, 97.4], [23.9, 107.1], [29.9, 122.3], [26.7, 138.1]]}, {"path": [[11.8, 98.1], [24.5, 108.7], [29.4, 124.2], [25.2, 139.7], [13.3, 150.2]]}]},
+      {"type": "line", "layer": "front", "tone": "main", "width": 6, "points": [{"path": [[-6.5, 100.2], [8, 100.5], [20.1, 108.4], [26, 121.3], [24, 135.1]]}, {"path": [[-5.7, 92.2], [13, 94.2], [27.7, 105.9], [33.7, 123.4], [29.4, 141.1]]}]},
+      {"type": "line", "layer": "front", "tone": "main", "width": 6, "points": [{"path": [[11.4, 102.1], [22, 111.8], [25.6, 125.5], [21.4, 138.7], [10.7, 147.2]]}, {"path": [[12.2, 94.1], [27, 105.6], [33.2, 123], [29.1, 140.8], [16, 153.1]]}]}
+    ]
+  },
+  "overhead_dumbbell_triceps_extension": {
+    "view": "side",
+    "tempo": {"go": 2.5, "hold": 0.3, "back": 2, "rest": 0.5},
+    "poses": [
+      {"hip": [-8, 52], "torso": -4, "head": 4, "ankle": [38, 5], "arm": [168, 178]},
+      {"hip": [-8, 52], "torso": -4, "head": 4, "ankle": [38, 5], "arm": [168, 293]}
+    ],
+    "props": [
+      {"type": "line", "width": 8, "points": [[-26, 47], [-31, 100]]},
+      {"type": "line", "width": 8, "points": [[-22, 38], [22, 38]]},
+      {"type": "line", "width": 5, "points": [[-4, 36], [-4, 2]]},
+      {"type": "dumbbell", "layer": "front", "at": {"joint": "handN", "dx": 0, "dy": -3}, "angle": 0}
+    ]
+  },
+  "dumbbell_reverse_fly": {
+    "view": "side",
+    "tempo": {"go": 2, "hold": 0.5, "back": 2.5, "rest": 0.5},
+    "poses": [
+      {"hip": [-20, 89], "torso": 68, "head": 58, "ankle": [2, 5], "arm": [0, 3], "armLen": [1, 1]},
+      {"hip": [-20, 89], "torso": 68, "head": 58, "ankle": [2, 5], "arm": [4, 8], "armLen": [0.88, 0.9]},
+      {"hip": [-20, 89], "torso": 68, "head": 58, "ankle": [2, 5], "arm": [8, 14], "armLen": [0.6, 0.64]},
+      {"hip": [-20, 89], "torso": 68, "head": 58, "ankle": [2, 5], "arm": [10, 20], "armLen": [0.28, 0.3]}
+    ],
+    "props": [
+      {"type": "dumbbell", "layer": "front", "at": "handN"}
+    ]
+  }
+}

@@ -246,6 +246,15 @@
     <string name="exercise_secondary_muscles">Travaille aussi</string>
     <string name="exercise_not_found">Exercice introuvable</string>
     <string name="exercise_pain_note">Douleur vive pendant l\'exercice ? Arrêtez. Si elle est forte, s\'aggrave ou dure, consultez un médecin ou un kinésithérapeute.</string>
+    <string name="figure_cd">%1$s : dessin animé de l\'exercice</string>
+    <string name="figure_pause">mettre en pause</string>
+    <string name="figure_play">lancer</string>
+    <string name="figure_tempo">Aller %1$s s, retour %2$s s</string>
+    <string name="figure_tempo_hold">Aller %1$s s, tenir %2$s s, retour %3$s s</string>
+    <string name="figure_hold">Tenez la position en continuant de respirer.</string>
+    <string name="figure_loop">Gardez un rythme régulier.</string>
+    <string name="video_show">Voir la vidéo</string>
+    <string name="video_hide">Masquer la vidéo</string>
     <string name="exercise_muscles_title">Muscles travaillés</string>
     <string name="exercise_place_both">Salle et maison</string>
     <string name="exercise_beginner">Débutant</string>
