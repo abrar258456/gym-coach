@@ -578,11 +578,18 @@ class TodayViewModelTest {
         assertThat(working.map { Triple(it.targetSets, it.targetReps, it.restSec) })
             .isEqualTo(day.exercises.map { Triple(minOf(it.sets, 2), it.reps, it.restSec) })
 
-        // A second start while it runs resumes it.
-        var again: String? = null
-        vm.startPlanned { again = it }
-        withContext(Dispatchers.Default) { withTimeout(5_000) { while (again == null) kotlinx.coroutines.delay(10) } }
-        assertThat(again).isEqualTo("id1")
+        // A second start while it runs resumes it. The first start may still be finishing, and a tap is then ignored:
+        // tap until one is taken.
+        val again = AtomicReference<String?>()
+        withContext(Dispatchers.Default) {
+            withTimeout(5_000) {
+                while (again.get() == null) {
+                    vm.startPlanned { again.set(it) }
+                    kotlinx.coroutines.delay(10)
+                }
+            }
+        }
+        assertThat(again.get()).isEqualTo("id1")
         assertThat(idCounter).isEqualTo(1)
     }
 
