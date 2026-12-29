@@ -61,6 +61,12 @@ object ProgressStats {
         )
     }
 
+    /** The results of one [exercise], oldest first; null without a working set of it. */
+    fun liftOf(exercise: Exercise, sessions: List<WorkoutSession>): LiftSeries? {
+        val finished = sessions.filter { it.finishedAt != null }.sortedWith(compareBy({ it.startedAt }, { it.id }))
+        return buildLifts(finished, mapOf(exercise.id to exercise)).firstOrNull()
+    }
+
     private fun buildLifts(finished: List<WorkoutSession>, exercises: Map<String, Exercise>): List<LiftSeries> {
         // Eligible sets per exercise per session, oldest session first.
         val perExercise = LinkedHashMap<String, MutableList<Pair<WorkoutSession, List<LoggedSet>>>>()

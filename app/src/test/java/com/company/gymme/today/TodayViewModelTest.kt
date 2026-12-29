@@ -239,6 +239,8 @@ class TodayViewModelTest {
         assertThat(plan.exerciseCount).isEqualTo(1)
         assertThat(plan.setCount).isEqualTo(3)
         assertThat(plan.estimatedMinutes).isEqualTo(10)
+        assertThat(plan.muscles)
+            .containsExactly(com.company.gymme.exercise.model.Muscle.GLUTES, com.company.gymme.exercise.model.Muscle.HIP_ABDUCTORS)
         assertThat(plan.focusAreas).containsExactly(com.company.gymme.profile.model.FocusArea.GLUTES)
     }
 

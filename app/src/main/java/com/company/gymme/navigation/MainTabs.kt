@@ -534,13 +534,14 @@ fun MainTabs() {
                     nextBlockActions = remember(vm) { NextBlockActions(vm::chooseExtraDays, vm::keepDays, vm::toggleDay) },
                 )
             }
-            composable<Route.ExerciseDetail> {
+            composable<Route.ExerciseDetail> { entry ->
                 val vm = hiltViewModel<ExerciseDetailViewModel>()
                 LaunchedEffect(Unit) { vm.refreshLanguage() }
                 ExerciseDetailScreen(
                     state = vm.uiState.collectAsStateWithLifecycle().value,
                     onBack = { navController.popBackStack() },
                     onOpenVideoExternally = openVideo,
+                    onOpenResults = { if (entry.isResumed()) navController.navigate(Route.LiftDetail(it)) },
                 )
             }
             composable<Route.Progress> { entry ->

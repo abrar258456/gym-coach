@@ -2,12 +2,13 @@ package com.company.gymme.plan.model
 
 import com.company.gymme.exercise.model.Exercise
 import com.company.gymme.exercise.model.ExerciseLibraryJson
+import com.company.gymme.exercise.model.Muscle
 import com.company.gymme.profile.model.FocusArea
 import com.company.gymme.testing.repoFile
 import com.company.gymme.testing.samplePlan
 import com.google.common.truth.Truth.assertThat
-import org.junit.Test
 import java.time.LocalDate
+import org.junit.Test
 
 class PlanEstimateTest {
     private val library: Map<String, Exercise> by lazy {
@@ -76,6 +77,15 @@ class PlanEstimateTest {
             PlanExercise("plank", 2, "20-30s", 45),
         )
         assertThat(PlanEstimate.focusAreas(d, library, max = 2)).containsExactly(FocusArea.BACK, FocusArea.CHEST).inOrder()
+    }
+
+    @Test fun musclesArePrimaryOnlyAndSkipUnknownExercises() {
+        val d = day(
+            PlanExercise("chest_press_machine", 3, "8-12", 90),
+            PlanExercise("goblet_squat", 3, "8-12", 90),
+            PlanExercise("gone", 3, "8-12", 90),
+        )
+        assertThat(PlanEstimate.muscles(d, library)).containsExactly(Muscle.CHEST, Muscle.QUADS, Muscle.GLUTES)
     }
 
     @Test fun blockWeek() {

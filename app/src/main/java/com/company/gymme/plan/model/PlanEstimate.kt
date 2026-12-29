@@ -2,6 +2,7 @@ package com.company.gymme.plan.model
 
 import com.company.gymme.exercise.model.Exercise
 import com.company.gymme.exercise.model.Measure
+import com.company.gymme.exercise.model.Muscle
 import com.company.gymme.profile.model.FocusArea
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -50,6 +51,10 @@ object PlanEstimate {
             .take(max)
             .map { it.key }
     }
+
+    /** The primary muscles of [day]'s working exercises, for its body map; unknown exercises are skipped. */
+    fun muscles(day: PlanDay, library: Map<String, Exercise>): Set<Muscle> =
+        day.exercises.flatMapTo(mutableSetOf()) { library[it.exerciseId]?.primaryMuscles.orEmpty() }
 
     /** (week, weeks) of the block running from [start] to [end] on [today]; null without dates or before start. */
     fun blockWeek(start: LocalDate?, end: LocalDate?, today: LocalDate): Pair<Int, Int>? {

@@ -79,6 +79,16 @@
     <string name="home_body_title">جسمي</string>
     <string name="home_body_empty">أضف قياسك الأول لمتابعة تقدّمك.</string>
     <string name="home_record_title">أحدث رقم قياسي</string>
+    <string name="recovery_title">عضلاتك هذا الأسبوع</string>
+    <string name="recovery_high">مجهود كبير</string>
+    <string name="recovery_medium">مجهود متوسط</string>
+    <string name="recovery_low">مجهود خفيف</string>
+    <string name="recovery_rest">في راحة</string>
+    <string name="recovery_none">لا يوجد عمل عضلي مسجّل في آخر 7 أيام.</string>
+    <string name="recovery_recovering">قيد التعافي: %1$s. امنحها نحو يومين قبل تدريبها بقوة من جديد.</string>
+    <string name="recovery_light">تدرّبت تدريبًا خفيفًا في آخر يومين. ما زالت عضلاتك تتعافى قليلًا.</string>
+    <string name="recovery_rested">حصلت عضلاتك على الوقت الكافي للتعافي.</string>
+    <string name="recovery_level_cd">%1$s: %2$s.</string>
     <string name="home_tip_title">نصيحة اليوم</string>
     <string-array name="home_tips">
         <item>ألم العضلات بعد التمرين بيوم أو يومين أمر طبيعي، أما الألم أثناء التمرين فليس كذلك: توقّف واستبدل التمرين.</item>
@@ -251,12 +261,19 @@
     <string name="video_offline">الفيديو غير متاح دون اتصال</string>
     <string name="video_cannot_play">تعذّر التشغيل هنا</string>
     <string name="video_open_youtube">فتح في يوتيوب</string>
-    <string name="exercise_setup_title">وضعية البدء</string>
+    <string name="exercise_setup_title">طريقة الأداء</string>
     <string name="exercise_mistakes_title">أخطاء شائعة</string>
     <string name="exercise_primary_muscles">العضلات الرئيسية</string>
     <string name="exercise_secondary_muscles">تعمل أيضًا</string>
     <string name="exercise_not_found">التمرين غير موجود</string>
     <string name="exercise_pain_note">ألم حاد أثناء التمرين؟ توقّف. وإذا كان قويًا أو يزداد سوءًا أو يستمر، فراجع طبيبًا أو أخصائي علاج طبيعي.</string>
+    <string name="exercise_muscles_title">العضلات المستهدفة</string>
+    <string name="exercise_place_both">النادي والمنزل</string>
+    <string name="exercise_beginner">للمبتدئين</string>
+    <string name="exercise_needs_bench">مقعد</string>
+    <string name="exercise_needs_bands">أشرطة مقاومة</string>
+    <string name="exercise_results_title">نتائجي</string>
+    <string name="body_map_cd">الجسم من الأمام والخلف، العضلات الملوّنة: %1$s</string>
     <string name="muscle_chest">الصدر</string>
     <string name="muscle_shoulders">الكتفان</string>
     <string name="muscle_upper_back">أعلى الظهر</string>

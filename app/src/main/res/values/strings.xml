@@ -67,6 +67,16 @@
     <string name="home_body_title">My body</string>
     <string name="home_body_empty">Add your first measurement to follow your progress.</string>
     <string name="home_record_title">Latest record</string>
+    <string name="recovery_title">Your muscles this week</string>
+    <string name="recovery_high">Worked a lot</string>
+    <string name="recovery_medium">Worked</string>
+    <string name="recovery_low">A little</string>
+    <string name="recovery_rest">Rested</string>
+    <string name="recovery_none">No muscle work logged in the last 7 days.</string>
+    <string name="recovery_recovering">Recovering: %1$s. Give them about 2 days before working them hard again.</string>
+    <string name="recovery_light">You trained lightly in the last 2 days. Your muscles are still recovering a little.</string>
+    <string name="recovery_rested">Your muscles have had time to recover.</string>
+    <string name="recovery_level_cd">%1$s: %2$s.</string>
     <string name="home_tip_title">Tip of the day</string>
     <string-array name="home_tips">
         <item>Soreness one or two days after training is normal. Pain during an exercise is not: stop and swap it.</item>
@@ -226,12 +236,19 @@
     <string name="video_offline">Video unavailable offline</string>
     <string name="video_cannot_play">Can\'t play here</string>
     <string name="video_open_youtube">Open in YouTube</string>
-    <string name="exercise_setup_title">Setup</string>
+    <string name="exercise_setup_title">How to do it</string>
     <string name="exercise_mistakes_title">Common mistakes</string>
     <string name="exercise_primary_muscles">Main muscles</string>
     <string name="exercise_secondary_muscles">Also works</string>
     <string name="exercise_not_found">Exercise not found</string>
     <string name="exercise_pain_note">Sharp pain during the exercise? Stop. If it is strong, getting worse or lasting, see a doctor or physio.</string>
+    <string name="exercise_muscles_title">Muscles worked</string>
+    <string name="exercise_place_both">Gym and home</string>
+    <string name="exercise_beginner">Beginner</string>
+    <string name="exercise_needs_bench">Bench</string>
+    <string name="exercise_needs_bands">Resistance bands</string>
+    <string name="exercise_results_title">My results</string>
+    <string name="body_map_cd">Front and back of the body, highlighted: %1$s</string>
     <string name="muscle_chest">Chest</string>
     <string name="muscle_shoulders">Shoulders</string>
     <string name="muscle_upper_back">Upper back</string>

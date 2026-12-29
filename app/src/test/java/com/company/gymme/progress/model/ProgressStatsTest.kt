@@ -38,6 +38,21 @@ class ProgressStatsTest {
         assertThat(summarize(listOf(s)).lifts.map { it.exerciseId }).containsExactly("bench")
     }
 
+    /** The exercise screen and the lift history must agree. */
+    @Test
+    fun liftOfMatchesTheSummary() {
+        val sessions = listOf(
+            session("b", d(22), set("bench", 42.5, 10), set("db", 10.0, 12, slot = 1)),
+            session("a", d(20), set("bench", 40.0, 10)),
+            session("c", d(23), set("bench", 60.0, 10), finished = false),
+        )
+        val lifts = summarize(sessions).lifts.associateBy { it.exerciseId }
+        assertThat(ProgressStats.liftOf(bench, sessions)).isEqualTo(lifts.getValue("bench"))
+        assertThat(ProgressStats.liftOf(bench, sessions)!!.points).hasSize(2)
+        assertThat(ProgressStats.liftOf(db, sessions)).isEqualTo(lifts.getValue("db"))
+        assertThat(ProgressStats.liftOf(plank, sessions)).isNull()
+    }
+
     private var counter = 0
 
     private fun ms(date: LocalDate, hour: Int = 10) = date.atTime(hour, 0).atZone(zone).toInstant().toEpochMilli()

@@ -21,6 +21,10 @@ data class GymColors(
     val navBarBorder: Color,
     val navBarContent: Color,
     val navBarSelected: Color,
+    /** The body map: the resting body, main muscles and secondary muscles. */
+    val bodyBase: Color,
+    val bodyMain: Color,
+    val bodySecond: Color,
 )
 
 val DarkGymColors = GymColors(
@@ -28,6 +32,7 @@ val DarkGymColors = GymColors(
     card = NightCard, cardBorder = NightBorder, raised = NightRaised, textDim = NightTextDim,
     info = Info, warn = Amber,
     navBar = NightRaised, navBarBorder = NightNavBorder, navBarContent = NightTextDim, navBarSelected = Lime,
+    bodyBase = NightBody, bodyMain = Lime, bodySecond = Info,
 )
 
 val LightGymColors = GymColors(
@@ -35,6 +40,7 @@ val LightGymColors = GymColors(
     card = DayWhite, cardBorder = DayBorder, raised = DayRaised, textDim = DayTextDim,
     info = InfoLight, warn = AmberLight,
     navBar = Ink, navBarBorder = Ink, navBarContent = NightTextDim, navBarSelected = Lime,
+    bodyBase = DayBody, bodyMain = DayBodyMain, bodySecond = InfoLight,
 )
 
 val LocalGymColors = staticCompositionLocalOf { DarkGymColors }

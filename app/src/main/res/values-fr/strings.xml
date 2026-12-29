@@ -70,6 +70,16 @@
     <string name="home_body_title">Mon corps</string>
     <string name="home_body_empty">Ajoutez votre première mesure pour suivre vos progrès.</string>
     <string name="home_record_title">Dernier record</string>
+    <string name="recovery_title">Vos muscles cette semaine</string>
+    <string name="recovery_high">Très sollicité</string>
+    <string name="recovery_medium">Sollicité</string>
+    <string name="recovery_low">Un peu</string>
+    <string name="recovery_rest">Au repos</string>
+    <string name="recovery_none">Aucun travail musculaire noté ces 7 derniers jours.</string>
+    <string name="recovery_recovering">En récupération : %1$s. Laissez-leur environ 2 jours avant de les retravailler fort.</string>
+    <string name="recovery_light">Séance légère ces 2 derniers jours. Vos muscles récupèrent encore un peu.</string>
+    <string name="recovery_rested">Vos muscles ont eu le temps de récupérer.</string>
+    <string name="recovery_level_cd">%1$s : %2$s.</string>
     <string name="home_tip_title">Conseil du jour</string>
     <string-array name="home_tips">
         <item>Les courbatures un ou deux jours après la séance sont normales. Une douleur pendant un exercice ne l\'est pas : arrêtez et changez d\'exercice.</item>
@@ -230,12 +240,19 @@
     <string name="video_offline">Vidéo indisponible hors connexion</string>
     <string name="video_cannot_play">Lecture impossible ici</string>
     <string name="video_open_youtube">Ouvrir dans YouTube</string>
-    <string name="exercise_setup_title">Installation</string>
+    <string name="exercise_setup_title">Comment faire</string>
     <string name="exercise_mistakes_title">Erreurs fréquentes</string>
     <string name="exercise_primary_muscles">Muscles principaux</string>
     <string name="exercise_secondary_muscles">Travaille aussi</string>
     <string name="exercise_not_found">Exercice introuvable</string>
     <string name="exercise_pain_note">Douleur vive pendant l\'exercice ? Arrêtez. Si elle est forte, s\'aggrave ou dure, consultez un médecin ou un kinésithérapeute.</string>
+    <string name="exercise_muscles_title">Muscles travaillés</string>
+    <string name="exercise_place_both">Salle et maison</string>
+    <string name="exercise_beginner">Débutant</string>
+    <string name="exercise_needs_bench">Banc</string>
+    <string name="exercise_needs_bands">Bandes élastiques</string>
+    <string name="exercise_results_title">Mes résultats</string>
+    <string name="body_map_cd">Corps de face et de dos, en couleur : %1$s</string>
     <string name="muscle_chest">Pectoraux</string>
     <string name="muscle_shoulders">Épaules</string>
     <string name="muscle_upper_back">Haut du dos</string>

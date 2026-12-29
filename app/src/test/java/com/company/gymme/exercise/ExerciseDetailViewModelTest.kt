@@ -15,14 +15,22 @@ import com.company.gymme.data.local.toEntity
 import com.company.gymme.data.profile.Clock
 import com.company.gymme.data.profile.ProfileRepository
 import com.company.gymme.data.sync.SyncScheduler
+import com.company.gymme.data.workout.IdGenerator
+import com.company.gymme.data.workout.WorkoutRepository
 import com.company.gymme.locale.AppLanguage
 import com.company.gymme.locale.SystemLanguageProvider
 import com.company.gymme.profile.model.Injury
 import com.company.gymme.testing.FakeAuthRepository
 import com.company.gymme.testing.FakeLocaleManager
 import com.company.gymme.testing.FakeProfileRemote
+import com.company.gymme.testing.FakeSessionRemote
 import com.company.gymme.testing.sampleProfile
+import com.company.gymme.testing.seed
 import com.company.gymme.testing.ViewModelTestScope
+import com.company.gymme.workout.model.Effort
+import com.company.gymme.workout.model.LoggedSet
+import com.company.gymme.workout.model.SessionExercise
+import com.company.gymme.workout.model.WorkoutSession
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -48,6 +56,7 @@ class ExerciseDetailViewModelTest {
     private lateinit var vmScope: ViewModelTestScope
     private lateinit var exercises: ExerciseRepository
     private lateinit var profiles: ProfileRepository
+    private lateinit var workouts: WorkoutRepository
     private val auth = FakeAuthRepository()
 
     @Before fun setUp() {
@@ -64,6 +73,10 @@ class ExerciseDetailViewModelTest {
             db.profileDao(), db.onboardingDraftDao(), FakeProfileRemote(),
             SyncScheduler(WorkManager.getInstance(context)), Clock { 1000L },
         )
+        workouts = WorkoutRepository(
+            db.workoutDao(), db, FakeSessionRemote(), SyncScheduler(WorkManager.getInstance(context)), Clock { 1000L },
+            IdGenerator { "id" },
+        )
     }
 
     @After fun tearDown() {
@@ -77,8 +90,8 @@ class ExerciseDetailViewModelTest {
         systemLanguage: String = "en",
     ) = vmScope.create {
         ExerciseDetailViewModel(
-            SavedStateHandle(mapOf("id" to id)), exercises, profiles, auth,
-            FakeLocaleManager(locale), SystemLanguageProvider { systemLanguage },
+            SavedStateHandle(mapOf("id" to id)), exercises, profiles, auth, workouts,
+            FakeLocaleManager(locale), SystemLanguageProvider { systemLanguage }, Dispatchers.IO,
         )
     }
 
@@ -123,6 +136,33 @@ class ExerciseDetailViewModelTest {
         val state = newViewModel(id = "back_extension").await { it.avoidFor.isNotEmpty() }
         assertThat(state.avoidFor).containsExactly(Injury.LOWER_BACK_PAIN)
     }
+
+    @Test fun resultsAndSexOfTheSignedInUser() = runTest {
+        db.profileDao().upsert(sampleProfile().toEntity(SyncState.SYNCED))
+        db.seed(session("a", 1_000L, "glute_bridge", 10))
+        db.seed(session("b", 2_000L, "glute_bridge", 12))
+        auth.currentUid.value = "u1"
+        exercises.ensureLoaded()
+        val state = newViewModel().await { it.results?.points?.size == 2 && it.sex != null }
+        assertThat(state.sex).isEqualTo(sampleProfile().sex)
+        assertThat(state.results!!.points).hasSize(2)
+        assertThat(state.results!!.latest.reps).isEqualTo(12)
+    }
+
+    @Test fun noResultsForAnExerciseNeverLogged() = runTest {
+        db.profileDao().upsert(sampleProfile().toEntity(SyncState.SYNCED))
+        db.seed(session("a", 1_000L, "back_extension", 10))
+        auth.currentUid.value = "u1"
+        exercises.ensureLoaded()
+        val state = newViewModel().await { it.exercise != null && it.sex != null }
+        assertThat(state.results).isNull()
+    }
+
+    private fun session(id: String, startedAt: Long, exerciseId: String, reps: Int) = WorkoutSession(
+        id = id, uid = "u1", planDayId = null, startedAt = startedAt, finishedAt = startedAt + 500, updatedAt = startedAt + 500,
+        exercises = listOf(SessionExercise(0, 0, exerciseId, false)),
+        sets = listOf(LoggedSet("${id}_0_1", id, exerciseId, 0, 1, null, reps, null, Effort.GOOD, startedAt)),
+    )
 
     private companion object {
         fun entry(id: String, videos: String, avoid: String = "") =

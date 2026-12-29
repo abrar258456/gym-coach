@@ -5,6 +5,12 @@ instructions for every exercise, quick logging that works offline, and progress 
 
 Built for two real users who train in different gyms with different goals.
 
+<p>
+  <img src="docs/images/programme.png" width="260" alt="Programme screen: a full-body day with its muscles on a body map">
+  <img src="docs/images/exercise.png" width="260" alt="Exercise screen: muscles worked, numbered steps and common mistakes">
+  <img src="docs/images/programme-arabic-dark.png" width="260" alt="Programme screen in Arabic, right to left, dark theme">
+</p>
+
 ## What it does
 
 - **Personal plan.** Built on the device from the user's goals, training days, age, injuries, session length and
@@ -13,7 +19,9 @@ Built for two real users who train in different gyms with different goals.
 - **Gym and home.** Each training day also has a home version that uses the equipment the user has there.
 - **Workout logging.** Large buttons, one-tap effort rating, automatic rest timer. Weights adapt after each set, and
   pain stops the exercise instead of pushing through it.
-- **Exercise library.** 79 exercises with setup steps, common mistakes and videos.
+- **Exercise library.** 79 exercises with numbered steps, common mistakes and videos.
+- **Body map.** Each exercise and training day shows the muscles it works, and Home shows which ones worked in the last
+  7 days and which are still recovering.
 - **Progress.** Charts for lifts, body weight and waist, sets per muscle group, and workout history.
 - **Three languages.** English, French and Arabic, with full right-to-left layout, in light and dark themes.
 
@@ -73,3 +81,8 @@ npm test
 - `functions/`: the Cloud Functions
 - `library/`: the exercise library and plan templates, with their [rules](library/README.md)
 - `firestore.rules`, `storage.rules`: security rules
+
+## Credits
+
+- Body outline: [react-native-body-highlighter](https://www.npmjs.com/package/react-native-body-highlighter), MIT licence.
+- The licences of bundled assets are in `licenses/`.

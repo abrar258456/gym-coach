@@ -161,6 +161,8 @@ class ProgrammeViewModelTest {
         assertThat(day.exerciseCount).isEqualTo(1)
         assertThat(day.setCount).isEqualTo(3)
         assertThat(day.minutes).isEqualTo(10)
+        assertThat(day.muscles)
+            .containsExactly(com.company.gymme.exercise.model.Muscle.GLUTES, com.company.gymme.exercise.model.Muscle.HIP_ABDUCTORS)
         assertThat(day.focusAreas).containsExactly(FocusArea.GLUTES)
         assertThat(day.warmupNames).containsExactly(frenchName("bike_5min"), frenchName("glute_bridge")).inOrder()
         assertThat(day.exercises).containsExactly(ProgrammeExercise("clamshell", frenchName("clamshell"), 3, "15/side"))
@@ -317,10 +319,14 @@ class ProgrammeViewModelTest {
         val vm = newViewModel()
         val gym = vm.await { it.hasPlan && it.profileLoaded }
         assertThat(gym.place).isEqualTo(Place.GYM)
+        assertThat(gym.sex).isEqualTo(profile.sex)
         assertThat(gym.days[0].exercises.map { it.id }).containsExactly("clamshell")
         assertThat(gym.homeEquipment).isNull()
         vm.selectPlace(Place.HOME)
         val atHome = vm.await { it.place == Place.HOME }
+        // The body map follows the exercises on screen.
+        val homeMuscles = atHome.days[0].exercises.flatMap { exercises.get(it.id)!!.primaryMuscles }
+        assertThat(atHome.days[0].muscles).containsExactlyElementsIn(homeMuscles.toSet())
         assertThat(atHome.days[0].exercises.map { it.id }).containsExactly("superman")
         assertThat(atHome.days[0].warmupNames).containsExactly(frenchName("march_in_place_5min"))
         assertThat(atHome.days[0].isNext).isTrue()

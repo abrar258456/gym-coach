@@ -11,10 +11,12 @@ import com.company.gymme.data.workout.WorkoutRepository
 import com.company.gymme.di.IoDispatcher
 import com.company.gymme.home.model.DayState
 import com.company.gymme.home.model.HomeStats
+import com.company.gymme.home.model.RecoveryMap
 import com.company.gymme.home.model.WeekDay
 import com.company.gymme.locale.AppLocaleManager
 import com.company.gymme.locale.SystemLanguageProvider
 import com.company.gymme.locale.toProfileLanguage
+import com.company.gymme.profile.model.Sex
 import com.company.gymme.progress.model.BodyTrend
 import com.company.gymme.progress.model.LiftMeasure
 import com.company.gymme.progress.model.LiftPoint
@@ -53,6 +55,10 @@ data class HomeUiState(
     val body: BodyTrend = BodyTrend(null, null, null, null),
     val record: RecordCard? = null,
     val tipIndex: Int = 0,
+    /** Which outline the body maps use; null without a profile. */
+    val sex: Sex? = null,
+    /** What each muscle did in the last 7 days. */
+    val recovery: RecoveryMap = RecoveryMap(),
 )
 
 /** The Home page's figures: regularity, this week, body trend and latest record, all computed on device. */
@@ -105,6 +111,8 @@ class HomeViewModel @Inject constructor(
                             RecordCard(it.exerciseId, name, it.measure, it.point)
                         },
                         tipIndex = HomeStats.tipIndex(today),
+                        sex = profile?.sex,
+                        recovery = RecoveryMap.of(sessions, byId, today, zone),
                     )
                 }.flowOn(computeDispatcher)
             }

@@ -48,6 +48,8 @@ class GymColorsTest {
         check("$label error", s.onError, s.error)
         check("$label surfaceVariant", s.onSurfaceVariant, s.surfaceVariant)
         check("$label outline", s.outline, s.background, 3.0)
+        check("$label bodyMain/card", g.bodyMain, g.card, 3.0)
+        check("$label bodySecond/card", g.bodySecond, g.card, 3.0)
     }
 
     @Test fun darkContrast() = verify("dark", DarkGymColors, DarkColors)

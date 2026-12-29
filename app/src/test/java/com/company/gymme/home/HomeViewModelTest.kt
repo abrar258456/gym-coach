@@ -18,8 +18,10 @@ import com.company.gymme.data.profile.ProfileRepository
 import com.company.gymme.data.sync.SyncScheduler
 import com.company.gymme.data.workout.IdGenerator
 import com.company.gymme.data.workout.WorkoutRepository
+import com.company.gymme.exercise.model.Muscle
 import com.company.gymme.home.model.DayState
 import com.company.gymme.home.model.HomeStats
+import com.company.gymme.home.model.MuscleLoad
 import com.company.gymme.locale.AppLanguage
 import com.company.gymme.locale.SystemLanguageProvider
 import com.company.gymme.progress.model.LiftMeasure
@@ -37,6 +39,8 @@ import com.company.gymme.workout.model.LoggedSet
 import com.company.gymme.workout.model.SessionExercise
 import com.company.gymme.workout.model.WorkoutSession
 import com.google.common.truth.Truth.assertThat
+import java.time.LocalDate
+import java.time.ZoneId
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
@@ -52,8 +56,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import java.time.LocalDate
-import java.time.ZoneId
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -165,6 +167,15 @@ class HomeViewModelTest {
         vm.refreshLanguage()
         val french = exercises.get("chest_press_machine")!!.name.fr
         assertThat(vm.await { it.record?.name == french }.record!!.exerciseId).isEqualTo("chest_press_machine")
+    }
+
+    @Test fun recoveryAndSexForTheBodyMap() = runTest {
+        seedProfile()
+        seedSession("tue", today.minusDays(1), "chest_press_machine", 20.0, 10)
+        val state = newViewModel().await { it.sex != null && !it.recovery.isEmpty }
+        assertThat(state.sex).isEqualTo(sampleProfile().sex)
+        assertThat(state.recovery.loads[Muscle.CHEST]).isEqualTo(MuscleLoad.LOW)
+        assertThat(state.recovery.recovering).isEmpty()
     }
 
     @Test fun tipOfTheDayFollowsTheDate() = runTest {

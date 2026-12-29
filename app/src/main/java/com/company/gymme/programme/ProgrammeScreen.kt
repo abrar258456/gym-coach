@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -32,8 +33,13 @@ import com.company.gymme.plan.WhyThisPlanCard
 import com.company.gymme.plan.model.WeekNote
 import com.company.gymme.plan.text
 import com.company.gymme.profile.model.Place
+import com.company.gymme.profile.model.Sex
 import com.company.gymme.profile.model.labelRes
 import com.company.gymme.today.TodayUiState
+import com.company.gymme.ui.body.BesideBodyMap
+import com.company.gymme.ui.body.BodyMap
+import com.company.gymme.ui.body.bodyMapDescription
+import com.company.gymme.ui.body.bodyMapWidth
 import com.company.gymme.ui.kit.GymCard
 import com.company.gymme.ui.kit.HeroButton
 import com.company.gymme.ui.kit.HeroCard
@@ -146,7 +152,7 @@ fun ProgrammeScreen(
                     )
                 }
             }
-            items(programme.days, key = { it.index }) { day -> DayCard(day, onOpenExercise) }
+            items(programme.days, key = { it.index }) { day -> DayCard(day, programme.sex, onOpenExercise) }
             item(key = "pick_weight") { PickWeightCard() }
             if (programme.foodTips.isNotEmpty()) item(key = "food_sleep") { FoodSleepCard(programme.foodTips) }
         }
@@ -180,7 +186,7 @@ fun ProgrammeScreen(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun DayCard(day: ProgrammeDay, onOpenExercise: (String) -> Unit) {
+private fun DayCard(day: ProgrammeDay, sex: Sex?, onOpenExercise: (String) -> Unit) {
     GymCard(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -208,13 +214,29 @@ private fun DayCard(day: ProgrammeDay, onOpenExercise: (String) -> Unit) {
                 color = GymTheme.colors.textDim,
             )
         }
-        if (day.focusAreas.isNotEmpty()) {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+        if (day.focusAreas.isNotEmpty() || day.muscles.isNotEmpty()) {
+            val main = GymTheme.colors.bodyMain
+            BesideBodyMap(
+                mapWidth = bodyMapWidth(88.dp),
+                map = {
+                    if (day.muscles.isNotEmpty()) {
+                        BodyMap(
+                            sex = sex,
+                            colorOf = { if (it in day.muscles) main else null },
+                            description = bodyMapDescription(day.muscles),
+                            modifier = Modifier.height(88.dp),
+                        )
+                    }
+                },
                 modifier = Modifier.padding(top = 8.dp),
+                mapFirst = false,
             ) {
-                day.focusAreas.forEach { Pill(stringResource(it.labelRes())) }
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    day.focusAreas.forEach { Pill(stringResource(it.labelRes())) }
+                }
             }
         }
         if (day.warmupNames.isNotEmpty()) {

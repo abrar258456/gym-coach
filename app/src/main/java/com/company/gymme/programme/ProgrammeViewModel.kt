@@ -10,6 +10,7 @@ import com.company.gymme.data.profile.Clock
 import com.company.gymme.data.profile.ProfileRepository
 import com.company.gymme.data.workout.WorkoutRepository
 import com.company.gymme.exercise.model.Exercise
+import com.company.gymme.exercise.model.Muscle
 import com.company.gymme.locale.AppLocaleManager
 import com.company.gymme.locale.SystemLanguageProvider
 import com.company.gymme.locale.toProfileLanguage
@@ -28,6 +29,7 @@ import com.company.gymme.profile.model.AvailableEquipment
 import com.company.gymme.profile.model.FocusArea
 import com.company.gymme.profile.model.Place
 import com.company.gymme.profile.model.Profile
+import com.company.gymme.profile.model.Sex
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -57,6 +59,8 @@ data class ProgrammeDay(
     val exercises: List<ProgrammeExercise>,
     val name: String = "",
     val walkMinutes: Int? = null,
+    /** The day's main muscles, for its body map. */
+    val muscles: Set<Muscle> = emptySet(),
 )
 
 data class ProgrammeUiState(
@@ -82,6 +86,8 @@ data class ProgrammeUiState(
     val homeEquipment: AvailableEquipment? = null,
     /** The "Food and sleep" tips for the profile's goals ([FoodTips]); empty until the profile is read. */
     val foodTips: List<FoodTip> = emptyList(),
+    /** Which outline the body maps use; null until the profile is read. */
+    val sex: Sex? = null,
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -134,6 +140,7 @@ class ProgrammeViewModel @Inject constructor(
                         place = place,
                         profileLoaded = profile != null,
                         homeEquipment = profile?.homeEquipment,
+                        sex = profile?.sex,
                         foodTips = profile?.let { FoodTips.forGoals(it.goals) }.orEmpty(),
                     )
                 }
@@ -196,6 +203,7 @@ class ProgrammeViewModel @Inject constructor(
                     setCount = PlanEstimate.setCount(day),
                     minutes = PlanEstimate.minutes(day, library),
                     focusAreas = PlanEstimate.focusAreas(day, library),
+                    muscles = PlanEstimate.muscles(day, library),
                     warmupNames = day.warmup.map(::name),
                     exercises = day.exercises.map { ProgrammeExercise(it.exerciseId, name(it.exerciseId), it.sets, it.reps) },
                 )

@@ -1,7 +1,8 @@
 package com.company.gymme.home
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -10,10 +11,12 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -30,15 +33,21 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.company.gymme.R
+import com.company.gymme.exercise.model.Muscle
 import com.company.gymme.plan.PlanLabels
 import com.company.gymme.plan.model.WeekDose
 import com.company.gymme.plan.text
 import com.company.gymme.profile.model.Place
+import com.company.gymme.profile.model.Sex
 import com.company.gymme.profile.model.labelRes
 import com.company.gymme.today.SessionSummary
 import com.company.gymme.today.TodayMode
 import com.company.gymme.today.TodayPlan
 import com.company.gymme.today.TodayUiState
+import com.company.gymme.ui.body.BesideBodyMap
+import com.company.gymme.ui.body.BodyMap
+import com.company.gymme.ui.body.bodyMapDescription
+import com.company.gymme.ui.body.bodyMapWidth
 import com.company.gymme.ui.kit.GymCard
 import com.company.gymme.ui.kit.HeroButton
 import com.company.gymme.ui.kit.HeroCard
@@ -48,6 +57,7 @@ import com.company.gymme.ui.kit.PrimaryButton
 import com.company.gymme.ui.kit.QuietButton
 import com.company.gymme.ui.kit.SectionHeader
 import com.company.gymme.ui.kit.SegmentedChoice
+import com.company.gymme.ui.theme.DarkGymColors
 import com.company.gymme.ui.theme.GymTheme
 import com.company.gymme.workout.WorkoutFormat
 import java.time.ZoneId
@@ -89,7 +99,7 @@ fun HomeScreen(
         if (!home.loading) item(key = "header") { Header(home, locale, onOpenProfile) }
         if (!today.loading) {
             item(key = "session") {
-                SessionCard(today, locale, zone, onStartPlanned, onPlace, onResume, onGetPlan, onReviewPlan)
+                SessionCard(today, home.sex, locale, zone, onStartPlanned, onPlace, onResume, onGetPlan, onReviewPlan)
             }
             // The conflict card already asks for a review; the next block is built from the current profile, so
             // its card also stands for a changed profile.
@@ -127,6 +137,7 @@ fun HomeScreen(
             item(key = "week") { WeekCard(home) }
             item(key = "stats") { StatRow(home) }
             item(key = "body") { BodyCard(home, onOpenProgress) }
+            item(key = "recovery") { RecoveryCard(home.recovery, home.sex) }
             home.record?.let { record ->
                 item(key = "record") { RecordCardView(record, locale, zone, onOpenLift) }
             }
@@ -192,6 +203,7 @@ private fun Header(home: HomeUiState, locale: Locale, onOpenProfile: () -> Unit)
 @Composable
 private fun SessionCard(
     today: TodayUiState,
+    sex: Sex?,
     locale: Locale,
     zone: ZoneId,
     onStartPlanned: () -> Unit,
@@ -213,7 +225,7 @@ private fun SessionCard(
             PrimaryButton(stringResource(R.string.today_review_plan), onReviewPlan, Modifier.fillMaxWidth().padding(top = 12.dp))
         }
         plan != null -> when (plan.mode) {
-            TodayMode.TRAIN -> TrainHero(plan, today.weekGuide?.dose, today.place, onPlace, onStartPlanned)
+            TodayMode.TRAIN -> TrainHero(plan, sex, today.weekGuide?.dose, today.place, onPlace, onStartPlanned)
             TodayMode.REST, TodayMode.DONE -> RestOrDoneCard(plan, onStartPlanned)
         }
         today.needsStarterPlan -> GetPlanHero(today.checkingPlan, onGetPlan)
@@ -255,7 +267,14 @@ private fun ActiveCard(active: SessionSummary, startLabel: String, onResume: () 
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun TrainHero(plan: TodayPlan, dose: WeekDose?, place: Place, onPlace: (Place) -> Unit, onStart: () -> Unit) {
+private fun TrainHero(
+    plan: TodayPlan,
+    sex: Sex?,
+    dose: WeekDose?,
+    place: Place,
+    onPlace: (Place) -> Unit,
+    onStart: () -> Unit,
+) {
     HeroCard(Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.home_session_label), style = MaterialTheme.typography.labelLarge)
         // This week lowers the sets below: say why.
@@ -276,13 +295,19 @@ private fun TrainHero(plan: TodayPlan, dose: WeekDose?, place: Place, onPlace: (
             modifier = Modifier.padding(top = 4.dp),
         )
         plan.walkMinutes?.let { minutes -> Text(PlanLabels.walk(minutes).text(), style = MaterialTheme.typography.bodyMedium) }
-        if (plan.focusAreas.isNotEmpty()) {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+        if (plan.focusAreas.isNotEmpty() || plan.muscles.isNotEmpty()) {
+            BesideBodyMap(
+                mapWidth = bodyMapWidth(88.dp) + 20.dp,
+                map = { if (plan.muscles.isNotEmpty()) HeroMuscles(plan.muscles, sex) },
                 modifier = Modifier.padding(top = 12.dp),
+                mapFirst = false,
             ) {
-                plan.focusAreas.forEach { Pill(stringResource(it.labelRes()), tone = PillTone.ON_HERO) }
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    plan.focusAreas.forEach { Pill(stringResource(it.labelRes()), tone = PillTone.ON_HERO) }
+                }
             }
         }
         // Where today's session happens; the counts above follow it.
@@ -295,6 +320,22 @@ private fun TrainHero(plan: TodayPlan, dose: WeekDose?, place: Place, onPlace: (
             onHero = true,
         )
         HeroButton(stringResource(R.string.home_start), onStart, Modifier.fillMaxWidth().padding(top = 12.dp))
+    }
+}
+
+/** Today's main muscles on a dark panel: the lime hero has the same colours in both themes, so the map does too. */
+@Composable
+private fun HeroMuscles(muscles: Set<Muscle>, sex: Sex?) {
+    Box(
+        Modifier.background(DarkGymColors.onAccent, RoundedCornerShape(20.dp)).padding(horizontal = 10.dp, vertical = 8.dp),
+    ) {
+        BodyMap(
+            sex = sex,
+            colorOf = { if (it in muscles) DarkGymColors.bodyMain else null },
+            description = bodyMapDescription(muscles),
+            modifier = Modifier.height(88.dp),
+            base = DarkGymColors.bodyBase,
+        )
     }
 }
 

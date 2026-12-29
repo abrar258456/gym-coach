@@ -13,6 +13,7 @@ import com.company.gymme.data.workout.LearningPhase
 import com.company.gymme.data.workout.WorkoutRepository
 import com.company.gymme.exercise.model.Equipment
 import com.company.gymme.exercise.model.Exercise
+import com.company.gymme.exercise.model.Muscle
 import com.company.gymme.locale.AppLocaleManager
 import com.company.gymme.locale.SystemLanguageProvider
 import com.company.gymme.locale.toProfileLanguage
@@ -72,6 +73,8 @@ data class TodayPlan(
     val setCount: Int = 0,
     val estimatedMinutes: Int = 0,
     val focusAreas: List<FocusArea> = emptyList(),
+    /** The day's main muscles, for the hero's body map. */
+    val muscles: Set<Muscle> = emptySet(),
     val dayName: String = "",
     val walkMinutes: Int? = null,
 )
@@ -362,6 +365,7 @@ class TodayViewModel @Inject constructor(
             setCount = PlanEstimate.setCount(day),
             estimatedMinutes = PlanEstimate.minutes(day, inputs.library),
             focusAreas = PlanEstimate.focusAreas(day, inputs.library),
+            muscles = PlanEstimate.muscles(day, inputs.library),
             dayName = gymDay.name,
             walkMinutes = PlanEstimate.finisherMinutes(day),
         )
