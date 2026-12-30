@@ -60,6 +60,7 @@ import com.company.gymme.ui.kit.SegmentedChoice
 import com.company.gymme.ui.theme.DarkGymColors
 import com.company.gymme.ui.theme.GymTheme
 import com.company.gymme.workout.WorkoutFormat
+import java.time.YearMonth
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.DecimalStyle
@@ -86,6 +87,9 @@ fun HomeScreen(
     onOpenLift: (String) -> Unit,
     onOpenSession: (String) -> Unit,
     onOpenHistory: () -> Unit,
+    onCheckIn: () -> Unit,
+    onHideCheckIn: () -> Unit,
+    onOpenRecap: (YearMonth) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
@@ -133,6 +137,10 @@ fun HomeScreen(
             }
         }
         if (!home.loading) {
+            if (home.checkInDue) {
+                item(key = "check_in") { CheckInBanner(home.lastCheckIn == null, onCheckIn, onHideCheckIn) }
+            }
+            home.recap?.let { recap -> item(key = "recap") { RecapCard(recap, locale, onOpenRecap) } }
             item(key = "week_title") { SectionHeader(stringResource(R.string.home_week_title), Modifier.padding(top = 4.dp)) }
             item(key = "week") { WeekCard(home) }
             item(key = "stats") { StatRow(home) }

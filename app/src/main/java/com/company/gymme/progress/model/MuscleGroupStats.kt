@@ -63,6 +63,14 @@ object MuscleGroupStats {
         }.sortedWith(compareByDescending<GroupExercise> { it.sets }.thenBy { it.exerciseId })
     }
 
+    /** Working sets per group of the sessions started in [range]. */
+    fun setsBetween(
+        sessions: List<WorkoutSession>,
+        exercises: Map<String, Exercise>,
+        range: ClosedRange<LocalDate>,
+        zone: ZoneId,
+    ): Map<FocusArea, Int> = tally(sessions, exercises, range, zone)
+
     fun scaleMax(max: Int): Int = maxOf(4, ((max + 3) / 4) * 4)
 
     private fun areasOf(exercise: Exercise): Set<FocusArea> = exercise.primaryMuscles.map { it.focusArea }.toSet()

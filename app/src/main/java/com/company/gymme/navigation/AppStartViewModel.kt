@@ -13,6 +13,7 @@ import com.company.gymme.data.profile.RemoteProfile
 import com.company.gymme.data.workout.WorkoutRepository
 import com.company.gymme.locale.AppLanguage
 import com.company.gymme.locale.AppLocaleManager
+import com.company.gymme.reminder.Reminders
 import com.company.gymme.workout.RestTimer
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
@@ -43,6 +44,7 @@ class AppStartViewModel @Inject constructor(
     private val bodyMetrics: BodyMetricRepository,
     private val localeManager: AppLocaleManager,
     private val restTimer: RestTimer,
+    private val reminders: Reminders,
 ) : ViewModel() {
     private val retryCount = MutableStateFlow(0)
     private val _state = MutableStateFlow<AppStartState>(AppStartState.Loading)
@@ -98,6 +100,7 @@ class AppStartViewModel @Inject constructor(
             machines.clearLocal()
             bodyMetrics.clearLocal()
             profiles.clearLocal()
+            reminders.clear()
             auth.signOut()
         }
     }
@@ -128,6 +131,7 @@ class AppStartViewModel @Inject constructor(
             // Apply language first so Ready (emitted once the row is stored) never precedes it.
             localeManager.apply(AppLanguage.fromTag(remote.profile.language))
             profiles.clearLocal()
+            reminders.clear()
             profiles.storeFromRemote(remote.profile)
         }
         return fetch

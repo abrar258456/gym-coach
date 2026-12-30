@@ -1,5 +1,6 @@
 package com.company.gymme.progress.model
 
+import com.company.gymme.data.body.BodyMeasure
 import com.company.gymme.data.body.BodyMetric
 import kotlin.math.round
 
@@ -19,6 +20,19 @@ data class BodyTrend(val latestWeight: Double?, val weightChange: Double?, val l
                 latestWaist = waists.lastOrNull(),
                 waistChange = if (waists.size < 2) null else waists.last() - waists.first(),
             )
+        }
+    }
+}
+
+/** The latest value of one measure and its change since the first one (null with fewer than 2 values). */
+data class MeasureTrend(val measure: BodyMeasure, val latest: Double, val change: Double?) {
+    companion object {
+        /** The measures with at least one value, in the check-in order; [metrics] oldest first. */
+        fun all(metrics: List<BodyMetric>): List<MeasureTrend> = BodyMeasure.entries.mapNotNull { measure ->
+            val values = metrics.mapNotNull { it.value(measure) }
+            values.lastOrNull()?.let { latest ->
+                MeasureTrend(measure, latest, if (values.size < 2) null else round((latest - values.first()) * 10) / 10)
+            }
         }
     }
 }

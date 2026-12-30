@@ -52,6 +52,7 @@ fun ProfileScreen(
     onThemeMode: (ThemeMode) -> Unit,
     onEdit: (ProfileSection) -> Unit,
     onDefaultPlace: (Place) -> Unit,
+    onOpenReminders: () -> Unit,
     onSignOut: () -> Unit,
     onConfirmSignOut: () -> Unit,
     onDismissSignOut: () -> Unit,
@@ -111,6 +112,9 @@ fun ProfileScreen(
                     }
                 }
             }
+        }
+        GymCard(Modifier.fillMaxWidth(), contentPadding = PaddingValues(0.dp)) {
+            SectionRow(R.string.reminders_title, stringResource(R.string.profile_reminders_body), onOpenReminders)
         }
         SectionHeader(stringResource(R.string.profile_appearance))
         GymCard(Modifier.fillMaxWidth()) {

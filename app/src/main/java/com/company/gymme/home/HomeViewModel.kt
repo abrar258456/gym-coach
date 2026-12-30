@@ -20,7 +20,10 @@ import com.company.gymme.profile.model.Sex
 import com.company.gymme.progress.model.BodyTrend
 import com.company.gymme.progress.model.LiftMeasure
 import com.company.gymme.progress.model.LiftPoint
+import com.company.gymme.progress.model.MonthRecap
 import com.company.gymme.progress.model.ProgressStats
+import com.company.gymme.reminder.ReminderRules
+import com.company.gymme.reminder.Reminders
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -34,6 +37,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import java.time.Instant
 import java.time.LocalDate
+import java.time.YearMonth
 import java.time.ZoneId
 import javax.inject.Inject
 
@@ -59,6 +63,11 @@ data class HomeUiState(
     val sex: Sex? = null,
     /** What each muscle did in the last 7 days. */
     val recovery: RecoveryMap = RecoveryMap(),
+    val lastCheckIn: LocalDate? = null,
+    /** The check-in banner is shown. */
+    val checkInDue: Boolean = false,
+    /** Last month's figures, during the first days of a month and only after a month with a session. */
+    val recap: MonthRecap? = null,
 )
 
 /** The Home page's figures: regularity, this week, body trend and latest record, all computed on device. */
@@ -70,6 +79,7 @@ class HomeViewModel @Inject constructor(
     body: BodyMetricRepository,
     profiles: ProfileRepository,
     exercises: ExerciseRepository,
+    private val reminders: Reminders,
     private val localeManager: AppLocaleManager,
     private val system: SystemLanguageProvider,
     private val clock: Clock,
@@ -113,7 +123,16 @@ class HomeViewModel @Inject constructor(
                         tipIndex = HomeStats.tipIndex(today),
                         sex = profile?.sex,
                         recovery = RecoveryMap.of(sessions, byId, today, zone),
+                        lastCheckIn = metrics.lastOrNull()?.date,
+                        recap = if (today.dayOfMonth > RECAP_DAYS) {
+                            null
+                        } else {
+                            MonthRecap.of(sessions, byId, metrics, YearMonth.from(today).minusMonths(1), zone)
+                                .takeIf { it.sessions > 0 }
+                        },
                     )
+                }.combine(reminders.settings) { state, settings ->
+                    state.copy(checkInDue = ReminderRules.showsBanner(state.lastCheckIn, settings, state.today))
                 }.flowOn(computeDispatcher)
             }
         }
@@ -124,5 +143,16 @@ class HomeViewModel @Inject constructor(
         language.value = currentLanguage()
     }
 
+    /** "Later" on the check-in banner: hidden until tomorrow. */
+    fun hideCheckIn() {
+        val today = uiState.value.today
+        reminders.update { it.copy(bannerHiddenOn = today) }
+    }
+
     private fun currentLanguage() = localeManager.current().toProfileLanguage(system)
+
+    private companion object {
+        /** Last month's recap card shows on the first days of a month. */
+        const val RECAP_DAYS = 7
+    }
 }

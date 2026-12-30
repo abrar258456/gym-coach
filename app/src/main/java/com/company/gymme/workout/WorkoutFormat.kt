@@ -2,6 +2,7 @@ package com.company.gymme.workout
 
 import java.math.BigDecimal
 import java.time.Instant
+import java.time.LocalTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.DecimalStyle
@@ -24,10 +25,13 @@ object WorkoutFormat {
         if (start.toLocalDate() != Instant.ofEpochMilli(now).atZone(zone).toLocalDate()) {
             return date(startedAt, zone, locale)
         }
-        return DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale)
-            .withDecimalStyle(DecimalStyle.STANDARD)
-            .format(start)
+        return time(start.toLocalTime(), locale)
     }
+
+    fun time(time: LocalTime, locale: Locale): String =
+        DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale)
+            .withDecimalStyle(DecimalStyle.STANDARD)
+            .format(time)
 
     /** "20" or "22.5": no trailing ".0" for whole kilograms. */
     fun weightText(kg: Double): String = BigDecimal.valueOf(kg).stripTrailingZeros().toPlainString()

@@ -34,8 +34,10 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.company.gymme.R
+import com.company.gymme.data.body.BodyMeasure
 import com.company.gymme.data.body.BodyMetric
 import com.company.gymme.progress.model.GroupPeriod
+import com.company.gymme.progress.model.MeasureTrend
 import com.company.gymme.ui.kit.GymCard
 import com.company.gymme.ui.kit.PrimaryButton
 import com.company.gymme.ui.kit.SectionHeader
@@ -52,12 +54,8 @@ fun ProgressScreen(
     groups: MuscleGroupsUiState,
     onGroupPeriod: (GroupPeriod) -> Unit,
     onOpenGroups: () -> Unit,
-    onAddMeasurement: () -> Unit,
-    onDraftDate: (LocalDate) -> Unit,
-    onDraftWeight: (String) -> Unit,
-    onDraftWaist: (String) -> Unit,
-    onSaveMeasurement: () -> Unit,
-    onDismissDialog: () -> Unit,
+    onCheckIn: () -> Unit,
+    onOpenRecap: () -> Unit,
     onAskDelete: (LocalDate) -> Unit,
     onConfirmDelete: () -> Unit,
     onCancelDelete: () -> Unit,
@@ -78,7 +76,14 @@ fun ProgressScreen(
                 Text(stringResource(R.string.nav_progress), style = MaterialTheme.typography.headlineMedium)
             }
             item(key = "summary") { SummaryRow(state) }
-            item(key = "sessions") { HistoryCard(state.sessionCount, onOpenHistory) }
+            item(key = "sessions") {
+                LinkCard(
+                    stringResource(R.string.progress_history_card),
+                    pluralStringResource(R.plurals.plural_sessions, state.sessionCount, number(state.sessionCount)),
+                    onOpenHistory,
+                )
+            }
+            item(key = "recap") { LinkCard(stringResource(R.string.recap_title), stringResource(R.string.recap_body), onOpenRecap) }
             if (!groups.loading) {
                 item(key = "groups") { MuscleGroupsCard(groups, onGroupPeriod, onOpenDetail = onOpenGroups) }
             }
@@ -87,8 +92,8 @@ fun ProgressScreen(
             item(key = "body") { BodyCards(state) }
             item(key = "add") {
                 PrimaryButton(
-                    text = stringResource(R.string.progress_add_measurement),
-                    onClick = onAddMeasurement,
+                    text = stringResource(R.string.checkin_do),
+                    onClick = onCheckIn,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -125,18 +130,6 @@ fun ProgressScreen(
         }
     }
 
-    state.dialog?.let { draft ->
-        AddMeasurementDialog(
-            draft = draft,
-            today = state.today,
-            dateText = date(draft.date, locale),
-            onDate = onDraftDate,
-            onWeight = onDraftWeight,
-            onWaist = onDraftWaist,
-            onSave = onSaveMeasurement,
-            onDismiss = onDismissDialog,
-        )
-    }
     state.deleteCandidate?.let { day ->
         AlertDialog(
             onDismissRequest = onCancelDelete,
@@ -167,18 +160,14 @@ private fun SummaryRow(state: ProgressUiState) {
     }
 }
 
-/** The way to the session history: its title, the number of finished sessions and a chevron. */
+/** A way to another screen: a title, one line and a chevron. */
 @Composable
-private fun HistoryCard(count: Int, onOpenHistory: () -> Unit) {
-    GymCard(Modifier.fillMaxWidth(), onClick = onOpenHistory) {
+private fun LinkCard(title: String, body: String, onClick: () -> Unit) {
+    GymCard(Modifier.fillMaxWidth(), onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.progress_history_card), style = MaterialTheme.typography.titleMedium)
-                Text(
-                    pluralStringResource(R.plurals.plural_sessions, count, number(count)),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = GymTheme.colors.textDim,
-                )
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                Text(body, style = MaterialTheme.typography.bodyMedium, color = GymTheme.colors.textDim)
             }
             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = GymTheme.colors.textDim)
         }
@@ -201,42 +190,52 @@ private fun BodyCards(state: ProgressUiState) {
         return
     }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        state.latestWeight?.let { latest ->
+        state.trends.filter { it.measure in CHARTED }.forEach { trend ->
+            val weight = trend.measure == BodyMeasure.WEIGHT
             BodyCard(
-                title = stringResource(R.string.progress_weight_title),
-                value = stringResource(R.string.progress_value_kg, WorkoutFormat.weightText(latest)),
-                change = state.weightChange?.let { change ->
-                    if (change == 0.0) {
-                        stringResource(R.string.progress_no_change)
-                    } else {
-                        stringResource(R.string.progress_change_kg, ProgressFormat.signed(change, WorkoutFormat.weightText(kotlin.math.abs(change))))
-                    }
-                },
-                points = state.metrics.mapNotNull { m -> m.weightKg?.let { m.date to it } },
-                formatValue = ProgressFormat::weightAxis,
+                title = stringResource(trend.measure.labelRes()),
+                value = measureValue(trend.measure, trend.latest),
+                change = trend.change?.let { measureChangeSinceStart(trend.measure, it) },
+                points = state.metrics.mapNotNull { m -> m.value(trend.measure)?.let { m.date to it } },
+                formatValue = if (weight) ProgressFormat::weightAxis else ProgressFormat::wholeAxis,
+                wholeNumbers = !weight,
                 description = { first, last ->
-                    stringResource(R.string.progress_chart_weight_cd, first, last)
+                    stringResource(if (weight) R.string.progress_chart_weight_cd else R.string.progress_chart_waist_cd, first, last)
                 },
             )
         }
-        state.latestWaist?.let { latest ->
-            BodyCard(
-                title = stringResource(R.string.progress_waist_title),
-                value = stringResource(R.string.progress_value_cm, number(latest)),
-                change = state.waistChange?.let { change ->
-                    if (change == 0) {
-                        stringResource(R.string.progress_no_change)
-                    } else {
-                        stringResource(R.string.progress_change_cm, ProgressFormat.signed(change.toDouble(), number(kotlin.math.abs(change))))
+        val others = state.trends.filter { it.measure !in CHARTED }
+        if (others.isNotEmpty()) OtherMeasuresCard(others)
+    }
+}
+
+/** The measures drawn as a chart; the others are lines, or the page would be seven charts long. */
+private val CHARTED = setOf(BodyMeasure.WEIGHT, BodyMeasure.WAIST)
+
+@Composable
+private fun OtherMeasuresCard(trends: List<MeasureTrend>) {
+    GymCard(Modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp)) {
+        Column {
+            trends.forEachIndexed { index, trend ->
+                if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(trend.measure.labelRes()), style = MaterialTheme.typography.titleMedium)
+                        trend.change?.let {
+                            Text(
+                                measureChangeSinceStart(trend.measure, it),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = GymTheme.colors.textDim,
+                            )
+                        }
                     }
-                },
-                points = state.metrics.mapNotNull { m -> m.waistCm?.let { m.date to it.toDouble() } },
-                formatValue = ProgressFormat::wholeAxis,
-                wholeNumbers = true,
-                description = { first, last ->
-                    stringResource(R.string.progress_chart_waist_cd, first, last)
-                },
-            )
+                    Text(measureValue(trend.measure, trend.latest), style = MaterialTheme.typography.titleMedium)
+                }
+            }
         }
     }
 }
@@ -279,13 +278,14 @@ private fun BodyCard(
 
 @Composable
 private fun HistoryRow(metric: BodyMetric, dateText: String, onAskDelete: (LocalDate) -> Unit) {
-    val weight = metric.weightKg?.let { WorkoutFormat.weightText(it) }
-    val waist = metric.waistCm?.let { number(it) }
-    val values = when {
-        weight != null && waist != null -> stringResource(R.string.progress_history_both, weight, waist)
-        weight != null -> stringResource(R.string.progress_value_kg, weight)
-        else -> stringResource(R.string.progress_value_cm, waist.orEmpty())
-    }
+    // A weight speaks for itself; a length needs its name.
+    val values = BodyMeasure.entries.mapNotNull { measure ->
+        metric.value(measure)?.let {
+            val value = measureValue(measure, it)
+            if (measure == BodyMeasure.WEIGHT) value
+            else stringResource(R.string.measure_named, stringResource(measure.labelRes()), value)
+        }
+    }.joinToString(" · ")
     Row(
         Modifier.fillMaxWidth().heightIn(min = 52.dp),
         verticalAlignment = Alignment.CenterVertically,

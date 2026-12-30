@@ -34,6 +34,7 @@ import com.company.gymme.testing.ViewModelTestScope
 import com.company.gymme.testing.repoFile
 import com.company.gymme.testing.sampleProfile
 import com.company.gymme.testing.seed
+import com.company.gymme.testing.testReminders
 import com.company.gymme.workout.model.Effort
 import com.company.gymme.workout.model.LoggedSet
 import com.company.gymme.workout.model.SessionExercise
@@ -69,7 +70,9 @@ class HomeViewModelTest {
     private val dispatcher = UnconfinedTestDispatcher()
     private val today = LocalDate.of(2026, 11, 11) // Wednesday
     private val monday = LocalDate.of(2026, 11, 9)
-    private val clock = Clock { at(today, 18) }
+    private var now = today
+    private val clock = Clock { at(now, 18) }
+    private val reminders = testReminders(clock = clock)
 
     @Before fun setUp() {
         Dispatchers.setMain(dispatcher)
@@ -97,7 +100,7 @@ class HomeViewModelTest {
         locale: FakeLocaleManager = FakeLocaleManager(AppLanguage.ENGLISH),
         auth: AuthRepository = FakeUidAuth("u1"),
     ) = vmScope.create {
-        HomeViewModel(auth, workouts, body, profiles, exercises, locale, SystemLanguageProvider { "en" }, clock, dispatcher)
+        HomeViewModel(auth, workouts, body, profiles, exercises, reminders, locale, SystemLanguageProvider { "en" }, clock, dispatcher)
     }
 
     // Room answers on its own threads, so wait in real time.
@@ -181,5 +184,30 @@ class HomeViewModelTest {
     @Test fun tipOfTheDayFollowsTheDate() = runTest {
         val state = newViewModel().await { !it.loading }
         assertThat(state.tipIndex).isEqualTo(HomeStats.tipIndex(today))
+    }
+
+    @Test fun checkInBannerFollowsTheLastEntryAndLater() = runTest {
+        seedProfile()
+        body.save("u1", BodyMetric(today.minusDays(12), 82.0, 94))
+        val vm = newViewModel()
+        assertThat(vm.await { it.lastCheckIn != null }.checkInDue).isTrue()
+        vm.hideCheckIn()
+        vm.await { !it.checkInDue }
+        reminders.update { it.copy(bannerHiddenOn = today.minusDays(1)) }
+        vm.await { it.checkInDue }
+        body.save("u1", BodyMetric(today, 81.0, null))
+        vm.await { !it.checkInDue }
+    }
+
+    @Test fun recapOfLastMonthOnlyInTheFirstDays() = runTest {
+        seedProfile()
+        seedSession("nov", monday, "chest_press_machine", 20.0, 10)
+        assertThat(newViewModel().await { !it.loading }.recap).isNull()
+        now = LocalDate.of(2026, 12, 7)
+        assertThat(newViewModel().await { !it.loading }.recap!!.sessions).isEqualTo(1)
+        now = LocalDate.of(2026, 12, 8)
+        assertThat(newViewModel().await { !it.loading }.recap).isNull()
+        now = LocalDate.of(2027, 1, 2)
+        assertThat(newViewModel().await { !it.loading }.recap).isNull()
     }
 }

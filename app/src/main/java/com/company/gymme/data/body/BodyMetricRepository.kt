@@ -7,7 +7,6 @@ import com.company.gymme.data.local.SyncState
 import com.company.gymme.data.profile.Clock
 import com.company.gymme.data.profile.ProfileRepository
 import com.company.gymme.data.sync.SyncScheduler
-import com.company.gymme.profile.model.ProfileRules
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.Instant
@@ -32,16 +31,13 @@ class BodyMetricRepository @Inject constructor(
 
     /**
      * Stores [metric] (replacing any entry of the same date, reviving a deleted one). Invalid entries (out-of-range
-     * values, no value, future date) store nothing. Saving the latest-dated entry copies its values into the profile.
+     * values, no value, future date) store nothing. Saving the latest-dated entry copies its weight and waist
+     * into the profile.
      */
     suspend fun save(uid: String, metric: BodyMetric): SaveResult {
         val weight = metric.weightKg?.let { BigDecimal.valueOf(it).setScale(1, RoundingMode.HALF_UP).toDouble() }
-        val valid = (weight != null || metric.waistCm != null) &&
-            (weight == null || weight in ProfileRules.WEIGHT_KG) &&
-            (metric.waistCm == null || metric.waistCm in ProfileRules.WAIST_CM) &&
-            !metric.date.isAfter(today())
-        if (!valid) return SaveResult.INVALID
         val clean = metric.copy(weightKg = weight)
+        if (!clean.isValid || clean.date.isAfter(today())) return SaveResult.INVALID
         val isLatest = db.withTransaction {
             dao.upsert(clean.toEntity(uid, clock.now(), SyncState.PENDING))
             !dao.hasLiveAfter(uid, clean.date.toString())

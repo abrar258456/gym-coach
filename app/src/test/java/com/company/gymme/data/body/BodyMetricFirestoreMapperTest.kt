@@ -20,6 +20,16 @@ class BodyMetricFirestoreMapperTest {
         assertThat(BodyMetricFirestoreMapper.fromMap("2026-03-02", map).metric).isEqualTo(only)
     }
 
+    @Test fun roundTripsEveryMeasureAndOneAlone() {
+        val all = BodyMetric(metric.date, 72.5, 80, 55, 96, 98, 31, 37)
+        assertThat(BodyMetricFirestoreMapper.fromMap("2026-03-02", BodyMetricFirestoreMapper.toMap(all, 1L)).metric).isEqualTo(all)
+        val thigh = BodyMetric(metric.date, null, null, thighCm = 55)
+        assertThat(BodyMetricFirestoreMapper.fromMap("2026-03-02", BodyMetricFirestoreMapper.toMap(thigh, 1L)).metric).isEqualTo(thigh)
+        assertThrows(IllegalArgumentException::class.java) {
+            BodyMetricFirestoreMapper.fromMap("2026-03-02", mapOf("thighCm" to 121, "updatedAt" to 1L))
+        }
+    }
+
     @Test fun acceptsIntegerWeightFromFirestore() {
         val map = mapOf("weightKg" to 72L, "waistCm" to null, "updatedAt" to 1L)
         assertThat(BodyMetricFirestoreMapper.fromMap("2026-03-02", map).metric.weightKg).isEqualTo(72.0)

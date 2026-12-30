@@ -24,7 +24,7 @@ import com.company.gymme.data.workout.WorkoutSetEntity
         WorkoutSessionEntity::class, SessionExerciseEntity::class, WorkoutSetEntity::class, PlanEntity::class,
         GymMachineEntity::class, BodyMetricEntity::class, SessionDeleteEntity::class,
     ],
-    version = 11,
+    version = 12,
     exportSchema = true,
 )
 @TypeConverters(Converters::class)

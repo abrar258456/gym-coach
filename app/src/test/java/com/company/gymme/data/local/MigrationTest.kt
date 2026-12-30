@@ -210,4 +210,22 @@ class MigrationTest {
         assertThat(db.int("SELECT COUNT(*) FROM plan WHERE id = 'p1' AND blockNumber = 2 AND stage = 1")).isEqualTo(1)
         db.close()
     }
+
+    @Test fun migrate11To12KeepsMeasuresAndAddsTheNewOnesEmpty() {
+        helper.createDatabase(11).apply {
+            execSQL(
+                "INSERT INTO body_metric (uid, date, weightKg, waistCm, deleted, updatedAt, syncState) " +
+                    "VALUES ('u1', '2026-12-01', 72.5, 80, 0, 1, 'SYNCED')",
+            )
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(12, listOf(MIGRATION_11_12))
+        assertThat(
+            db.int(
+                "SELECT COUNT(*) FROM body_metric WHERE weightKg = 72.5 AND waistCm = 80 AND thighCm IS NULL " +
+                    "AND hipsCm IS NULL AND chestCm IS NULL AND armCm IS NULL AND calfCm IS NULL",
+            ),
+        ).isEqualTo(1)
+        db.close()
+    }
 }

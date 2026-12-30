@@ -15,6 +15,7 @@ import com.company.gymme.locale.SystemLanguageProvider
 import com.company.gymme.locale.toProfileLanguage
 import com.company.gymme.profile.model.Place
 import com.company.gymme.profile.model.Profile
+import com.company.gymme.reminder.Reminders
 import com.company.gymme.ui.theme.ThemeMode
 import com.company.gymme.ui.theme.ThemeModeStore
 import com.company.gymme.workout.RestTimer
@@ -56,6 +57,7 @@ class ProfileViewModel @Inject constructor(
     private val systemLanguage: SystemLanguageProvider,
     private val restTimer: RestTimer,
     private val themeModes: ThemeModeStore,
+    private val reminders: Reminders,
 ) : ViewModel() {
     private val language = MutableStateFlow(localeManager.current())
     private val themeMode = MutableStateFlow(themeModes.get())
@@ -149,6 +151,7 @@ class ProfileViewModel @Inject constructor(
         machines.clearLocal()
         bodyMetrics.clearLocal()
         profiles.clearLocal()
+        reminders.clear()
         auth.signOut()
     }
 

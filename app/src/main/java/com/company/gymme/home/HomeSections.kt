@@ -42,11 +42,16 @@ import com.company.gymme.profile.model.fullLabelRes
 import com.company.gymme.profile.model.shortLabelRes
 import com.company.gymme.progress.ProgressFormat
 import com.company.gymme.progress.bestText
+import com.company.gymme.progress.model.MonthRecap
+import com.company.gymme.progress.monthName
 import com.company.gymme.today.SessionSummary
 import com.company.gymme.ui.kit.GymCard
+import com.company.gymme.ui.kit.PrimaryButton
+import com.company.gymme.ui.kit.QuietButton
 import com.company.gymme.ui.kit.StatTile
 import com.company.gymme.ui.theme.GymTheme
 import com.company.gymme.workout.WorkoutFormat
+import java.time.YearMonth
 import java.time.ZoneId
 import java.util.Locale
 import kotlin.math.abs
@@ -134,6 +139,45 @@ private fun LinkTitle(@StringRes title: Int) {
     }
 }
 
+/** Asks for the body check-in; [first] when there has never been one. */
+@Composable
+internal fun CheckInBanner(first: Boolean, onCheckIn: () -> Unit, onLater: () -> Unit) {
+    GymCard(Modifier.fillMaxWidth()) {
+        Text(
+            stringResource(if (first) R.string.home_check_in_first_title else R.string.home_check_in_title),
+            style = MaterialTheme.typography.titleMedium,
+        )
+        Text(
+            stringResource(R.string.home_check_in_body),
+            style = MaterialTheme.typography.bodyMedium,
+            color = GymTheme.colors.textDim,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+        Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            QuietButton(stringResource(R.string.action_later), onLater, Modifier.weight(1f).heightIn(min = 56.dp))
+            PrimaryButton(stringResource(R.string.checkin_do_short), onCheckIn, Modifier.weight(1f))
+        }
+    }
+}
+
+/** Last month in one line; the whole card opens its recap. */
+@Composable
+internal fun RecapCard(recap: MonthRecap, locale: Locale, onOpen: (YearMonth) -> Unit) {
+    GymCard(Modifier.fillMaxWidth(), onClick = { onOpen(recap.month) }) {
+        LinkTitle(R.string.recap_title)
+        Text(
+            listOf(
+                monthName(recap.month, locale),
+                pluralStringResource(R.plurals.plural_sessions, recap.sessions, number(recap.sessions)),
+                pluralStringResource(R.plurals.progress_records, recap.records, number(recap.records)),
+            ).joinToString(" · "),
+            style = MaterialTheme.typography.bodyMedium,
+            color = GymTheme.colors.textDim,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+    }
+}
+
 @Composable
 internal fun BodyCard(home: HomeUiState, onOpenProgress: () -> Unit) {
     val body = home.body
@@ -141,7 +185,7 @@ internal fun BodyCard(home: HomeUiState, onOpenProgress: () -> Unit) {
         LinkTitle(R.string.home_body_title)
         if (body.latestWeight == null && body.latestWaist == null) {
             Text(
-                stringResource(R.string.home_body_empty),
+                stringResource(if (home.lastCheckIn == null) R.string.home_body_empty else R.string.home_body_other),
                 style = MaterialTheme.typography.bodyMedium,
                 color = GymTheme.colors.textDim,
                 modifier = Modifier.padding(top = 4.dp),

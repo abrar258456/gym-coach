@@ -149,7 +149,7 @@ class AppStartViewModelTest {
         withTimeout(5_000) { while (db.workoutDao().countFor("u1") != expected) delay(10) }
     }
 
-    private fun viewModel(auth: AuthRepository) = vmScope.create { AppStartViewModel(auth, repo, workouts, plans, machines, bodyMetrics, locale, restTimer) }
+    private fun viewModel(auth: AuthRepository) = vmScope.create { AppStartViewModel(auth, repo, workouts, plans, machines, bodyMetrics, locale, restTimer, com.company.gymme.testing.testReminders()) }
 
     @Test fun signedInWithoutProfileAfterKillGoesToOnboarding() = runTest {
         remote.fetchResult = RemoteFetch.NotFound

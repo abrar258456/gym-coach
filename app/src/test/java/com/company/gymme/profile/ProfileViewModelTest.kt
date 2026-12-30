@@ -78,6 +78,8 @@ class ProfileViewModelTest {
     private val auth = FakeAuthRepository().apply { currentUid.value = "u1" }
     private var systemLanguage = "en"
     private val restTimer = RestTimer(Clock { 1000L }) { }
+    private val reminderQueue = com.company.gymme.testing.FakeReminderQueue()
+    private val reminders = com.company.gymme.testing.testReminders(queue = reminderQueue)
     private val themeModes = com.company.gymme.testing.FakeThemeModeStore()
 
     @Before fun setUp() {
@@ -122,7 +124,7 @@ class ProfileViewModelTest {
     }
 
     private fun newViewModel(locale: FakeLocaleManager = FakeLocaleManager(SYSTEM)) = vmScope.create {
-        ProfileViewModel(auth, repo, workouts, plans, machines, bodyMetrics, locale, syncScheduler(), SystemLanguageProvider { systemLanguage }, restTimer, themeModes)
+        ProfileViewModel(auth, repo, workouts, plans, machines, bodyMetrics, locale, syncScheduler(), SystemLanguageProvider { systemLanguage }, restTimer, themeModes, reminders)
     }
 
     private fun syncScheduler() =

@@ -80,3 +80,11 @@ val MIGRATION_10_11: Migration = object : Migration(10, 11) {
         db.execSQL("ALTER TABLE `plan` ADD COLUMN `stage` INTEGER NOT NULL DEFAULT 1")
     }
 }
+
+val MIGRATION_11_12: Migration = object : Migration(11, 12) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        listOf("thighCm", "hipsCm", "chestCm", "armCm", "calfCm").forEach {
+            db.execSQL("ALTER TABLE `body_metric` ADD COLUMN `$it` INTEGER")
+        }
+    }
+}

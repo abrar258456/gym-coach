@@ -8,6 +8,7 @@ import androidx.work.WorkManager
 import androidx.work.testing.SynchronousExecutor
 import androidx.work.testing.WorkManagerTestInitHelper
 import com.company.gymme.auth.AuthRepository
+import com.company.gymme.data.body.BodyMeasure
 import com.company.gymme.data.body.BodyMetric
 import com.company.gymme.data.body.BodyMetricRepository
 import com.company.gymme.data.exercise.ExerciseRepository
@@ -19,6 +20,7 @@ import com.company.gymme.data.sync.SyncScheduler
 import com.company.gymme.data.workout.IdGenerator
 import com.company.gymme.data.workout.WorkoutRepository
 import com.company.gymme.locale.AppLanguage
+import com.company.gymme.progress.model.MeasureTrend
 import com.company.gymme.locale.SystemLanguageProvider
 import com.company.gymme.testing.FakeBodyMetricRemote
 import com.company.gymme.testing.FakeLocaleManager
@@ -138,92 +140,16 @@ class ProgressViewModelTest {
         body.save("u1", BodyMetric(today.minusDays(10), null, 88))
         body.save("u1", BodyMetric(today.minusDays(1), 70.5, null))
         val state = newViewModel().await { it.metrics.size == 3 }
-        assertThat(state.latestWeight).isEqualTo(70.5)
-        assertThat(state.weightChange).isEqualTo(-1.5)
-        assertThat(state.latestWaist).isEqualTo(88)
-        assertThat(state.waistChange).isEqualTo(-2)
+        assertThat(state.trends).containsExactly(
+            MeasureTrend(BodyMeasure.WEIGHT, 70.5, -1.5),
+            MeasureTrend(BodyMeasure.WAIST, 88.0, -2.0),
+        ).inOrder()
     }
 
     @Test fun noChangeWithASingleValue() = runTest {
-        body.save("u1", BodyMetric(today, 72.0, null))
+        body.save("u1", BodyMetric(today, null, null, thighCm = 55))
         val state = newViewModel().await { it.metrics.size == 1 }
-        assertThat(state.latestWeight).isEqualTo(72.0)
-        assertThat(state.weightChange).isNull()
-        assertThat(state.latestWaist).isNull()
-        assertThat(state.waistChange).isNull()
-    }
-
-    @Test fun dialogHintsFromProfileWithoutEntries() = runTest {
-        seedProfile() // 60.5 kg, 70 cm
-        val vm = newViewModel()
-        vm.await { !it.loading }
-        vm.openAddMeasurement()
-        val draft = vm.await { it.dialog != null }.dialog!!
-        assertThat(draft.date).isEqualTo(today)
-        assertThat(draft.weight).isEmpty()
-        assertThat(draft.waist).isEmpty()
-        assertThat(draft.weightHint).isEqualTo(60.5)
-        assertThat(draft.waistHint).isEqualTo(70)
-        assertThat(draft.error).isFalse()
-    }
-
-    @Test fun dialogHintsFromLatestEntry() = runTest {
-        seedProfile()
-        body.save("u1", BodyMetric(today.minusDays(3), 64.0, 75))
-        val vm = newViewModel()
-        vm.await { it.metrics.isNotEmpty() }
-        vm.openAddMeasurement()
-        val draft = vm.await { it.dialog != null }.dialog!!
-        assertThat(draft.weight).isEmpty()
-        assertThat(draft.waist).isEmpty()
-        assertThat(draft.weightHint).isEqualTo(64.0)
-        assertThat(draft.waistHint).isEqualTo(75)
-    }
-
-    @Test fun typingOnlyWeightSavesNoWaist() = runTest {
-        seedProfile()
-        body.save("u1", BodyMetric(today.minusDays(3), 64.0, 75))
-        val vm = newViewModel()
-        vm.await { it.metrics.isNotEmpty() }
-        vm.openAddMeasurement()
-        vm.await { it.dialog != null }
-        vm.updateDraft(weight = "63.5")
-        vm.saveMeasurement()
-        val state = vm.await { it.metrics.size == 2 && it.dialog == null }
-        assertThat(state.metrics.last()).isEqualTo(BodyMetric(today, 63.5, null))
-    }
-
-    @Test fun saveValidClosesDialogAndListUpdates() = runTest {
-        val vm = newViewModel()
-        vm.await { !it.loading }
-        vm.openAddMeasurement()
-        vm.updateDraft(date = today.minusDays(1), weight = "71,2", waist = "")
-        vm.saveMeasurement()
-        val state = vm.await { it.metrics.isNotEmpty() && it.dialog == null }
-        assertThat(state.metrics).containsExactly(BodyMetric(today.minusDays(1), 71.2, null))
-    }
-
-    @Test fun invalidKeepsDialogWithError() = runTest {
-        val vm = newViewModel()
-        vm.await { !it.loading }
-        vm.openAddMeasurement()
-        vm.updateDraft(weight = "500", waist = "")
-        vm.saveMeasurement()
-        var state = vm.await { it.dialog?.error == true }
-        assertThat(state.dialog!!.weight).isEqualTo("500")
-        // Nothing typed at all is invalid too.
-        vm.updateDraft(weight = "", waist = "")
-        assertThat(vm.await { it.dialog?.weight == "" }.dialog!!.error).isFalse()
-        vm.saveMeasurement()
-        state = vm.await { it.dialog?.error == true }
-        assertThat(state.metrics).isEmpty()
-        // A future date is refused by the repository.
-        vm.updateDraft(date = today.plusDays(1), weight = "70")
-        vm.saveMeasurement()
-        state = vm.await { it.dialog?.error == true }
-        assertThat(body.observe("u1").first()).isEmpty()
-        vm.dismissDialog()
-        assertThat(vm.await { it.dialog == null }.dialog).isNull()
+        assertThat(state.trends).containsExactly(MeasureTrend(BodyMeasure.THIGH, 55.0, null))
     }
 
     @Test fun deleteAsksThenRemoves() = runTest {
@@ -246,7 +172,5 @@ class ProgressViewModelTest {
         val state = vm.await { !it.loading }
         assertThat(state.metrics).isEmpty()
         assertThat(state.lifts).isEmpty()
-        vm.openAddMeasurement()
-        assertThat(vm.uiState.value.dialog).isNull()
     }
 }

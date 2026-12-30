@@ -6,6 +6,7 @@ import com.company.gymme.data.body.BodyMetricDao
 import com.company.gymme.data.exercise.ExerciseDao
 import com.company.gymme.data.local.GymDatabase
 import com.company.gymme.data.local.MIGRATION_10_11
+import com.company.gymme.data.local.MIGRATION_11_12
 import com.company.gymme.data.local.MIGRATION_2_3
 import com.company.gymme.data.local.MIGRATION_3_4
 import com.company.gymme.data.gym.GymMachineDao
@@ -35,7 +36,7 @@ object DatabaseModule {
         Room.databaseBuilder(context, GymDatabase::class.java, "gym.db")
             .addMigrations(
                 MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9,
-                MIGRATION_9_10, MIGRATION_10_11,
+                MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12,
             )
             .fallbackToDestructiveMigration(dropAllTables = true)
             .build()

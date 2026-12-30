@@ -1,8 +1,12 @@
 package com.company.gymme.navigation
 
+import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.provider.Settings
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
@@ -29,6 +33,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavBackStackEntry
@@ -40,6 +45,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.company.gymme.R
+import com.company.gymme.checkin.CheckInSheet
+import com.company.gymme.checkin.CheckInViewModel
 import com.company.gymme.exercise.ExerciseDetailScreen
 import com.company.gymme.exercise.ExerciseDetailViewModel
 import com.company.gymme.exercise.ExerciseListScreen
@@ -79,12 +86,16 @@ import com.company.gymme.profile.ProfileViewModel
 import com.company.gymme.profile.model.Place
 import com.company.gymme.progress.LiftDetailScreen
 import com.company.gymme.progress.LiftDetailViewModel
+import com.company.gymme.progress.MonthRecapScreen
+import com.company.gymme.progress.MonthRecapViewModel
 import com.company.gymme.progress.MuscleGroupScreen
 import com.company.gymme.progress.MuscleGroupViewModel
 import com.company.gymme.progress.MuscleGroupsScreen
 import com.company.gymme.progress.MuscleGroupsViewModel
 import com.company.gymme.progress.ProgressScreen
 import com.company.gymme.progress.ProgressViewModel
+import com.company.gymme.reminder.RemindersScreen
+import com.company.gymme.reminder.RemindersViewModel
 import com.company.gymme.ui.KeepScreenOn
 import com.company.gymme.ui.kit.FloatingNavBar
 import com.company.gymme.ui.kit.NavBarItem
@@ -129,6 +140,17 @@ fun MainTabs() {
                 todayVm.uiState.collect { today = it }
             }
         }
+    }
+    // The check-in sheet lies over any screen: Home, Progress and the notification all open it.
+    val checkInVm = hiltViewModel<CheckInViewModel>()
+    val launch = hiltViewModel<LaunchViewModel>()
+    val launchTarget by launch.pending.collectAsStateWithLifecycle()
+    LaunchedEffect(launchTarget) {
+        when (launchTarget) {
+            LaunchTarget.CHECK_IN -> checkInVm.open()
+            null -> return@LaunchedEffect
+        }
+        launch.consumed()
     }
     var startSheetOpen by rememberSaveable { mutableStateOf(false) }
     // Ignores a tap from the bar or the sheet while the current screen is already leaving.
@@ -200,6 +222,42 @@ fun MainTabs() {
                     onOpenLift = { if (entry.isResumed()) navController.navigate(Route.LiftDetail(it)) },
                     onOpenSession = { if (entry.isResumed()) navController.navigate(Route.SessionDetail(it)) },
                     onOpenHistory = { if (entry.isResumed()) navController.navigate(Route.History) },
+                    onCheckIn = checkInVm::open,
+                    onHideCheckIn = homeVm::hideCheckIn,
+                    onOpenRecap = { if (entry.isResumed()) navController.navigate(Route.MonthRecap(it.toString())) },
+                )
+            }
+            composable<Route.MonthRecap> { entry ->
+                val vm = hiltViewModel<MonthRecapViewModel>()
+                MonthRecapScreen(
+                    state = vm.uiState.collectAsStateWithLifecycle().value,
+                    onPrevious = vm::previous,
+                    onNext = vm::next,
+                    onBack = { if (entry.isResumed()) navController.popBackStack() },
+                )
+            }
+            composable<Route.Reminders> { entry ->
+                val vm = hiltViewModel<RemindersViewModel>()
+                val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { vm.onPermission() }
+                LifecycleResumeEffect(vm) {
+                    vm.refresh()
+                    onPauseOrDispose { }
+                }
+                RemindersScreen(
+                    state = vm.uiState.collectAsStateWithLifecycle().value,
+                    onFrequency = vm::onFrequency,
+                    onDay = vm::onDay,
+                    onTime = vm::onTime,
+                    onNotify = { kind, on ->
+                        vm.onNotify(kind, on) { permission.launch(Manifest.permission.POST_NOTIFICATIONS) }
+                    },
+                    onOpenSettings = {
+                        context.startActivity(
+                            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName),
+                        )
+                    },
+                    onBack = { if (entry.isResumed()) navController.popBackStack() },
                 )
             }
             composable<Route.History> { entry ->
@@ -554,12 +612,8 @@ fun MainTabs() {
                     groups = groupsState,
                     onGroupPeriod = groups::onPeriod,
                     onOpenGroups = { if (entry.isResumed()) navController.navigate(Route.MuscleGroups(groupsState.period)) },
-                    onAddMeasurement = vm::openAddMeasurement,
-                    onDraftDate = { vm.updateDraft(date = it) },
-                    onDraftWeight = { vm.updateDraft(weight = it) },
-                    onDraftWaist = { vm.updateDraft(waist = it) },
-                    onSaveMeasurement = vm::saveMeasurement,
-                    onDismissDialog = vm::dismissDialog,
+                    onCheckIn = checkInVm::open,
+                    onOpenRecap = { if (entry.isResumed()) navController.navigate(Route.MonthRecap()) },
                     onAskDelete = vm::askDelete,
                     onConfirmDelete = vm::confirmDelete,
                     onCancelDelete = vm::cancelDelete,
@@ -604,6 +658,7 @@ fun MainTabs() {
                     onThemeMode = vm::onThemeMode,
                     onEdit = { navController.navigate(Route.ProfileEdit(it)) },
                     onDefaultPlace = vm::onDefaultPlace,
+                    onOpenReminders = { if (entry.isResumed()) navController.navigate(Route.Reminders) },
                     onSignOut = vm::requestSignOut,
                     onConfirmSignOut = vm::confirmSignOut,
                     onDismissSignOut = vm::dismissSignOut,
@@ -622,6 +677,17 @@ fun MainTabs() {
                 )
             }
         }
+    }
+
+    checkInVm.draft.collectAsStateWithLifecycle().value?.let { draft ->
+        CheckInSheet(
+            draft = draft,
+            onDate = checkInVm::onDate,
+            onValue = checkInVm::onValue,
+            onShowMore = checkInVm::onShowMore,
+            onSave = checkInVm::save,
+            onDismiss = checkInVm::dismiss,
+        )
     }
 
     // Closed once nothing is left to choose (a session started elsewhere, or the bar is gone).
