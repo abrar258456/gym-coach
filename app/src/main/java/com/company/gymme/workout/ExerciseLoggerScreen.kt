@@ -457,8 +457,9 @@ private fun WeightHelpDialog(onClose: () -> Unit) {
     )
 }
 
+/** The alternatives of an exercise, also used by the workout overview. */
 @Composable
-private fun SwapDialog(
+internal fun SwapDialog(
     options: List<Exercise>,
     language: String,
     onPick: (String) -> Unit,

@@ -595,6 +595,35 @@ class TodayViewModelTest {
         assertThat(idCounter).isEqualTo(1)
     }
 
+    @Test fun startExpressDoesWhatThePreviewShowedAndCountsAsThePlanDay() = checkExpress(Place.GYM)
+
+    @Test fun startExpressAtHomeUsesTheHomeDay() = checkExpress(Place.HOME)
+
+    private fun checkExpress(place: Place) = runTest {
+        val plan = activate()
+        // After the learning weeks, so the full day has its 3 sets.
+        now = at(plan.startDate!!.plusDays(16))
+        val vm = newViewModel()
+        vm.selectPlace(place)
+        val today = vm.await { it.plan?.express != null && it.place == place }.plan!!
+        val preview = today.express!!
+        assertThat(preview.minutes).isAtMost(20)
+        assertThat(preview.kept.size + preview.removed.size).isEqualTo(today.exerciseCount)
+        assertThat(preview.removed).isNotEmpty()
+        val started = AtomicReference<String?>()
+        vm.startExpress { started.set(it) }
+        val session = workouts.observeSession(awaitStarted(started::get)).first()!!
+        assertThat(session.planDayId).isEqualTo("${plan.id}#0")
+        val names = exercises.observeAll().first().associate { it.id to it.name.forLanguage("en") }
+        val warmup = if (place == Place.HOME) plan.days[0].home!!.warmup else plan.days[0].warmup
+        assertThat(session.place).isEqualTo(place)
+        assertThat(session.exercises.take(warmup.size).map { it.exerciseId }).containsExactlyElementsIn(warmup).inOrder()
+        assertThat(session.exercises.drop(warmup.size).map { Triple(names[it.exerciseId], it.targetSets, it.targetReps) })
+            .isEqualTo(preview.kept.map { Triple(it.name, it.sets, it.reps) })
+        // The plan itself is untouched.
+        assertThat(plans.observeActive("u1").first()!!.days).isEqualTo(plan.days)
+    }
+
     private suspend fun awaitStarted(started: () -> String?): String =
         withContext(Dispatchers.Default) { withTimeout(5_000) { while (started() == null) kotlinx.coroutines.delay(10); started()!! } }
 

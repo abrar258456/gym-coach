@@ -13,6 +13,13 @@
     <string name="start_planned_next_sub">%1$s · jour de repos aujourd\'hui</string>
     <string name="start_free">Séance libre</string>
     <string name="start_free_sub">Choisissez vos exercices au fur et à mesure</string>
+    <string name="express_title">Séance de 20 minutes</string>
+    <string name="express_sub">L\'essentiel quand vous manquez de temps</string>
+    <string name="express_hero">Peu de temps ? Séance de 20 minutes</string>
+    <string name="express_body">Environ %1$s min, échauffement compris. Pour aujourd\'hui seulement : votre programme ne change pas.</string>
+    <string name="express_removed_title">Laissé de côté aujourd\'hui</string>
+    <string name="express_rest">Repos : %1$s maximum</string>
+    <string name="express_start">Commencer</string>
     <string name="programme_week">Semaine %1$s sur %2$s</string>
     <string name="programme_day_meta">%1$s · %2$s · environ %3$s min</string>
     <string name="programme_next_badge">Prochaine</string>
@@ -295,6 +302,12 @@
     <string name="rest_left">Encore %1$s</string>
     <string name="rest_extend">+30 s</string>
     <string name="rest_skip">Passer</string>
+    <string name="rest_channel">Minuteur de repos</string>
+    <string name="rest_over_title">Repos terminé</string>
+    <string name="rest_over_text">C\'est l\'heure de la série suivante.</string>
+    <string name="rest_notice_title">Voir le repos sur l\'écran verrouillé</string>
+    <string name="rest_notice_body">Une notification décompte votre repos, avec +30 s et Passer. Le téléphone vibre à la fin dans tous les cas.</string>
+    <string name="rest_notice_allow">Autoriser</string>
     <string name="pick_title">Ajouter un exercice</string>
     <string name="pick_avoid_title">À éviter</string>
     <string name="pick_avoid_body">Cet exercice est à éviter pour : %1$s. L\'ajouter quand même ?</string>

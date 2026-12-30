@@ -17,9 +17,11 @@ import com.company.gymme.exercise.model.Muscle
 import com.company.gymme.locale.AppLocaleManager
 import com.company.gymme.locale.SystemLanguageProvider
 import com.company.gymme.locale.toProfileLanguage
+import com.company.gymme.plan.model.ExpressSession
 import com.company.gymme.plan.model.NextBlock
 import com.company.gymme.plan.model.Plan
 import com.company.gymme.plan.model.PlanConflicts
+import com.company.gymme.plan.model.PlanDay
 import com.company.gymme.plan.model.PlanDayVariant
 import com.company.gymme.plan.model.PlanEstimate
 import com.company.gymme.plan.model.PlanRules
@@ -55,6 +57,18 @@ import javax.inject.Inject
 
 data class SessionSummary(val id: String, val startedAt: Long, val minutes: Int, val exercises: Int, val sets: Int)
 
+/** An exercise the express session keeps: its sets in the full day and in the short one. */
+data class ExpressItem(val name: String, val fullSets: Int, val sets: Int, val reps: String)
+
+/** What the express session does and leaves out, shown before it starts; [restSec] is its shortened rest, if any. */
+data class ExpressPreview(
+    val minutes: Int,
+    val kept: List<ExpressItem>,
+    val removed: List<String>,
+    val walkMinutes: Int?,
+    val restSec: Int?,
+)
+
 enum class TodayMode { TRAIN, REST, DONE }
 
 /**
@@ -77,6 +91,8 @@ data class TodayPlan(
     val muscles: Set<Muscle> = emptySet(),
     val dayName: String = "",
     val walkMinutes: Int? = null,
+    /** The 20-minute version of the day; null when the day is already that short. */
+    val express: ExpressPreview? = null,
 )
 
 data class TodayUiState(
@@ -169,15 +185,15 @@ class TodayViewModel @Inject constructor(
             } else {
                 combine(
                     workouts.observeActive(uid), workouts.observeRecent(uid), ticker(), planInputs(uid),
-                    combine(language, selectedPlace) { _, place -> place },
-                ) { active, recent, now, inputs, selected ->
+                    combine(language, selectedPlace, ::Pair),
+                ) { active, recent, now, inputs, (lang, selected) ->
                     val state = TodayUiState(
                         loading = false,
                         now = now,
                         active = active?.toSummary(now),
                         recent = recent.map { it.toSummary(now) },
                     )
-                    withPlan(state, inputs, selected)
+                    withPlan(state, inputs, selected, lang)
                 }
             }
         }
@@ -206,7 +222,12 @@ class TodayViewModel @Inject constructor(
      * progress, and reports its id; a second tap while starting is ignored. At home the day is its home version
      * ([PlanRepository.homeDays]: computed for this session when the plan has none; the plan never changes).
      */
-    fun startPlanned(onStarted: (String) -> Unit) = launchStart(onStarted) { uid ->
+    fun startPlanned(onStarted: (String) -> Unit) = startPlanDay(express = false, onStarted)
+
+    /** [startPlanned] with the day's 20-minute version ([TodayPlan.express]); it counts as that plan day. */
+    fun startExpress(onStarted: (String) -> Unit) = startPlanDay(express = true, onStarted)
+
+    private fun startPlanDay(express: Boolean, onStarted: (String) -> Unit) = launchStart(onStarted) { uid ->
         val plan = plans.observeActive(uid).first() ?: return@launchStart null
         // Never a planned session with exercises to avoid; the screen offers a review instead.
         val profile = profiles.observe(uid).first()
@@ -221,7 +242,7 @@ class TodayViewModel @Inject constructor(
         }
         val dayIndex = plans.nextDayIndex(plan, plans.lastPlanDayId(uid, plan.id))
         val homeDay = if (place == Place.HOME && profile != null) plans.homeDays(plan, profile)[dayIndex] else null
-        workouts.startPlannedSession(uid, plan, dayIndex, place = place, homeDay = homeDay, profile = profile)
+        workouts.startPlannedSession(uid, plan, dayIndex, place = place, homeDay = homeDay, profile = profile, express = express)
     }
 
     private fun placeFor(profile: Profile?): Place = selectedPlace.value ?: profile?.defaultPlace ?: Place.GYM
@@ -307,7 +328,7 @@ class TodayViewModel @Inject constructor(
         return adopted
     }
 
-    private fun withPlan(state: TodayUiState, inputs: PlanInputs, selected: Place?): TodayUiState {
+    private fun withPlan(state: TodayUiState, inputs: PlanInputs, selected: Place?, lang: String): TodayUiState {
         val profile = inputs.profile ?: return state
         val zone = ZoneId.systemDefault()
         val today = localDate(state.now, zone)
@@ -316,7 +337,7 @@ class TodayViewModel @Inject constructor(
         val guide = plan?.let { WeekGuide.forPlan(it, today, inputs.firstPlanStart) }
         return state.copy(
             place = place,
-            plan = plan?.let { todayPlan(it, profile, inputs, today, zone, place, guide) },
+            plan = plan?.let { todayPlan(it, profile, inputs, today, zone, place, guide, lang) },
             learningPhase = LearningPhase.isLearning(inputs.learningStart, today),
             needsStarterPlan = plan == null,
             checkingPlan = plan == null && !inputs.pullSettled,
@@ -338,6 +359,7 @@ class TodayViewModel @Inject constructor(
         zone: ZoneId,
         place: Place,
         guide: WeekGuide?,
+        lang: String,
     ): TodayPlan? {
         val dayIndex = plans.nextDayIndex(plan, inputs.lastPlanDayId)
         val gymDay = plan.days.getOrNull(dayIndex) ?: return null
@@ -368,6 +390,22 @@ class TodayViewModel @Inject constructor(
             muscles = PlanEstimate.muscles(day, inputs.library),
             dayName = gymDay.name,
             walkMinutes = PlanEstimate.finisherMinutes(day),
+            express = express(day, profile, inputs.library, lang),
+        )
+    }
+
+    private fun express(day: PlanDay, profile: Profile, library: Map<String, Exercise>, lang: String): ExpressPreview? {
+        val short = ExpressSession.of(PlanDayVariant(day.warmup, day.exercises), library, profile) ?: return null
+        fun name(id: String) = library[id]?.name?.forLanguage(lang) ?: id
+        // The short day keeps the full day's order, and an exercise is there once.
+        val full = day.exercises.associateBy { it.exerciseId }
+        val keptIds = short.exercises.map { it.exerciseId }.toSet()
+        return ExpressPreview(
+            minutes = ExpressSession.minutes(short, library),
+            kept = short.exercises.map { ExpressItem(name(it.exerciseId), full.getValue(it.exerciseId).sets, it.sets, it.reps) },
+            removed = day.exercises.map { it.exerciseId }.filter { it !in keptIds }.map(::name),
+            walkMinutes = PlanEstimate.finisherMinutes(day),
+            restSec = short.exercises.filter { it.restSec < full.getValue(it.exerciseId).restSec }.maxOfOrNull { it.restSec },
         )
     }
 

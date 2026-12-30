@@ -13,6 +13,13 @@
     <string name="start_planned_next_sub">%1$s · اليوم يوم راحة</string>
     <string name="start_free">حصة حرة</string>
     <string name="start_free_sub">اختر تمارينك أثناء الحصة</string>
+    <string name="express_title">حصة من 20 دقيقة</string>
+    <string name="express_sub">أهم التمارين عندما يكون وقتك ضيقًا</string>
+    <string name="express_hero">وقتك ضيق؟ حصة من 20 دقيقة</string>
+    <string name="express_body">حوالي %1$s دقيقة مع الإحماء. لليوم فقط: برنامجك لا يتغير.</string>
+    <string name="express_removed_title">ما لن تفعله اليوم</string>
+    <string name="express_rest">الراحة: %1$s كحد أقصى</string>
+    <string name="express_start">ابدأ</string>
     <string name="programme_week">الأسبوع %1$s من %2$s</string>
     <string name="programme_day_meta">%1$s · %2$s · نحو %3$s د</string>
     <string name="programme_next_badge">التالية</string>
@@ -316,6 +323,12 @@
     <string name="rest_left">متبقٍ %1$s</string>
     <string name="rest_extend">+30 ث</string>
     <string name="rest_skip">تخطي</string>
+    <string name="rest_channel">مؤقت الراحة</string>
+    <string name="rest_over_title">انتهت الراحة</string>
+    <string name="rest_over_text">حان وقت المجموعة التالية.</string>
+    <string name="rest_notice_title">شاهد مؤقت الراحة على شاشة القفل</string>
+    <string name="rest_notice_body">سيظهر إشعار بالعد التنازلي لراحتك، مع زرّي «+30 ث» و«تخطي». يهتز الهاتف عند النهاية في كل الأحوال.</string>
+    <string name="rest_notice_allow">السماح</string>
     <string name="pick_title">إضافة تمرين</string>
     <string name="pick_avoid_title">يُفضّل تجنبه</string>
     <string name="pick_avoid_body">يُفضّل تجنب هذا التمرين بسبب: %1$s. هل تريد إضافته على أي حال؟</string>

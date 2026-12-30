@@ -13,32 +13,57 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.update
 
-/** App-scoped rest timer shared by the workout screens. */
+/** App-scoped rest timer shared by the workout screens and the rest notification ([RestShade]). */
 @Singleton
 class RestTimer @Inject constructor(
     private val clock: Clock,
+    private val shade: RestShade = RestShade.None,
     private val alert: RestAlert,
 ) {
-    private val _endsAt = MutableStateFlow<Long?>(null)
+    // A rest still running when Android closed the app goes on from its saved end.
+    private val _endsAt = MutableStateFlow(shade.saved())
+
+    init {
+        // A force stop also cancelled its alarm and its notification.
+        _endsAt.value?.takeIf { it > clock.now() }?.let(shade::running)
+    }
 
     /** Epoch millis when the rest ends; null when idle. */
     val endsAt: StateFlow<Long?> = _endsAt.asStateFlow()
 
     /** Starts a rest, replacing a running one. */
     fun start(seconds: Int) {
-        _endsAt.value = clock.now() + seconds * 1000L
+        val end = clock.now() + seconds * 1000L
+        _endsAt.value = end
+        shade.running(end)
     }
 
     /** Adds time to a running rest; does nothing when idle. */
     fun extend(seconds: Int) {
-        _endsAt.update { end -> end?.plus(seconds * 1000L) }
+        val end = _endsAt.value?.takeIf { it > clock.now() } ?: return
+        val later = end + seconds * 1000L
+        if (_endsAt.compareAndSet(end, later)) shade.running(later)
     }
 
     /** Stops the rest without alerting. */
     fun skip() {
         _endsAt.value = null
+        shade.stopped()
+    }
+
+    /**
+     * The alarm set for the rest ending at [end]. Alerts unless the workout on screen already did, the rest was
+     * skipped or extended since, or the alarm is more than [LATE_MS] late (the phone was off).
+     */
+    fun endReached(end: Long) {
+        if (!_endsAt.compareAndSet(end, null)) return
+        if (clock.now() - end > LATE_MS) {
+            shade.stopped()
+        } else {
+            alert.restOver()
+            shade.over()
+        }
     }
 
     /**
@@ -54,14 +79,17 @@ class RestTimer @Inject constructor(
         } else {
             flow<Int?> {
                 if (end - clock.now() < -STALE_MS) {
-                    _endsAt.compareAndSet(end, null)
+                    if (_endsAt.compareAndSet(end, null)) shade.stopped()
                     emit(null)
                     return@flow
                 }
                 while (true) {
                     val leftMs = end - clock.now()
                     if (leftMs <= 0) {
-                        if (_endsAt.compareAndSet(end, null)) alert.restOver()
+                        if (_endsAt.compareAndSet(end, null)) {
+                            alert.restOver()
+                            shade.over()
+                        }
                         emit(null)
                         return@flow
                     }
@@ -75,5 +103,6 @@ class RestTimer @Inject constructor(
 
     private companion object {
         const val STALE_MS = 2_000L
+        const val LATE_MS = 60_000L
     }
 }

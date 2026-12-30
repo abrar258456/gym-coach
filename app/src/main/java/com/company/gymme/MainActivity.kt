@@ -9,12 +9,14 @@ import com.company.gymme.navigation.LaunchRequests
 import com.company.gymme.navigation.LaunchTarget
 import com.company.gymme.navigation.RootNavHost
 import com.company.gymme.ui.theme.GymCoachTheme
+import com.company.gymme.workout.AppVisibility
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     @Inject lateinit var launchRequests: LaunchRequests
+    @Inject lateinit var visibility: AppVisibility
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,6 +28,16 @@ class MainActivity : AppCompatActivity() {
                 RootNavHost()
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        visibility.visible = true
+    }
+
+    override fun onStop() {
+        visibility.visible = false
+        super.onStop()
     }
 
     override fun onNewIntent(intent: Intent) {

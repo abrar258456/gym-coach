@@ -1,10 +1,12 @@
 package com.company.gymme.home
 
+import com.company.gymme.home.StartOption.EXPRESS
 import com.company.gymme.home.StartOption.FREE
 import com.company.gymme.home.StartOption.GET_PLAN
 import com.company.gymme.home.StartOption.PLANNED_NEXT
 import com.company.gymme.home.StartOption.PLANNED_TODAY
 import com.company.gymme.home.StartOption.RESUME
+import com.company.gymme.today.ExpressPreview
 import com.company.gymme.today.SessionSummary
 import com.company.gymme.today.TodayMode
 import com.company.gymme.today.TodayPlan
@@ -31,6 +33,14 @@ class StartOptionsTest {
 
     @Test fun restDay() {
         assertThat(StartOptions.of(loaded.copy(plan = plan(TodayMode.REST)))).containsExactly(PLANNED_NEXT, FREE).inOrder()
+    }
+
+    @Test fun aLongDayAlsoOffersItsExpressVersionUntilItIsDone() {
+        val express = ExpressPreview(20, emptyList(), listOf("Clamshell"), walkMinutes = null, restSec = null)
+        fun of(mode: TodayMode) = StartOptions.of(loaded.copy(plan = plan(mode).copy(express = express)))
+        assertThat(of(TodayMode.TRAIN)).containsExactly(PLANNED_TODAY, EXPRESS, FREE).inOrder()
+        assertThat(of(TodayMode.REST)).containsExactly(PLANNED_NEXT, EXPRESS, FREE).inOrder()
+        assertThat(of(TodayMode.DONE)).containsExactly(FREE)
     }
 
     @Test fun doneToday() {

@@ -68,6 +68,7 @@ import com.company.gymme.history.HistoryScreen
 import com.company.gymme.history.HistoryViewModel
 import com.company.gymme.history.SessionDetailScreen
 import com.company.gymme.history.SessionDetailViewModel
+import com.company.gymme.home.ExpressSheet
 import com.company.gymme.home.HomeScreen
 import com.company.gymme.home.HomeViewModel
 import com.company.gymme.home.StartOption
@@ -152,6 +153,7 @@ fun MainTabs() {
         }
         launch.consumed()
     }
+    var expressOpen by rememberSaveable { mutableStateOf(false) }
     var startSheetOpen by rememberSaveable { mutableStateOf(false) }
     // Ignores a tap from the bar or the sheet while the current screen is already leaving.
     val canNavigate: () -> Boolean = { navController.currentBackStackEntry?.isResumed() == true }
@@ -213,6 +215,7 @@ fun MainTabs() {
                     today = today,
                     home = homeVm.uiState.collectAsStateWithLifecycle().value,
                     onStartPlanned = { todayVm.startPlanned(toWorkout) },
+                    onExpress = { expressOpen = true },
                     onPlace = todayVm::selectPlace,
                     onResume = toWorkout,
                     onGetPlan = getPlan,
@@ -309,7 +312,12 @@ fun MainTabs() {
             composable<Route.Workout> { entry ->
                 val route = entry.toRoute<Route.Workout>()
                 val vm = hiltViewModel<WorkoutViewModel>()
+                val noticePermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { vm.onRestNoticeAnswered() }
                 LaunchedEffect(Unit) { vm.refreshLanguage() }
+                LifecycleResumeEffect(vm) {
+                    vm.refreshRestNotice()
+                    onPauseOrDispose { }
+                }
                 val toToday: () -> Unit = { navController.popBackStack(Route.Today, inclusive = false) }
                 WorkoutScreen(
                     state = vm.uiState.collectAsStateWithLifecycle().value,
@@ -327,6 +335,11 @@ fun MainTabs() {
                         if (entry.isResumed()) navController.navigate(Route.WorkoutExercise(route.sessionId, slot))
                     },
                     onDoLater = vm::doLater,
+                    onReplace = vm::openSwap,
+                    onPickSwap = vm::pickSwap,
+                    onCloseSwap = vm::closeSwap,
+                    onAllowRestNotice = { noticePermission.launch(Manifest.permission.POST_NOTIFICATIONS) },
+                    onRefuseRestNotice = vm::onRestNoticeAnswered,
                     onDone = toToday,
                     onGone = toToday,
                 )
@@ -690,9 +703,29 @@ fun MainTabs() {
         )
     }
 
+    // Shown before it starts: what the short session keeps and leaves out.
+    val express = today.plan?.express.takeIf { StartOption.EXPRESS in startOptions }
+    // Right after a rotation the current screen is not known yet: nothing closes then.
+    val screenKnown = currentDestination != null
+    LaunchedEffect(express == null, barShown, today.loading, screenKnown) {
+        if (screenKnown && !today.loading && (express == null || !barShown)) expressOpen = false
+    }
+    if (expressOpen && barShown && express != null) {
+        ExpressSheet(
+            preview = express,
+            onStart = {
+                if (canNavigate()) {
+                    expressOpen = false
+                    todayVm.startExpress(toWorkout)
+                }
+            },
+            onDismiss = { expressOpen = false },
+        )
+    }
+
     // Closed once nothing is left to choose (a session started elsewhere, or the bar is gone).
     val sheetShown = startSheetOpen && barShown && startOptions.isNotEmpty() && StartOption.RESUME !in startOptions
-    LaunchedEffect(sheetShown) { if (!sheetShown) startSheetOpen = false }
+    LaunchedEffect(sheetShown, screenKnown) { if (screenKnown && !sheetShown) startSheetOpen = false }
     if (sheetShown) {
         StartSheet(
             options = startOptions,
@@ -705,6 +738,7 @@ fun MainTabs() {
                     startSheetOpen = false
                     when (option) {
                         StartOption.PLANNED_TODAY, StartOption.PLANNED_NEXT -> todayVm.startPlanned(toWorkout)
+                        StartOption.EXPRESS -> expressOpen = true
                         StartOption.FREE -> todayVm.start(toWorkout)
                         StartOption.GET_PLAN -> getPlan()
                         StartOption.RESUME -> today.active?.let { toWorkout(it.id) }

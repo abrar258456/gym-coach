@@ -12,15 +12,18 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -78,6 +81,7 @@ fun HomeScreen(
     today: TodayUiState,
     home: HomeUiState,
     onStartPlanned: () -> Unit,
+    onExpress: () -> Unit,
     onPlace: (Place) -> Unit,
     onResume: (String) -> Unit,
     onGetPlan: () -> Unit,
@@ -103,7 +107,7 @@ fun HomeScreen(
         if (!home.loading) item(key = "header") { Header(home, locale, onOpenProfile) }
         if (!today.loading) {
             item(key = "session") {
-                SessionCard(today, home.sex, locale, zone, onStartPlanned, onPlace, onResume, onGetPlan, onReviewPlan)
+                SessionCard(today, home.sex, locale, zone, onStartPlanned, onExpress, onPlace, onResume, onGetPlan, onReviewPlan)
             }
             // The conflict card already asks for a review; the next block is built from the current profile, so
             // its card also stands for a changed profile.
@@ -215,6 +219,7 @@ private fun SessionCard(
     locale: Locale,
     zone: ZoneId,
     onStartPlanned: () -> Unit,
+    onExpress: () -> Unit,
     onPlace: (Place) -> Unit,
     onResume: (String) -> Unit,
     onGetPlan: () -> Unit,
@@ -233,7 +238,7 @@ private fun SessionCard(
             PrimaryButton(stringResource(R.string.today_review_plan), onReviewPlan, Modifier.fillMaxWidth().padding(top = 12.dp))
         }
         plan != null -> when (plan.mode) {
-            TodayMode.TRAIN -> TrainHero(plan, sex, today.weekGuide?.dose, today.place, onPlace, onStartPlanned)
+            TodayMode.TRAIN -> TrainHero(plan, sex, today.weekGuide?.dose, today.place, onPlace, onStartPlanned, onExpress)
             TodayMode.REST, TodayMode.DONE -> RestOrDoneCard(plan, onStartPlanned)
         }
         today.needsStarterPlan -> GetPlanHero(today.checkingPlan, onGetPlan)
@@ -282,6 +287,7 @@ private fun TrainHero(
     place: Place,
     onPlace: (Place) -> Unit,
     onStart: () -> Unit,
+    onExpress: () -> Unit,
 ) {
     HeroCard(Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.home_session_label), style = MaterialTheme.typography.labelLarge)
@@ -328,6 +334,13 @@ private fun TrainHero(
             onHero = true,
         )
         HeroButton(stringResource(R.string.home_start), onStart, Modifier.fillMaxWidth().padding(top = 12.dp))
+        if (plan.express != null) {
+            TextButton(
+                onClick = onExpress,
+                colors = ButtonDefaults.textButtonColors(contentColor = GymTheme.colors.onAccent),
+                modifier = Modifier.fillMaxWidth().padding(top = 4.dp).heightIn(min = 52.dp),
+            ) { Text(stringResource(R.string.express_hero), style = MaterialTheme.typography.labelLarge) }
+        }
     }
 }
 

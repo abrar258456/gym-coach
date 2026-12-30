@@ -9,6 +9,7 @@ import com.company.gymme.data.exercise.ExerciseRepository
 import com.company.gymme.data.profile.Clock
 import com.company.gymme.data.workout.WorkoutRepository
 import com.company.gymme.exercise.model.Equipment
+import com.company.gymme.exercise.model.Exercise
 import com.company.gymme.locale.AppLocaleManager
 import com.company.gymme.locale.SystemLanguageProvider
 import com.company.gymme.locale.toProfileLanguage
@@ -41,6 +42,8 @@ data class WorkoutExerciseRow(
     val stopped: Boolean,
     /** A working exercise with no set yet that is not last: it can wait until the end of the session. */
     val canDoLater: Boolean = false,
+    /** A working exercise with no set yet: another one can take its place for today. */
+    val canReplace: Boolean = false,
 )
 
 data class FinishSummary(val minutes: Int, val exercises: Int, val sets: Int)
@@ -55,6 +58,11 @@ data class WorkoutUiState(
     val confirmDiscard: Boolean = false,
     val confirmEmptyFinish: Boolean = false,
     val summary: FinishSummary? = null,
+    /** Alternatives for the row being replaced; null while the list is closed, empty when nothing fits. */
+    val swapOptions: List<Exercise>? = null,
+    val language: String = "en",
+    /** Offers, once, to show the rest timer as a notification. */
+    val askRestNotice: Boolean = false,
     /** The session no longer exists or is finished: the screen leaves. */
     val gone: Boolean = false,
 )
@@ -64,14 +72,20 @@ private data class Overlay(
     val confirmDiscard: Boolean = false,
     val confirmEmptyFinish: Boolean = false,
     val summary: FinishSummary? = null,
+    val swap: Swap? = null,
 )
+
+/** The row being replaced and what can take its place. */
+private data class Swap(val slot: Int, val options: List<Exercise>)
 
 @HiltViewModel
 class WorkoutViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val workouts: WorkoutRepository,
     exercises: ExerciseRepository,
+    private val swaps: SwapFinder,
     private val restTimer: RestTimer,
+    private val restPermission: RestPermission,
     private val clock: Clock,
     private val localeManager: AppLocaleManager,
     private val system: SystemLanguageProvider,
@@ -93,8 +107,8 @@ class WorkoutViewModel @Inject constructor(
         exercises.observeAll(),
         restTimer.remaining(),
         ticker,
-        combine(overlay, language, ::Pair),
-    ) { session, library, rest, now, (over, lang) ->
+        combine(overlay, language, restPermission.ask, ::Triple),
+    ) { session, library, rest, now, (over, lang, askNotice) ->
         if (session == null || session.finishedAt != null) {
             // A finished session keeps the screen while its summary is shown.
             return@combine WorkoutUiState(loading = false, summary = over.summary, gone = over.summary == null)
@@ -118,6 +132,8 @@ class WorkoutViewModel @Inject constructor(
                     stopped = e.stopped,
                     canDoLater = sets == 0 && e.slot != lastSlot &&
                         !WorkoutDefaults.isWarmup(session.exercises, e.slot),
+                    canReplace = sets == 0 && !e.stopped && exercise != null && !WorkoutDefaults.isCardio(exercise) &&
+                        !WorkoutDefaults.isWarmup(session.exercises, e.slot),
                 )
             },
             rest = if (session.manual) null else rest,
@@ -125,6 +141,9 @@ class WorkoutViewModel @Inject constructor(
             confirmDiscard = over.confirmDiscard,
             confirmEmptyFinish = over.confirmEmptyFinish,
             summary = over.summary,
+            swapOptions = over.swap?.options,
+            language = lang,
+            askRestNotice = askNotice && !session.manual,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), WorkoutUiState())
 
@@ -135,6 +154,7 @@ class WorkoutViewModel @Inject constructor(
 
     private var finishJob: Job? = null
     private var laterJob: Job? = null
+    private var swapJob: Job? = null
 
     /** Finishes the workout; calls while finishing or after the summary is shown are ignored. */
     fun finish() {
@@ -178,6 +198,44 @@ class WorkoutViewModel @Inject constructor(
             }
         }
     }
+
+    /** Lists what can take the place of the exercise in [slot] (its machine is busy). */
+    fun openSwap(slot: Int) {
+        if (swapJob?.isActive == true) return
+        swapJob = viewModelScope.launch {
+            try {
+                val options = swaps.options(sessionId, slot, language.value) ?: return@launch
+                overlay.update { it.copy(swap = Swap(slot, options)) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Could not list alternatives", e)
+            }
+        }
+    }
+
+    fun closeSwap() = overlay.update { it.copy(swap = null) }
+
+    /** Puts [exerciseId] in the row of the open list, for this session only; the list closes at once. */
+    fun pickSwap(exerciseId: String) {
+        val slot = overlay.value.swap?.slot ?: return
+        closeSwap()
+        swapJob = viewModelScope.launch {
+            try {
+                workouts.replaceExercise(sessionId, slot, exerciseId)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Could not swap to $exerciseId", e)
+            }
+        }
+    }
+
+    /** The screen is shown again. */
+    fun refreshRestNotice() = restPermission.refresh()
+
+    /** The rest notification card was answered, either way: it never comes back. */
+    fun onRestNoticeAnswered() = restPermission.answered()
 
     fun requestDiscard() = overlay.update { it.copy(confirmDiscard = true) }
 

@@ -11,6 +11,7 @@ import com.company.gymme.data.profile.Clock
 import com.company.gymme.data.sync.SyncScheduler
 import com.company.gymme.exercise.model.Exercise
 import com.company.gymme.exercise.model.Measure
+import com.company.gymme.plan.model.ExpressSession
 import com.company.gymme.plan.model.Plan
 import com.company.gymme.plan.model.PlanDayVariant
 import com.company.gymme.plan.model.PlanExercise
@@ -83,7 +84,8 @@ class WorkoutRepository @Inject constructor(
      * itself never changes. At the gym the day's finisher walk, when it has one, is the last row: its own single
      * timed set, no rest after it, never changed by the week's dose. It is left out when it no longer suits
      * [profile] (LOSE_FAT is no longer a goal, or an injury in its `avoidIf`); without a [profile] the plan's walk
-     * is kept. Home sessions have no finisher. Returns the id of the session already in progress instead, if there
+     * is kept. Home sessions have no finisher. An [express] session is the short version of all that
+     * ([ExpressSession]), without the walk, and counts as the same plan day. Returns the id of the session already in progress instead, if there
      * is one.
      * @throws IllegalArgumentException at HOME with neither a [homeDay] nor a stored home variant: the gym day
      * may hold machines, so it never becomes a home session.
@@ -95,6 +97,7 @@ class WorkoutRepository @Inject constructor(
         place: Place = Place.GYM,
         homeDay: PlanDayVariant? = null,
         profile: Profile? = null,
+        express: Boolean = false,
     ): String {
         val gymDay = plan.days[dayIndex]
         val day = when (place) {
@@ -106,10 +109,17 @@ class WorkoutRepository @Inject constructor(
         }
         val firstPlanStart = db.planDao().firstStartEpochDay(uid)?.let(LocalDate::ofEpochDay)
         val guide = WeekGuide.forPlan(plan, today(clock.now()), firstPlanStart)
-        val exercises = guide?.dose?.applyTo(day.exercises) ?: day.exercises
+        val full = guide?.dose?.applyTo(day.exercises) ?: day.exercises
+        val exercises = if (express) {
+            val library = (day.exercises.map { it.exerciseId } + day.warmup).distinct()
+                .mapNotNull { db.exerciseDao().get(it)?.toDomain() }.associateBy { it.id }
+            ExpressSession.of(PlanDayVariant(day.warmup, full), library, profile)?.exercises ?: full
+        } else {
+            full
+        }
         val working = exercises.map { Target(it.exerciseId, it.sets, it.reps, it.restSec) }
         val finisher = gymDay.finisher
-            ?.takeIf { place == Place.GYM && finisherSuits(it, profile) }
+            ?.takeIf { !express && place == Place.GYM && finisherSuits(it, profile) }
             ?.let { Target(it.exerciseId, it.sets, it.reps, null) }
         return start(uid, planDayId(plan.id, dayIndex), warmup + working + listOfNotNull(finisher), place)
     }
@@ -212,6 +222,23 @@ class WorkoutRepository @Inject constructor(
         )
         touch(session)
         slot
+    }
+
+    /**
+     * Puts [exerciseId] in the place of the exercise in [slot] for this session only (its machine is busy), with the
+     * same sets and rest, and its reps as in [insertAfter]. Returns false, changing nothing, when the slot already
+     * has a set or is a warm-up move.
+     */
+    suspend fun replaceExercise(sessionId: String, slot: Int, exerciseId: String): Boolean = db.withTransaction {
+        val session = inProgress(sessionId)
+        val row = session.exercises.first { it.slot == slot }
+        if (session.sets.any { it.slot == slot } || WorkoutDefaults.isWarmup(session.toDomain().exercises, slot)) {
+            return@withTransaction false
+        }
+        val reps = row.targetReps?.let { inheritedReps(it, db.exerciseDao().get(exerciseId)?.toDomain()) }
+        dao.upsertExercises(listOf(row.copy(exerciseId = exerciseId, targetReps = reps)))
+        touch(session)
+        true
     }
 
     /**

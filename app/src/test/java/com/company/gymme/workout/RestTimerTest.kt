@@ -20,7 +20,22 @@ class RestTimerTest {
         }
     }
 
-    private fun TestScope.timer(alert: RestAlert) = RestTimer({ testScheduler.currentTime }, alert)
+    private class FakeShade(private val savedEnd: Long? = null) : RestShade {
+        val calls = mutableListOf<String>()
+        override fun saved() = savedEnd
+        override fun running(endsAt: Long) {
+            calls += "running $endsAt"
+        }
+        override fun stopped() {
+            calls += "stopped"
+        }
+        override fun over() {
+            calls += "over"
+        }
+    }
+
+    private fun TestScope.timer(alert: RestAlert, shade: RestShade = RestShade.None) =
+        RestTimer({ testScheduler.currentTime }, shade, alert)
 
     @Test
     fun countsDownAndAlertsOnce() = runTest {
@@ -122,5 +137,87 @@ class RestTimerTest {
         job.cancel()
         assertNull(timer.endsAt.value)
         assertEquals(1, alert.count)
+    }
+
+    @Test
+    fun theShadeFollowsStartExtendAndSkip() = runTest {
+        val shade = FakeShade()
+        val timer = timer(CountingAlert(), shade)
+        timer.start(60)
+        timer.extend(30)
+        timer.skip()
+        assertEquals(listOf("running 60000", "running 90000", "stopped"), shade.calls)
+    }
+
+    @Test
+    fun theAlarmEndsARestNobodyWatches() = runTest {
+        val alert = CountingAlert()
+        val shade = FakeShade()
+        val timer = timer(alert, shade)
+        timer.start(60)
+        advanceTimeBy(60_500)
+        timer.endReached(60_000)
+        // A second delivery finds nothing to end.
+        timer.endReached(60_000)
+        assertEquals(1, alert.count)
+        assertNull(timer.endsAt.value)
+        assertEquals(listOf("running 60000", "over"), shade.calls)
+    }
+
+    @Test
+    fun theAlarmIsSilentOnceTheScreenAlerted() = runTest {
+        val alert = CountingAlert()
+        val shade = FakeShade()
+        val timer = timer(alert, shade)
+        timer.start(2)
+        val job = launch { timer.remaining().collect { } }
+        advanceUntilIdle()
+        job.cancel()
+        timer.endReached(2_000)
+        assertEquals(1, alert.count)
+        assertEquals(listOf("running 2000", "over"), shade.calls)
+    }
+
+    @Test
+    fun theAlarmOfAnExtendedRestIsIgnored() = runTest {
+        val alert = CountingAlert()
+        val timer = timer(alert)
+        timer.start(60)
+        advanceTimeBy(59_000)
+        timer.extend(30)
+        advanceTimeBy(1_500)
+        timer.endReached(60_000)
+        assertEquals(0, alert.count)
+        assertEquals(90_000L, timer.endsAt.value)
+    }
+
+    @Test
+    fun aRestSavedBeforeTheAppWasClosedGoesOn() = runTest {
+        val alert = CountingAlert()
+        val shade = FakeShade(savedEnd = 40_000)
+        val timer = timer(alert, shade)
+        advanceTimeBy(43_000)
+        timer.endReached(40_000)
+        assertEquals(1, alert.count)
+        assertEquals(listOf("running 40000", "over"), shade.calls)
+    }
+
+    @Test
+    fun aVeryLateAlarmStaysSilent() = runTest {
+        val alert = CountingAlert()
+        val shade = FakeShade(savedEnd = 40_000)
+        val timer = timer(alert, shade)
+        advanceTimeBy(40_000 + 60_001)
+        timer.endReached(40_000)
+        assertEquals(0, alert.count)
+        assertEquals(listOf("running 40000", "stopped"), shade.calls)
+    }
+
+    @Test
+    fun extendDoesNothingOnceTheRestIsOver() = runTest {
+        val timer = timer(CountingAlert(), FakeShade(savedEnd = 1_000))
+        advanceTimeBy(5_000)
+        timer.extend(30)
+        assertEquals(1_000L, timer.endsAt.value)
     }
 }

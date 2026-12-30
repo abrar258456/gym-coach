@@ -70,6 +70,10 @@ fun StartSheet(
                         stringResource(R.string.start_planned_next),
                         dayName?.let { stringResource(R.string.start_planned_next_sub, it) },
                     ) { onPick(option) }
+                    StartOption.EXPRESS -> SheetRow(
+                        stringResource(R.string.express_title),
+                        stringResource(R.string.express_sub),
+                    ) { onPick(option) }
                     StartOption.FREE -> SheetRow(stringResource(R.string.start_free), stringResource(R.string.start_free_sub)) {
                         onPick(option)
                     }

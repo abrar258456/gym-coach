@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import com.company.gymme.ui.kit.GymCard
+import com.company.gymme.ui.kit.QuietButton
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -62,6 +63,11 @@ fun WorkoutScreen(
     onAddExercise: () -> Unit,
     onOpenExercise: (slot: Int) -> Unit,
     onDoLater: (slot: Int) -> Unit,
+    onReplace: (slot: Int) -> Unit,
+    onPickSwap: (exerciseId: String) -> Unit,
+    onCloseSwap: () -> Unit,
+    onAllowRestNotice: () -> Unit,
+    onRefuseRestNotice: () -> Unit,
     onDone: () -> Unit,
     onGone: () -> Unit,
     modifier: Modifier = Modifier,
@@ -121,11 +127,17 @@ fun WorkoutScreen(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                if (state.askRestNotice) item(key = "rest_notice") { RestNoticeCard(onAllowRestNotice, onRefuseRestNotice) }
                 if (state.rows.isEmpty()) {
                     item { Text(stringResource(R.string.workout_empty), style = MaterialTheme.typography.bodyLarge) }
                 }
                 items(state.rows, key = { it.slot }) { row ->
-                    ExerciseCard(row, onClick = { onOpenExercise(row.slot) }, onDoLater = { onDoLater(row.slot) })
+                    ExerciseCard(
+                        row,
+                        onClick = { onOpenExercise(row.slot) },
+                        onDoLater = { onDoLater(row.slot) },
+                        onReplace = { onReplace(row.slot) },
+                    )
                 }
                 item {
                     Button(
@@ -137,6 +149,7 @@ fun WorkoutScreen(
         }
     }
 
+    state.swapOptions?.let { SwapDialog(it, state.language, onPickSwap, onCloseSwap, onBackToWorkout = onCloseSwap) }
     if (state.confirmDiscard) {
         ConfirmDialog(
             title = R.string.workout_discard_title,
@@ -181,29 +194,56 @@ fun WorkoutScreen(
 }
 
 @Composable
-private fun ExerciseCard(row: WorkoutExerciseRow, onClick: () -> Unit, onDoLater: () -> Unit) {
+private fun ExerciseCard(row: WorkoutExerciseRow, onClick: () -> Unit, onDoLater: () -> Unit, onReplace: () -> Unit) {
     GymCard(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.Top) {
             ExerciseCardText(row, Modifier.weight(1f))
-            if (row.canDoLater) DoLaterMenu(onDoLater)
+            if (row.canDoLater || row.canReplace) RowMenu(row, onDoLater, onReplace)
         }
     }
 }
 
-/** The row's "⋯" menu; its one action moves the exercise to the end of the session. */
+/** The row's "⋯" menu: move the exercise to the end of the session, or replace it for today. */
 @Composable
-private fun DoLaterMenu(onDoLater: () -> Unit) {
+private fun RowMenu(row: WorkoutExerciseRow, onDoLater: () -> Unit, onReplace: () -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }, modifier = Modifier.defaultMinSize(52.dp, 52.dp)) {
             Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.cd_more_options))
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.busy_later)) },
-                onClick = { open = false; onDoLater() },
-                modifier = Modifier.defaultMinSize(minHeight = 52.dp),
-            )
+            if (row.canDoLater) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.busy_later)) },
+                    onClick = { open = false; onDoLater() },
+                    modifier = Modifier.defaultMinSize(minHeight = 52.dp),
+                )
+            }
+            if (row.canReplace) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.busy_replace)) },
+                    onClick = { open = false; onReplace() },
+                    modifier = Modifier.defaultMinSize(minHeight = 52.dp),
+                )
+            }
+        }
+    }
+}
+
+/** Offers the rest timer as a notification, once; the vibration at the end works without it. */
+@Composable
+private fun RestNoticeCard(onAllow: () -> Unit, onRefuse: () -> Unit) {
+    GymCard(Modifier.fillMaxWidth()) {
+        Text(stringResource(R.string.rest_notice_title), style = MaterialTheme.typography.titleMedium)
+        Text(
+            stringResource(R.string.rest_notice_body),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+        Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            QuietButton(stringResource(R.string.plan_not_now), onRefuse, Modifier.weight(1f))
+            QuietButton(stringResource(R.string.rest_notice_allow), onAllow, Modifier.weight(1f))
         }
     }
 }

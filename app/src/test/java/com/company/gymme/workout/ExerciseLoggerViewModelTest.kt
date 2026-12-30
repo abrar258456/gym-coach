@@ -134,7 +134,8 @@ class ExerciseLoggerViewModelTest {
         exercises.ensureLoaded()
         return vmScope.create {
             ExerciseLoggerViewModel(
-                SavedStateHandle(mapOf("sessionId" to "s1", "slot" to slot)), workouts, exercises, profiles, machines,
+                SavedStateHandle(mapOf("sessionId" to "s1", "slot" to slot)), workouts, exercises, profiles,
+                SwapFinder(workouts, exercises, profiles, machines),
                 learningPhase, timer, clock, FakeLocaleManager(AppLanguage.ENGLISH), SystemLanguageProvider { "en" },
             )
         }
@@ -894,6 +895,18 @@ class ExerciseLoggerViewModelTest {
         assertThat(vm.await { !it.busySheet }.busySheet).isFalse()
     }
 
+    @Test fun painStopsTheRunningRest() = runTest {
+        seedSession("bench")
+        val vm = newViewModel()
+        vm.loaded()
+        vm.onWeight("20")
+        vm.logWith(Effort.GOOD)
+        vm.await { it.sets.size == 1 && it.rest != null && !it.choosingEffort }
+        vm.logWith(Effort.PAIN)
+        vm.await { it.stopped && it.rest == null }
+        assertThat(timer.endsAt.value).isNull()
+    }
+
     @Test fun doLaterIgnoredOnceASetIsLogged() = runTest {
         seedSession("bench", "fly")
         val vm = newViewModel()
@@ -926,10 +939,17 @@ class ExerciseLoggerViewModelTest {
         assertThat(state.swapOptions!!.map { it.id }).contains("db_press")
         val opened = mutableListOf<Int>()
         vm.pickSwap("db_press") { opened += it }
-        withContext(Dispatchers.Default) { withTimeout(5_000) { while (opened.isEmpty()) delay(10) } }
+        // It takes the place of the busy one, in the same slot, and this screen goes on with it.
+        val swapped = vm.await { !it.loading && it.exercise?.id == "db_press" }
+        assertThat(opened).isEmpty()
+        assertThat(swapped.swapOptions).isNull()
+        assertThat(swapped.weightText).isEmpty()
+        assertThat(swapped.repsText).isEqualTo("8")
+        vm.onWeight("6")
+        vm.logWith(Effort.GOOD)
+        assertThat(vm.await { it.sets.size == 1 }.sets.single().exerciseId).isEqualTo("db_press")
         val session = workouts.observeSession("s1").first()!!
-        assertThat(session.exercises.map { it.exerciseId }).containsExactly("bench", "db_press").inOrder()
-        assertThat(session.exercises.last().targetSets).isEqualTo(3)
+        assertThat(session.exercises).containsExactly(SessionExercise(0, 0, "db_press", false, 3, "8-12", 90))
         // The plan never changes.
         assertThat(plans.observeActive("u1").first()).isEqualTo(plan)
         assertThat(vmScope.db.planDao().get(plan.id)!!.syncState).isEqualTo(SyncState.SYNCED)

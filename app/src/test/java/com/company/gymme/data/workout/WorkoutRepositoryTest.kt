@@ -323,6 +323,29 @@ class WorkoutRepositoryTest {
         assertThat(repo.observeActive("u1").first()).isNull()
     }
 
+    @Test fun replaceExerciseKeepsTheSlotAndAdaptsTheReps() = runTest {
+        ExerciseRepository(db.exerciseDao()) { repoFile("library/exercises.json").readText() }.ensureLoaded()
+        db.seed(
+            WorkoutSession(
+                id = "s", uid = "u1", planDayId = "p#0", startedAt = 1000, finishedAt = null, updatedAt = 1000,
+                exercises = listOf(
+                    SessionExercise(0, 0, "cat_cow", false, 1, "10", null),
+                    SessionExercise(1, 1, "goblet_squat", false, 3, "8-12", 90),
+                    SessionExercise(2, 2, "dead_bug", false, 3, "10-12/side", 45),
+                ),
+                sets = emptyList(),
+            ),
+        )
+        assertThat(repo.replaceExercise("s", 1, "reverse_lunge")).isTrue()
+        assertThat(session("s").exercises[1]).isEqualTo(SessionExercise(1, 1, "reverse_lunge", false, 3, "10-12/side", 90))
+        assertThat(session("s").exercises).hasSize(3)
+        // Neither a warm-up move nor an exercise with a set.
+        assertThat(repo.replaceExercise("s", 0, "glute_bridge")).isFalse()
+        repo.logSet("s", 2, input, Effort.GOOD)
+        assertThat(repo.replaceExercise("s", 2, "plank")).isFalse()
+        assertThat(session("s").exercises.map { it.exerciseId }).containsExactly("cat_cow", "reverse_lunge", "dead_bug").inOrder()
+    }
+
     @Test fun insertAfterInheritsTheTarget() = runTest {
         ExerciseRepository(db.exerciseDao()) { repoFile("library/exercises.json").readText() }.ensureLoaded()
         db.seed(

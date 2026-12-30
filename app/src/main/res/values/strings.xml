@@ -13,6 +13,13 @@
     <string name="start_planned_next_sub">%1$s · rest day today</string>
     <string name="start_free">Free session</string>
     <string name="start_free_sub">Choose your exercises as you go</string>
+    <string name="express_title">20-minute session</string>
+    <string name="express_sub">The essentials when you are short on time</string>
+    <string name="express_hero">Short on time? 20-minute session</string>
+    <string name="express_body">About %1$s min, warm-up included. Today only: your plan does not change.</string>
+    <string name="express_removed_title">Left out today</string>
+    <string name="express_rest">Rest: %1$s at most</string>
+    <string name="express_start">Start</string>
     <string name="programme_week">Week %1$s of %2$s</string>
     <string name="programme_day_meta">%1$s · %2$s · about %3$s min</string>
     <string name="programme_next_badge">Next</string>
@@ -291,6 +298,12 @@
     <string name="rest_left">%1$s left</string>
     <string name="rest_extend">+30 s</string>
     <string name="rest_skip">Skip</string>
+    <string name="rest_channel">Rest timer</string>
+    <string name="rest_over_title">Rest is over</string>
+    <string name="rest_over_text">Time for your next set.</string>
+    <string name="rest_notice_title">See the rest timer on the locked screen</string>
+    <string name="rest_notice_body">A notification counts down your rest, with +30 s and Skip. Your phone vibrates at the end either way.</string>
+    <string name="rest_notice_allow">Allow</string>
     <string name="pick_title">Add exercise</string>
     <string name="pick_avoid_title">Marked to avoid</string>
     <string name="pick_avoid_body">This exercise is marked to avoid for %1$s. Add anyway?</string>

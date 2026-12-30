@@ -35,6 +35,12 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
+import com.company.gymme.data.gym.GymMachineRepository
+import com.company.gymme.data.gym.MachinePhotos
+import com.company.gymme.data.profile.ProfileRepository
+import com.company.gymme.testing.FakeGymMachineRemote
+import com.company.gymme.testing.FakeProfileRemote
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -50,6 +56,15 @@ class WorkoutViewModelTest {
     private lateinit var workouts: WorkoutRepository
     private lateinit var exercises: ExerciseRepository
     private lateinit var timer: RestTimer
+    private lateinit var profiles: ProfileRepository
+    private lateinit var machines: GymMachineRepository
+    private val restPermission = object : RestPermission {
+        override val ask = MutableStateFlow(false)
+        override fun refresh() = Unit
+        override fun answered() {
+            ask.value = false
+        }
+    }
     private val now = 1_000L + 65_000L
     private val clock = Clock { now }
 
@@ -67,6 +82,14 @@ class WorkoutViewModelTest {
         )
         exercises = ExerciseRepository(vmScope.db.exerciseDao()) { LIBRARY }
         timer = RestTimer(clock) { }
+        val sync = SyncScheduler(WorkManager.getInstance(context))
+        profiles = ProfileRepository(vmScope.db.profileDao(), vmScope.db.onboardingDraftDao(), FakeProfileRemote(), sync, clock)
+        val noPhotos = object : MachinePhotos {
+            override fun dirFor(machineId: String) = error("No photos in these tests")
+            override fun deleteFor(machineId: String) = Unit
+            override fun deleteAll() = Unit
+        }
+        machines = GymMachineRepository(vmScope.db.gymMachineDao(), vmScope.db, noPhotos, FakeGymMachineRemote(), sync, clock)
     }
 
     @After fun tearDown() {
@@ -78,7 +101,8 @@ class WorkoutViewModelTest {
         exercises.ensureLoaded()
         return vmScope.create {
             WorkoutViewModel(
-                SavedStateHandle(mapOf("sessionId" to id)), workouts, exercises, timer, clock,
+                SavedStateHandle(mapOf("sessionId" to id)), workouts, exercises,
+                SwapFinder(workouts, exercises, profiles, machines), timer, restPermission, clock,
                 FakeLocaleManager(AppLanguage.ENGLISH), SystemLanguageProvider { "en" },
             )
         }
@@ -175,6 +199,57 @@ class WorkoutViewModelTest {
         withContext(Dispatchers.Default) { delay(200) }
         val session = workouts.observeSession("s1").first()!!
         assertThat(session.exercises.map { it.exerciseId }).containsExactly("bench", "plank").inOrder()
+    }
+
+    @Test fun replaceOnlyForWorkingExercisesWithoutASet() = runTest {
+        vmScope.db.seed(
+            sampleSession(finishedAt = null).copy(
+                exercises = listOf(
+                    SessionExercise(0, 0, "plank", false, targetSets = 1, targetReps = "30s"),
+                    SessionExercise(1, 1, "bench", false, targetSets = 3, targetReps = "8-12", restSec = 90),
+                    SessionExercise(2, 2, "plank", false, targetSets = 3, targetReps = "30s", restSec = 45),
+                    SessionExercise(3, 3, "bench", false),
+                ),
+                sets = listOf(set(2, "plank", 1)),
+            ),
+        )
+        val state = newViewModel().await { !it.loading && it.rows.last().name == "Bench press" }
+        // The last row offers it too: only "do it later" makes no sense there.
+        assertThat(state.rows.map { it.canReplace }).containsExactly(false, true, false, true).inOrder()
+    }
+
+    @Test fun pickSwapReplacesTheRowInPlace() = runTest {
+        vmScope.db.seed(
+            sampleSession(finishedAt = null).copy(
+                exercises = listOf(
+                    SessionExercise(0, 0, "bench", false, targetSets = 3, targetReps = "8-12", restSec = 90),
+                    SessionExercise(1, 1, "plank", false),
+                ),
+                sets = emptyList(),
+            ),
+        )
+        val vm = newViewModel()
+        vm.await { !it.loading }
+        vm.openSwap(0)
+        assertThat(vm.await { it.swapOptions != null }.swapOptions!!.map { it.id }).containsExactly("push_up")
+        vm.pickSwap("push_up")
+        val state = vm.await { it.rows.firstOrNull()?.exerciseId == "push_up" }
+        assertThat(state.swapOptions).isNull()
+        assertThat(state.rows.map { it.slot }).containsExactly(0, 1).inOrder()
+        assertThat(state.rows[0].targetSets).isEqualTo(3)
+        // Nothing is open any more: a stray second pick changes nothing.
+        vm.pickSwap("bench")
+        withContext(Dispatchers.Default) { delay(200) }
+        assertThat(workouts.observeSession("s1").first()!!.exercises[0].exerciseId).isEqualTo("push_up")
+    }
+
+    @Test fun theRestNoticeIsOfferedUntilAnswered() = runTest {
+        restPermission.ask.value = true
+        vmScope.db.seed(sampleSession(finishedAt = null))
+        val vm = newViewModel()
+        vm.await { it.askRestNotice }
+        vm.onRestNoticeAnswered()
+        assertThat(vm.await { !it.askRestNotice }.loading).isFalse()
     }
 
     @Test fun finishWithSetsShowsSummary() = runTest {
@@ -290,7 +365,7 @@ class WorkoutViewModelTest {
             """.trimIndent()
 
         val LIBRARY = """{ "libraryVersion": 1, "exercises": [ ${
-            listOf(entry("bench", "MACHINE", "Bench press"), entry("plank", "MAT", "Plank")).joinToString(",")
+            listOf(entry("bench", "MACHINE", "Bench press"), entry("plank", "MAT", "Plank"), entry("push_up", "BODYWEIGHT", "Push-up")).joinToString(",")
         } ] }"""
     }
 }

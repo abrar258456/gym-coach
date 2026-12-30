@@ -6,7 +6,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.company.gymme.data.exercise.ExerciseRepository
-import com.company.gymme.data.gym.GymMachineRepository
 import com.company.gymme.data.profile.Clock
 import com.company.gymme.data.profile.ProfileRepository
 import com.company.gymme.data.workout.LearningPhase
@@ -25,7 +24,6 @@ import com.company.gymme.plan.model.RepsToken
 import com.company.gymme.plan.model.RepsTokens
 import com.company.gymme.workout.model.SessionExercise
 import com.company.gymme.profile.model.NumberInput
-import com.company.gymme.profile.model.Place
 import com.company.gymme.workout.model.Effort
 import com.company.gymme.workout.model.LoggedSet
 import com.company.gymme.workout.model.PastSession
@@ -33,10 +31,8 @@ import com.company.gymme.workout.model.ProgressionEngine
 import com.company.gymme.workout.model.ProgressionReason
 import com.company.gymme.workout.model.SetInput
 import com.company.gymme.workout.model.StartingLoad
-import com.company.gymme.workout.model.SwapCandidates
 import com.company.gymme.workout.model.WorkoutDefaults
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.text.Collator
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
@@ -134,7 +130,7 @@ class ExerciseLoggerViewModel @Inject constructor(
     private val workouts: WorkoutRepository,
     private val exercises: ExerciseRepository,
     private val profiles: ProfileRepository,
-    private val machines: GymMachineRepository,
+    private val swaps: SwapFinder,
     private val learningPhase: LearningPhase,
     private val restTimer: RestTimer,
     private val clock: Clock,
@@ -230,37 +226,40 @@ class ExerciseLoggerViewModel @Inject constructor(
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), LoggerUiState(language = language.value))
 
     init {
-        viewModelScope.launch {
-            try {
-                val session = workouts.observeSession(sessionId).first() ?: return@launch
-                val entry = session.exercises.firstOrNull { it.slot == slot } ?: return@launch
-                val found = exercises.get(entry.exerciseId)
-                if (found == null) {
-                    notFound.value = true
-                    return@launch
-                }
-                warmup = WorkoutDefaults.isWarmup(session.exercises, slot)
-                history = workouts.progressionHistory(session.uid, found.id, sessionId, warmup)
-                targetToken = entry.targetReps?.let(RepsTokens::parse)
-                targetSets = entry.targetSets
-                val profile = profiles.observe(session.uid).first()
-                // The equipment of the session's place: at home the home dumbbells, never the gym's.
-                val equipment = profile?.let { PlanRules.equipmentAt(it, session.place) }
-                dumbbellsMaxKg = equipment?.dumbbellsMaxKg
-                bodyweight = PlanRules.isBodyweightCapable(found.id) && dumbbellsMaxKg == null
-                val today = Instant.ofEpochMilli(clock.now()).atZone(ZoneId.systemDefault()).toLocalDate()
-                learning = LearningPhase.isLearning(learningPhase.learningPhaseStart(session.uid), today)
-                lighterWeek = workouts.isLighterWeek(session)
-                // A warm-up slot is not a working set: no working-set starting load there.
-                startingKg = profile?.takeIf { !warmup && history.none { it.sets.isNotEmpty() } }
-                    ?.let { StartingLoad.suggest(found, it.copy(availableEquipment = equipment), learning) }
-                exercise = found
-                prefill(found, session.sets.filter { it.slot == slot })
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                Log.w(TAG, "Could not load the exercise", e)
+        viewModelScope.launch { load() }
+    }
+
+    /** Reads the slot's exercise with its history and pre-fills the fields. */
+    private suspend fun load() {
+        try {
+            val session = workouts.observeSession(sessionId).first() ?: return
+            val entry = session.exercises.firstOrNull { it.slot == slot } ?: return
+            val found = exercises.get(entry.exerciseId)
+            if (found == null) {
+                notFound.value = true
+                return
             }
+            warmup = WorkoutDefaults.isWarmup(session.exercises, slot)
+            history = workouts.progressionHistory(session.uid, found.id, sessionId, warmup)
+            targetToken = entry.targetReps?.let(RepsTokens::parse)
+            targetSets = entry.targetSets
+            val profile = profiles.observe(session.uid).first()
+            // The equipment of the session's place: at home the home dumbbells, never the gym's.
+            val equipment = profile?.let { PlanRules.equipmentAt(it, session.place) }
+            dumbbellsMaxKg = equipment?.dumbbellsMaxKg
+            bodyweight = PlanRules.isBodyweightCapable(found.id) && dumbbellsMaxKg == null
+            val today = Instant.ofEpochMilli(clock.now()).atZone(ZoneId.systemDefault()).toLocalDate()
+            learning = LearningPhase.isLearning(learningPhase.learningPhaseStart(session.uid), today)
+            lighterWeek = workouts.isLighterWeek(session)
+            // A warm-up slot is not a working set: no working-set starting load there.
+            startingKg = profile?.takeIf { !warmup && history.none { it.sets.isNotEmpty() } }
+                ?.let { StartingLoad.suggest(found, it.copy(availableEquipment = equipment), learning) }
+            exercise = found
+            prefill(found, session.sets.filter { it.slot == slot })
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not load the exercise", e)
         }
     }
 
@@ -306,6 +305,8 @@ class ExerciseLoggerViewModel @Inject constructor(
                     it.copy(choosingEffort = false, showHow = if (saved.setNumber == 1) null else it.showHow)
                 }
                 if (effort == Effort.PAIN) {
+                    // No "time for your next set" from the rest before a painful one.
+                    restTimer.skip()
                     local.update { it.copy(painCardClosed = false) }
                 } else {
                     if (session?.manual != true) restSec?.let(restTimer::start)
@@ -375,33 +376,14 @@ class ExerciseLoggerViewModel @Inject constructor(
     }
 
     /**
-     * Lists alternatives for this exercise (stopped for pain, or its machine is busy): only what the session's
-     * place offers (at the gym the confirmed machines, at home no machine at all) and its equipment allows.
+     * Lists alternatives for this exercise ([SwapFinder]): stopped for pain, or its machine is busy.
      */
     fun openSwap() {
-        val stopped = exercise ?: return
+        if (exercise == null) return
         if (swapJob?.isActive == true) return
         swapJob = viewModelScope.launch {
             try {
-                val session = workouts.observeSession(sessionId).first() ?: return@launch
-                val profile = profiles.observe(session.uid).first()
-                val machineIds = if (session.place == Place.GYM) machines.exerciseIds(session.uid) else emptySet()
-                val available = exercises.observeAll().first().filter {
-                    if (profile != null) {
-                        PlanRules.suits(it, profile, machineIds, session.place)
-                    } else {
-                        PlanRules.isAvailable(it, null, machineIds, session.place)
-                    }
-                }
-                val lang = language.value
-                val options = SwapCandidates.pick(
-                    stopped = stopped,
-                    all = available,
-                    injuries = profile?.injuries.orEmpty(),
-                    inSession = session.exercises.map { it.exerciseId }.toSet(),
-                    nameOf = { it.name.forLanguage(lang) },
-                    collator = Collator.getInstance(Locale.forLanguageTag(lang)),
-                )
+                val options = swaps.options(sessionId, slot, language.value) ?: return@launch
                 local.update { it.copy(swapOptions = options) }
             } catch (e: CancellationException) {
                 throw e
@@ -414,7 +396,8 @@ class ExerciseLoggerViewModel @Inject constructor(
     fun closeSwap() = local.update { it.copy(swapOptions = null) }
 
     /**
-     * Inserts [exerciseId] right after this exercise and reports its slot. Only from the open list, which
+     * Puts [exerciseId] in the place of this exercise and shows it here; when this one already has a set (stopped
+     * for pain), inserts it right after and reports the new slot. Only from the open list, which
      * closes at once, so a second tap is ignored.
      */
     fun pickSwap(exerciseId: String, onOpened: (slot: Int) -> Unit) {
@@ -422,7 +405,16 @@ class ExerciseLoggerViewModel @Inject constructor(
         local.update { it.copy(swapOptions = null) }
         swapJob = viewModelScope.launch {
             val newSlot = try {
-                workouts.insertAfter(sessionId, slot, exerciseId)
+                if (workouts.replaceExercise(sessionId, slot, exerciseId)) {
+                    // Same slot: this screen goes on with the new exercise.
+                    exercise = null
+                    stopwatchStartedAt.value = null
+                    local.value = Local()
+                    load()
+                    return@launch
+                } else {
+                    workouts.insertAfter(sessionId, slot, exerciseId)
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -461,7 +453,7 @@ class ExerciseLoggerViewModel @Inject constructor(
         }
     }
 
-    /** The machine is busy: lists alternatives; the one picked is added to today's session only. */
+    /** The machine is busy: lists alternatives; the one picked takes its place in today's session only. */
     fun replaceForToday() {
         local.update { it.copy(busyOpen = false) }
         openSwap()
