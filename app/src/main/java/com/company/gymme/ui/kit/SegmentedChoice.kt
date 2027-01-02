@@ -51,7 +51,7 @@ fun <T> SegmentedChoice(
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .heightIn(min = 48.dp)
+                            .heightIn(min = 52.dp)
                             .clip(RoundedCornerShape(14.dp))
                             .background(if (isSelected) selectedContainer else otherContainer)
                             .selectable(selected = isSelected, onClick = { onSelect(option) }, role = Role.RadioButton)

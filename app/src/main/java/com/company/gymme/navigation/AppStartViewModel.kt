@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.company.gymme.auth.AuthRepository
 import com.company.gymme.data.body.BodyMetricRepository
+import com.company.gymme.data.group.GroupRepository
 import com.company.gymme.data.gym.GymMachineRepository
 import com.company.gymme.data.plan.PlanRepository
 import com.company.gymme.data.profile.ProfileRepository
@@ -42,6 +43,7 @@ class AppStartViewModel @Inject constructor(
     private val plans: PlanRepository,
     private val machines: GymMachineRepository,
     private val bodyMetrics: BodyMetricRepository,
+    private val groups: GroupRepository,
     private val localeManager: AppLocaleManager,
     private val restTimer: RestTimer,
     private val reminders: Reminders,
@@ -78,6 +80,7 @@ class AppStartViewModel @Inject constructor(
                 pullLogged("gym machines") { machines.pullOnce(uid) }
                 pullLogged("plans") { plans.pullOnce(uid) }
                 pullLogged("body metrics") { bodyMetrics.pullOnce(uid) }
+                pullLogged("group") { groups.refresh(uid) }
             }
             .launchIn(viewModelScope)
     }
@@ -95,6 +98,7 @@ class AppStartViewModel @Inject constructor(
     fun signOut() {
         restTimer.skip()
         viewModelScope.launch {
+            groups.clearLocal() // first: see GroupRepository.publish
             workouts.clearLocal()
             plans.clearLocal()
             machines.clearLocal()

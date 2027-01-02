@@ -2,6 +2,17 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function groupPath(groupId) {
+      return /databases/$(database)/documents/groups/$(groupId);
+    }
+    // 6 characters from ABCDEFGHJKMNPQRSTUVWXYZ23456789 (no 0, O, 1, I, L).
+    function validCode(code) {
+      return code is string && code.matches('^[A-HJKMNP-Z2-9]{6}$');
+    }
+
     // A user reads and writes only their own data (the user doc and all subcollections).
     match /users/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
@@ -20,6 +31,139 @@ service cloud.firestore {
       allow write: if false;
     }
 
-    // Everything else is denied. Partner/duo rules come with Phase 2.
+    // A group of 1 to 8 people, joined with a code. members is in joining order; the first one may remove others.
+    match /groups/{groupId} {
+      function before() {
+        return resource.data.members;
+      }
+      function next() {
+        return request.resource.data.members;
+      }
+      function changesOnly(keys) {
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+      }
+      function validChallenge(c) {
+        return c is map
+          && c.keys().hasOnly(['type', 'target'])
+          && c.type in ['TOGETHER', 'PERFECT_WEEK', 'STREAK']
+          && c.target is int && c.target >= 1 && c.target <= 500;
+      }
+      // Both null (no code) or a well-formed code valid for at most 48 h.
+      function validInvite(d) {
+        return (d.inviteCode == null && d.inviteExpiresAt == null)
+          || (validCode(d.inviteCode)
+            && d.inviteExpiresAt is timestamp
+            && d.inviteExpiresAt <= request.time + duration.value(48, 'h'));
+      }
+      // Exactly me appended, with the group's current code. join names me, so an earlier join cannot be reused.
+      function isJoin() {
+        return before().size() < 8
+          && !(request.auth.uid in before())
+          && next() == before().concat([request.auth.uid])
+          && changesOnly(['members', 'join'])
+          && request.resource.data.join.keys().hasOnly(['uid', 'code'])
+          && request.resource.data.join.uid == request.auth.uid
+          && request.resource.data.join.code is string
+          && request.resource.data.join.code == resource.data.inviteCode
+          && resource.data.inviteExpiresAt > request.time;
+      }
+      // The last one leaves an empty group without a code. It is never deleted: a new group under the same id would
+      // open the old activity to whoever created it.
+      function isLeave() {
+        return next() == before().removeAll([request.auth.uid])
+          && ((before().size() > 1 && changesOnly(['members']))
+            || (before().size() == 1
+              && changesOnly(['members', 'inviteCode', 'inviteExpiresAt'])
+              && request.resource.data.inviteCode == null
+              && request.resource.data.inviteExpiresAt == null));
+      }
+      // The first member removes one other person; the code is cancelled so they cannot come straight back.
+      function isRemove() {
+        return before()[0] == request.auth.uid
+          && next().size() == before().size() - 1
+          && next()[0] == request.auth.uid
+          && next() == before().removeAll(before().removeAll(next()))
+          && changesOnly(['members', 'inviteCode', 'inviteExpiresAt'])
+          && request.resource.data.inviteCode == null
+          && request.resource.data.inviteExpiresAt == null;
+      }
+
+      allow read: if signedIn() && request.auth.uid in before();
+      allow create: if signedIn()
+        && next() == [request.auth.uid]
+        && request.resource.data.keys().hasOnly(['name', 'members', 'createdAt', 'inviteCode', 'inviteExpiresAt', 'challenge'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 30
+        && request.resource.data.createdAt is number
+        && validInvite(request.resource.data)
+        && validChallenge(request.resource.data.challenge);
+      allow update: if signedIn() && (isJoin() || (request.auth.uid in before() && (
+        isLeave()
+        || isRemove()
+        || (changesOnly(['inviteCode', 'inviteExpiresAt']) && validInvite(request.resource.data))
+        || (changesOnly(['challenge']) && validChallenge(request.resource.data.challenge))
+      )));
+      allow delete: if false;
+
+      // What a member shares with the group: regularity only, never weights or measurements.
+      match /cards/{uid} {
+        function validCard(d) {
+          return d.keys().hasOnly(['name', 'streakWeeks', 'workoutsThisMonth', 'month', 'prCount', 'weekStart',
+              'weekDone', 'weekPlanned', 'activeWeeks', 'joinedWeek', 'updatedAt'])
+            && d.name is string && d.name.size() <= 60
+            && d.streakWeeks is int && d.workoutsThisMonth is int && d.prCount is int
+            && d.weekDone is int && d.weekPlanned is int
+            && d.month is string && d.weekStart is string && d.joinedWeek is string
+            && d.activeWeeks is list && d.activeWeeks.size() <= 26
+            && d.updatedAt is number;
+        }
+        allow read: if signedIn() && request.auth.uid in get(groupPath(groupId)).data.members;
+        allow create, update: if signedIn()
+          && request.auth.uid == uid
+          && uid in getAfter(groupPath(groupId)).data.members
+          && validCard(request.resource.data);
+        // Mine, or the first member clearing the card of somebody they removed.
+        allow delete: if signedIn()
+          && (request.auth.uid == uid || get(groupPath(groupId)).data.members[0] == request.auth.uid);
+      }
+
+      // Append-only feed: { type, uid, params, createdAt (epoch millis) }, never translated text.
+      match /activity/{eventId} {
+        function validParams(type, p) {
+          return p is map && (
+            (type == 'JOINED' && p.keys().hasOnly([]))
+            || (type == 'WORKOUT_DONE' && p.keys().hasOnly(['exercises', 'minutes']) && p.exercises is int && p.minutes is int)
+            || (type == 'RECORD' && p.keys().hasOnly(['exerciseId']) && p.exerciseId is string && p.exerciseId.size() <= 80)
+            || (type in ['CHALLENGE_SET', 'CHALLENGE_DONE'] && p.keys().hasOnly(['challenge', 'target'])
+              && p.challenge in ['TOGETHER', 'PERFECT_WEEK', 'STREAK'] && p.target is int)
+            || (type == 'CHEER' && p.keys().hasOnly(['toUid', 'kind'])
+              && p.toUid is string && p.toUid.size() <= 128 && p.kind in ['CLAP', 'FIRE', 'MUSCLE', 'HEART']));
+        }
+        allow read: if signedIn() && request.auth.uid in get(groupPath(groupId)).data.members;
+        allow create: if signedIn()
+          && request.auth.uid in getAfter(groupPath(groupId)).data.members
+          && request.resource.data.keys().hasOnly(['type', 'uid', 'params', 'createdAt'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.createdAt is number
+          && request.resource.data.createdAt <= request.time.toMillis() + 86400000
+          && validParams(request.resource.data.type, request.resource.data.params);
+      }
+    }
+
+    // Finds a group from its code. Readable one by one, never listable; the group doc decides if the code still works.
+    match /groupInvites/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn()
+        && validCode(code)
+        && request.resource.data.keys().hasOnly(['groupId'])
+        && request.resource.data.groupId is string
+        && request.auth.uid in getAfter(groupPath(request.resource.data.groupId)).data.members
+        && getAfter(groupPath(request.resource.data.groupId)).data.inviteCode == code;
+      // Already gone is fine: a missing code must not block removing somebody or renewing the code.
+      allow delete: if signedIn()
+        && (resource == null || request.auth.uid in get(groupPath(resource.data.groupId)).data.members);
+    }
+
+    // Everything else is denied.
   }
 }

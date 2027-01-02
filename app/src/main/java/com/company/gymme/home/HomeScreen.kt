@@ -36,6 +36,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.company.gymme.R
+import com.company.gymme.group.GroupGlance
+import com.company.gymme.group.GroupGlanceCard
 import com.company.gymme.exercise.model.Muscle
 import com.company.gymme.plan.PlanLabels
 import com.company.gymme.plan.model.WeekDose
@@ -94,6 +96,9 @@ fun HomeScreen(
     onCheckIn: () -> Unit,
     onHideCheckIn: () -> Unit,
     onOpenRecap: (YearMonth) -> Unit,
+    /** Null when I am in no group. */
+    group: GroupGlance?,
+    onOpenGroup: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
@@ -148,6 +153,7 @@ fun HomeScreen(
             item(key = "week_title") { SectionHeader(stringResource(R.string.home_week_title), Modifier.padding(top = 4.dp)) }
             item(key = "week") { WeekCard(home) }
             item(key = "stats") { StatRow(home) }
+            group?.let { item(key = "group") { GroupGlanceCard(it, onOpenGroup) } }
             item(key = "body") { BodyCard(home, onOpenProgress) }
             item(key = "recovery") { RecoveryCard(home.recovery, home.sex) }
             home.record?.let { record ->

@@ -366,6 +366,9 @@ class WorkoutRepository @Inject constructor(
 
     suspend fun hasUnsent(uid: String): Boolean = dao.unsentCount(uid) > 0 || dao.pendingDeleteCount(uid) > 0
 
+    /** Whether the history stored in the cloud has been restored on this phone. */
+    suspend fun hasPulled(uid: String): Boolean = dao.hasMarker(pullMarkerKey(uid))
+
     /**
      * First login or reinstall: restores finished sessions from the cloud. Runs until one pull succeeds for [uid]
      * (a per-uid marker is stored with the rows), even if sessions were started locally meanwhile; pulled rows

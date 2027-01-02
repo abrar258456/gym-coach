@@ -228,4 +228,15 @@ class MigrationTest {
         ).isEqualTo(1)
         db.close()
     }
+
+    @Test fun migrate12To13AddsEmptyGroupTables() {
+        helper.createDatabase(12).apply {
+            execSQL("INSERT INTO body_metric (uid, date, weightKg, waistCm, deleted, updatedAt, syncState) VALUES ('u1', '2026-12-01', 72.5, 80, 0, 1, 'SYNCED')")
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(13, listOf(MIGRATION_12_13))
+        assertThat(db.int("SELECT COUNT(*) FROM body_metric")).isEqualTo(1)
+        listOf("training_group", "group_card", "group_activity").forEach { assertThat(db.int("SELECT COUNT(*) FROM $it")).isEqualTo(0) }
+        db.close()
+    }
 }

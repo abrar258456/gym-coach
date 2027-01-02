@@ -88,3 +88,11 @@ val MIGRATION_11_12: Migration = object : Migration(11, 12) {
         }
     }
 }
+
+val MIGRATION_12_13: Migration = object : Migration(12, 13) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS `training_group` (`uid` TEXT NOT NULL, `groupId` TEXT NOT NULL, `name` TEXT NOT NULL, `members` TEXT NOT NULL, `challengeType` TEXT NOT NULL, `challengeTarget` INTEGER NOT NULL, `inviteCode` TEXT, `inviteExpiresAt` INTEGER, `joinedWeek` TEXT NOT NULL, `announcedUntil` INTEGER NOT NULL, PRIMARY KEY(`uid`))")
+        db.execSQL("CREATE TABLE IF NOT EXISTS `group_card` (`groupId` TEXT NOT NULL, `uid` TEXT NOT NULL, `name` TEXT NOT NULL, `streakWeeks` INTEGER NOT NULL, `workoutsThisMonth` INTEGER NOT NULL, `month` TEXT NOT NULL, `prCount` INTEGER NOT NULL, `weekStart` TEXT NOT NULL, `weekDone` INTEGER NOT NULL, `weekPlanned` INTEGER NOT NULL, `activeWeeks` TEXT NOT NULL, `joinedWeek` TEXT NOT NULL, PRIMARY KEY(`groupId`, `uid`))")
+        db.execSQL("CREATE TABLE IF NOT EXISTS `group_activity` (`groupId` TEXT NOT NULL, `id` TEXT NOT NULL, `type` TEXT NOT NULL, `uid` TEXT NOT NULL, `params` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, PRIMARY KEY(`groupId`, `id`))")
+    }
+}

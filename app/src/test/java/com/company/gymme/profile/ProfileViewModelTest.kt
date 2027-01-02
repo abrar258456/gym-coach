@@ -124,7 +124,7 @@ class ProfileViewModelTest {
     }
 
     private fun newViewModel(locale: FakeLocaleManager = FakeLocaleManager(SYSTEM)) = vmScope.create {
-        ProfileViewModel(auth, repo, workouts, plans, machines, bodyMetrics, locale, syncScheduler(), SystemLanguageProvider { systemLanguage }, restTimer, themeModes, reminders)
+        ProfileViewModel(auth, repo, workouts, plans, machines, bodyMetrics, com.company.gymme.testing.testGroups(db, ApplicationProvider.getApplicationContext()), locale, syncScheduler(), SystemLanguageProvider { systemLanguage }, restTimer, themeModes, reminders)
     }
 
     private fun syncScheduler() =

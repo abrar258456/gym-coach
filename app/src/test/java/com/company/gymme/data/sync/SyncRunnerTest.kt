@@ -20,6 +20,7 @@ import com.company.gymme.testing.sampleMachine
 import com.company.gymme.testing.sampleProfile
 import com.company.gymme.testing.sampleSession
 import com.company.gymme.testing.seed
+import com.company.gymme.testing.testGroups
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -41,6 +42,7 @@ class SyncRunnerTest {
     private val bodyRemote = com.company.gymme.testing.FakeBodyMetricRemote()
 
     @Before fun setUp() {
+        androidx.work.testing.WorkManagerTestInitHelper.initializeTestWorkManager(ApplicationProvider.getApplicationContext())
         db = Room.inMemoryDatabaseBuilder(ApplicationProvider.getApplicationContext(), GymDatabase::class.java)
             .allowMainThreadQueries().build()
     }
@@ -65,6 +67,7 @@ class SyncRunnerTest {
                 auth,
             ),
             BodyMetricSync(db.bodyMetricDao(), bodyRemote, auth),
+            GroupSync(testGroups(db, ApplicationProvider.getApplicationContext()), auth),
         )
     }
 

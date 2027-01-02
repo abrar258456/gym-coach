@@ -53,6 +53,9 @@ fun ProfileScreen(
     onEdit: (ProfileSection) -> Unit,
     onDefaultPlace: (Place) -> Unit,
     onOpenReminders: () -> Unit,
+    /** The group in one line, or null when there is none yet. */
+    groupLine: String?,
+    onOpenGroup: () -> Unit,
     onSignOut: () -> Unit,
     onConfirmSignOut: () -> Unit,
     onDismissSignOut: () -> Unit,
@@ -112,6 +115,9 @@ fun ProfileScreen(
                     }
                 }
             }
+        }
+        GymCard(Modifier.fillMaxWidth(), contentPadding = PaddingValues(0.dp)) {
+            SectionRow(R.string.group_title, groupLine ?: stringResource(R.string.group_profile_empty), onOpenGroup)
         }
         GymCard(Modifier.fillMaxWidth(), contentPadding = PaddingValues(0.dp)) {
             SectionRow(R.string.reminders_title, stringResource(R.string.profile_reminders_body), onOpenReminders)

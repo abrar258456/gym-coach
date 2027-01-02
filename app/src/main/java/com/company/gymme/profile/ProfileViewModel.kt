@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.company.gymme.auth.AuthRepository
 import com.company.gymme.data.body.BodyMetricRepository
+import com.company.gymme.data.group.GroupRepository
 import com.company.gymme.data.gym.GymMachineRepository
 import com.company.gymme.data.plan.PlanRepository
 import com.company.gymme.data.profile.ProfileRepository
@@ -52,6 +53,7 @@ class ProfileViewModel @Inject constructor(
     private val plans: PlanRepository,
     private val machines: GymMachineRepository,
     private val bodyMetrics: BodyMetricRepository,
+    private val groups: GroupRepository,
     private val localeManager: AppLocaleManager,
     private val syncScheduler: SyncScheduler,
     private val systemLanguage: SystemLanguageProvider,
@@ -116,13 +118,14 @@ class ProfileViewModel @Inject constructor(
         if (signOutJob?.isActive == true) return
         signOutJob = viewModelScope.launch {
             val uid = auth.currentUid.value
-            if (uid != null && hasUnsent(uid)) {
+            if (uid != null && (hasUnsent(uid) || groups.hasUnsent(uid))) {
                 syncScheduler.syncNow()
                 val sent = withTimeoutOrNull(SYNC_WAIT_MS) {
-                    while (hasUnsent(uid)) delay(POLL_MS)
+                    while (hasUnsent(uid) || groups.hasUnsent(uid)) delay(POLL_MS)
                     true
                 }
-                if (sent == null) {
+                // Group news alone are worth the wait, not a warning: my own data is safe.
+                if (sent == null && hasUnsent(uid)) {
                     confirming.value = true
                     return@launch
                 }
@@ -146,6 +149,7 @@ class ProfileViewModel @Inject constructor(
 
     private suspend fun clearAndSignOut() {
         restTimer.skip()
+        groups.clearLocal() // first: see GroupRepository.publish
         workouts.clearLocal()
         plans.clearLocal()
         machines.clearLocal()

@@ -45,6 +45,12 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.company.gymme.R
+import com.company.gymme.group.GroupActions
+import com.company.gymme.group.GroupGlanceViewModel
+import com.company.gymme.group.GroupScreen
+import com.company.gymme.group.GroupViewModel
+import com.company.gymme.group.glanceText
+import androidx.lifecycle.repeatOnLifecycle
 import com.company.gymme.checkin.CheckInSheet
 import com.company.gymme.checkin.CheckInViewModel
 import com.company.gymme.exercise.ExerciseDetailScreen
@@ -207,6 +213,11 @@ fun MainTabs() {
         ) {
             composable<Route.Today> { entry ->
                 val homeVm = hiltViewModel<HomeViewModel>()
+                val groupVm = hiltViewModel<GroupGlanceViewModel>()
+                LifecycleResumeEffect(groupVm) {
+                    groupVm.onShown()
+                    onPauseOrDispose { }
+                }
                 LaunchedEffect(Unit) {
                     todayVm.refreshLanguage()
                     homeVm.refreshLanguage()
@@ -228,6 +239,8 @@ fun MainTabs() {
                     onCheckIn = checkInVm::open,
                     onHideCheckIn = homeVm::hideCheckIn,
                     onOpenRecap = { if (entry.isResumed()) navController.navigate(Route.MonthRecap(it.toString())) },
+                    group = groupVm.glance.collectAsStateWithLifecycle().value,
+                    onOpenGroup = { if (entry.isResumed()) navController.navigate(Route.Group) },
                 )
             }
             composable<Route.MonthRecap> { entry ->
@@ -261,6 +274,28 @@ fun MainTabs() {
                         )
                     },
                     onBack = { if (entry.isResumed()) navController.popBackStack() },
+                )
+            }
+            composable<Route.Group> { entry ->
+                val vm = hiltViewModel<GroupViewModel>()
+                LaunchedEffect(vm) {
+                    vm.refreshLanguage()
+                    // Listens to the server only while the screen is visible.
+                    entry.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { vm.follow() }
+                }
+                GroupScreen(
+                    state = vm.uiState.collectAsStateWithLifecycle().value,
+                    actions = GroupActions(
+                        onCreate = vm::create,
+                        onJoin = vm::join,
+                        onNewCode = vm::renewCode,
+                        onLeave = vm::leave,
+                        onRemove = vm::remove,
+                        onChallenge = vm::setChallenge,
+                        onCheer = vm::cheer,
+                        onProblemShown = vm::onProblemShown,
+                        onBack = { if (entry.isResumed()) navController.popBackStack() },
+                    ),
                 )
             }
             composable<Route.History> { entry ->
@@ -672,6 +707,8 @@ fun MainTabs() {
                     onEdit = { navController.navigate(Route.ProfileEdit(it)) },
                     onDefaultPlace = vm::onDefaultPlace,
                     onOpenReminders = { if (entry.isResumed()) navController.navigate(Route.Reminders) },
+                    groupLine = hiltViewModel<GroupGlanceViewModel>().glance.collectAsStateWithLifecycle().value?.let { glanceText(it) },
+                    onOpenGroup = { if (entry.isResumed()) navController.navigate(Route.Group) },
                     onSignOut = vm::requestSignOut,
                     onConfirmSignOut = vm::confirmSignOut,
                     onDismissSignOut = vm::dismissSignOut,

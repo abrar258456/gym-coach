@@ -92,6 +92,7 @@ class AppStartViewModelTest {
     private lateinit var bodyMetrics: com.company.gymme.data.body.BodyMetricRepository
     private val bodyRemote = com.company.gymme.testing.FakeBodyMetricRemote()
     private val machineRemote = FakeGymMachineRemote()
+    private val groupRemote = com.company.gymme.testing.FakeGroupRemote()
     private val planRemote = FakePlanRemote()
     private val remote = FakeProfileRemote()
     private val sessionRemote = FakeSessionRemote()
@@ -149,7 +150,7 @@ class AppStartViewModelTest {
         withTimeout(5_000) { while (db.workoutDao().countFor("u1") != expected) delay(10) }
     }
 
-    private fun viewModel(auth: AuthRepository) = vmScope.create { AppStartViewModel(auth, repo, workouts, plans, machines, bodyMetrics, locale, restTimer, com.company.gymme.testing.testReminders()) }
+    private fun viewModel(auth: AuthRepository) = vmScope.create { AppStartViewModel(auth, repo, workouts, plans, machines, bodyMetrics, com.company.gymme.testing.testGroups(db, ApplicationProvider.getApplicationContext(), groupRemote), locale, restTimer, com.company.gymme.testing.testReminders()) }
 
     @Test fun signedInWithoutProfileAfterKillGoesToOnboarding() = runTest {
         remote.fetchResult = RemoteFetch.NotFound

@@ -23,13 +23,15 @@ Built for two real users who train in different gyms with different goals.
 - **Body map.** Each exercise and training day shows the muscles it works, and Home shows which ones worked in the last
   7 days and which are still recovering.
 - **Progress.** Charts for lifts, body weight and waist, sets per muscle group, and workout history.
+- **Training group.** 2 to 8 people join with an invite code, cheer each other on and share one challenge at a time.
+  No ranking, and weights stay private.
 - **Three languages.** English, French and Arabic, with full right-to-left layout, in light and dark themes.
 
 ## Status
 
-A work in progress. Everything above runs in the app. Two AI cloud functions, one that recognises a gym machine from
-a photo and one that generates a plan, are written and tested but not deployed yet. A coach chat, sharing between the
-two users and a food score are planned.
+A work in progress. Everything above is built and tested; the training group will work between phones once its security
+rules are deployed. Two AI cloud functions, one that recognises a gym machine from a photo and one that generates a
+plan, are written and tested but not deployed yet. A coach chat and a food score are planned.
 
 ## Tech stack
 
