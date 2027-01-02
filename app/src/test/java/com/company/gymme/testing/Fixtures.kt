@@ -236,12 +236,20 @@ class FakeAiPlanGenerator(
     }
 }
 
-class FakeThemeModeStore(var mode: com.company.gymme.ui.theme.ThemeMode = com.company.gymme.ui.theme.ThemeMode.DARK) :
+class FakeThemeModeStore(initial: com.company.gymme.ui.theme.ThemeMode = com.company.gymme.ui.theme.ThemeMode.DARK) :
     com.company.gymme.ui.theme.ThemeModeStore {
     val sets = mutableListOf<com.company.gymme.ui.theme.ThemeMode>()
-    override fun get() = mode
+    override val mode = kotlinx.coroutines.flow.MutableStateFlow(initial)
     override fun set(mode: com.company.gymme.ui.theme.ThemeMode) {
         sets += mode
-        this.mode = mode
+        this.mode.value = mode
+    }
+}
+
+class FakeAccentStore(initial: com.company.gymme.ui.theme.Accent = com.company.gymme.ui.theme.Accent.LIME) :
+    com.company.gymme.ui.theme.AccentStore {
+    override val accent = kotlinx.coroutines.flow.MutableStateFlow(initial)
+    override fun set(accent: com.company.gymme.ui.theme.Accent) {
+        this.accent.value = accent
     }
 }

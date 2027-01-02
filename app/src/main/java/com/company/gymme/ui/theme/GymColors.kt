@@ -27,23 +27,26 @@ data class GymColors(
     val bodySecond: Color,
 )
 
-val DarkGymColors = GymColors(
-    accent = Lime, onAccent = OnLime, accentText = Lime,
+/** The same base colours for every [Accent]. */
+fun gymColors(accent: Accent, dark: Boolean): GymColors = if (dark) darkGymColors(accent) else lightGymColors(accent)
+
+private fun darkGymColors(a: Accent) = GymColors(
+    accent = a.color, onAccent = a.onColor, accentText = a.color,
     card = NightCard, cardBorder = NightBorder, raised = NightRaised, textDim = NightTextDim,
-    info = Info, warn = Amber,
-    navBar = NightRaised, navBarBorder = NightNavBorder, navBarContent = NightTextDim, navBarSelected = Lime,
-    bodyBase = NightBody, bodyMain = Lime, bodySecond = Info,
+    info = a.info, warn = Amber,
+    navBar = NightRaised, navBarBorder = NightNavBorder, navBarContent = NightTextDim, navBarSelected = a.color,
+    bodyBase = NightBody, bodyMain = a.color, bodySecond = a.info,
 )
 
-val LightGymColors = GymColors(
-    accent = Lime, onAccent = OnLime, accentText = LimeDeep,
+private fun lightGymColors(a: Accent) = GymColors(
+    accent = a.color, onAccent = a.onColor, accentText = a.deep,
     card = DayWhite, cardBorder = DayBorder, raised = DayRaised, textDim = DayTextDim,
-    info = InfoLight, warn = AmberLight,
-    navBar = Ink, navBarBorder = Ink, navBarContent = NightTextDim, navBarSelected = Lime,
-    bodyBase = DayBody, bodyMain = DayBodyMain, bodySecond = InfoLight,
+    info = a.infoDeep, warn = AmberLight,
+    navBar = Ink, navBarBorder = Ink, navBarContent = NightTextDim, navBarSelected = a.color,
+    bodyBase = DayBody, bodyMain = a.body, bodySecond = a.infoDeep,
 )
 
-val LocalGymColors = staticCompositionLocalOf { DarkGymColors }
+val LocalGymColors = staticCompositionLocalOf { gymColors(Accent.LIME, dark = true) }
 
 object GymTheme {
     val colors: GymColors

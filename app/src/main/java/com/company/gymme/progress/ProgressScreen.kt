@@ -61,6 +61,7 @@ fun ProgressScreen(
     onCancelDelete: () -> Unit,
     onOpenLift: (String) -> Unit,
     onOpenHistory: () -> Unit,
+    onOpenBadges: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
@@ -83,6 +84,7 @@ fun ProgressScreen(
                     onOpenHistory,
                 )
             }
+            item(key = "badges") { LinkCard(stringResource(R.string.badges_title), badgesSummary(state.badges), onOpenBadges) }
             item(key = "recap") { LinkCard(stringResource(R.string.recap_title), stringResource(R.string.recap_body), onOpenRecap) }
             if (!groups.loading) {
                 item(key = "groups") { MuscleGroupsCard(groups, onGroupPeriod, onOpenDetail = onOpenGroups) }

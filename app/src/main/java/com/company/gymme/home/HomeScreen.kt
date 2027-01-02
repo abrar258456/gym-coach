@@ -45,6 +45,7 @@ import com.company.gymme.plan.text
 import com.company.gymme.profile.model.Place
 import com.company.gymme.profile.model.Sex
 import com.company.gymme.profile.model.labelRes
+import com.company.gymme.progress.NewBadgeCard
 import com.company.gymme.today.SessionSummary
 import com.company.gymme.today.TodayMode
 import com.company.gymme.today.TodayPlan
@@ -62,8 +63,8 @@ import com.company.gymme.ui.kit.PrimaryButton
 import com.company.gymme.ui.kit.QuietButton
 import com.company.gymme.ui.kit.SectionHeader
 import com.company.gymme.ui.kit.SegmentedChoice
-import com.company.gymme.ui.theme.DarkGymColors
 import com.company.gymme.ui.theme.GymTheme
+import com.company.gymme.ui.theme.NightBody
 import com.company.gymme.workout.WorkoutFormat
 import java.time.YearMonth
 import java.time.ZoneId
@@ -99,6 +100,7 @@ fun HomeScreen(
     /** Null when I am in no group. */
     group: GroupGlance?,
     onOpenGroup: () -> Unit,
+    onOpenBadges: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
@@ -153,6 +155,7 @@ fun HomeScreen(
             item(key = "week_title") { SectionHeader(stringResource(R.string.home_week_title), Modifier.padding(top = 4.dp)) }
             item(key = "week") { WeekCard(home) }
             item(key = "stats") { StatRow(home) }
+            home.newBadge?.let { badge -> item(key = "badge") { NewBadgeCard(badge, onOpenBadges) } }
             group?.let { item(key = "group") { GroupGlanceCard(it, onOpenGroup) } }
             item(key = "body") { BodyCard(home, onOpenProgress) }
             item(key = "recovery") { RecoveryCard(home.recovery, home.sex) }
@@ -350,18 +353,19 @@ private fun TrainHero(
     }
 }
 
-/** Today's main muscles on a dark panel: the lime hero has the same colours in both themes, so the map does too. */
+/** Today's main muscles on a dark panel: the hero has the same colours in both themes, so the map does too. */
 @Composable
 private fun HeroMuscles(muscles: Set<Muscle>, sex: Sex?) {
+    val accent = GymTheme.colors.accent
     Box(
-        Modifier.background(DarkGymColors.onAccent, RoundedCornerShape(20.dp)).padding(horizontal = 10.dp, vertical = 8.dp),
+        Modifier.background(GymTheme.colors.onAccent, RoundedCornerShape(20.dp)).padding(horizontal = 10.dp, vertical = 8.dp),
     ) {
         BodyMap(
             sex = sex,
-            colorOf = { if (it in muscles) DarkGymColors.bodyMain else null },
+            colorOf = { if (it in muscles) accent else null },
             description = bodyMapDescription(muscles),
             modifier = Modifier.height(88.dp),
-            base = DarkGymColors.bodyBase,
+            base = NightBody,
         )
     }
 }

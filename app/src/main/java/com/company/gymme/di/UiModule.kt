@@ -6,6 +6,8 @@ import com.company.gymme.reminder.ReminderNotifier
 import com.company.gymme.reminder.ReminderQueue
 import com.company.gymme.reminder.ReminderStore
 import com.company.gymme.reminder.WorkReminderQueue
+import com.company.gymme.ui.theme.AccentStore
+import com.company.gymme.ui.theme.PrefsAccentStore
 import com.company.gymme.ui.theme.PrefsThemeModeStore
 import com.company.gymme.ui.theme.ThemeModeStore
 import dagger.Binds
@@ -19,6 +21,9 @@ import javax.inject.Singleton
 abstract class UiModule {
     @Binds @Singleton
     abstract fun bindThemeModeStore(impl: PrefsThemeModeStore): ThemeModeStore
+
+    @Binds @Singleton
+    abstract fun bindAccentStore(impl: PrefsAccentStore): AccentStore
 
     @Binds @Singleton
     abstract fun bindReminderStore(impl: PrefsReminderStore): ReminderStore

@@ -14,6 +14,8 @@ import com.company.gymme.di.IoDispatcher
 import com.company.gymme.locale.AppLocaleManager
 import com.company.gymme.locale.SystemLanguageProvider
 import com.company.gymme.locale.toProfileLanguage
+import com.company.gymme.progress.model.BadgeRow
+import com.company.gymme.progress.model.Badges
 import com.company.gymme.progress.model.LiftSeries
 import com.company.gymme.progress.model.MeasureTrend
 import com.company.gymme.progress.model.ProgressStats
@@ -52,6 +54,7 @@ data class ProgressUiState(
     val trends: List<MeasureTrend> = emptyList(),
     /** Most recently trained first. */
     val lifts: List<LiftRow> = emptyList(),
+    val badges: List<BadgeRow> = emptyList(),
     val deleteCandidate: LocalDate? = null,
 )
 
@@ -92,6 +95,7 @@ class ProgressViewModel @Inject constructor(
                         sessionCount = sessions.count { it.finishedAt != null },
                         metrics = metrics,
                         trends = MeasureTrend.all(metrics),
+                        badges = Badges.of(sessions, metrics.map { it.date }, p?.trainingDays?.size ?: 0, today, ZoneId.systemDefault()),
                         lifts = summary.lifts.map { LiftRow(it.exerciseId, byId[it.exerciseId]?.name?.forLanguage(lang) ?: it.exerciseId, it) },
                     )
                 }.flowOn(computeDispatcher)

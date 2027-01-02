@@ -17,6 +17,8 @@ import com.company.gymme.locale.toProfileLanguage
 import com.company.gymme.profile.model.Place
 import com.company.gymme.profile.model.Profile
 import com.company.gymme.reminder.Reminders
+import com.company.gymme.ui.theme.Accent
+import com.company.gymme.ui.theme.AccentStore
 import com.company.gymme.ui.theme.ThemeMode
 import com.company.gymme.ui.theme.ThemeModeStore
 import com.company.gymme.workout.RestTimer
@@ -42,6 +44,7 @@ data class ProfileUiState(
     val options: List<AppLanguage> = AppLanguage.entries,
     val confirmSignOut: Boolean = false,
     val themeMode: ThemeMode = ThemeMode.DARK,
+    val accent: Accent = Accent.LIME,
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -59,10 +62,10 @@ class ProfileViewModel @Inject constructor(
     private val systemLanguage: SystemLanguageProvider,
     private val restTimer: RestTimer,
     private val themeModes: ThemeModeStore,
+    private val accents: AccentStore,
     private val reminders: Reminders,
 ) : ViewModel() {
     private val language = MutableStateFlow(localeManager.current())
-    private val themeMode = MutableStateFlow(themeModes.get())
     private val confirming = MutableStateFlow(false)
     private var signOutJob: Job? = null
 
@@ -73,13 +76,14 @@ class ProfileViewModel @Inject constructor(
             .onStart { emit(null) },
         language,
         confirming,
-        themeMode,
-    ) { profile, language, confirm, theme ->
-        ProfileUiState(profile, language, confirmSignOut = confirm, themeMode = theme)
+        themeModes.mode,
+        accents.accent,
+    ) { profile, language, confirm, theme, accent ->
+        ProfileUiState(profile, language, confirmSignOut = confirm, themeMode = theme, accent = accent)
     }
         .stateIn(
             viewModelScope, SharingStarted.Eagerly,
-            ProfileUiState(profile = null, language = localeManager.current(), themeMode = themeModes.get()),
+            ProfileUiState(profile = null, language = localeManager.current(), themeMode = themeModes.get(), accent = accents.accent.value),
         )
 
     fun onLanguageSelected(language: AppLanguage) {
@@ -96,10 +100,10 @@ class ProfileViewModel @Inject constructor(
     }
 
     fun onThemeMode(mode: ThemeMode) {
-        if (mode == themeMode.value) return
-        themeModes.set(mode)
-        themeMode.value = mode
+        if (mode != themeModes.get()) themeModes.set(mode)
     }
+
+    fun onAccent(accent: Accent) = accents.set(accent)
 
     /** The "Usual place" row: stored at once (the plan does not depend on it). */
     fun onDefaultPlace(place: Place) {

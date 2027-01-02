@@ -5,14 +5,13 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
-import android.content.Intent
 import android.content.pm.PackageManager
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import com.company.gymme.MainActivity
 import com.company.gymme.R
 import com.company.gymme.navigation.LaunchTarget
+import com.company.gymme.navigation.launchIntent
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
@@ -41,12 +40,7 @@ class AndroidReminderNotifier @Inject constructor(@param:ApplicationContext priv
             ReminderKind.CHECK_IN -> R.string.reminder_check_in_title to R.string.reminder_check_in_text
             ReminderKind.SESSION -> R.string.reminder_session_title to R.string.reminder_session_text
         }
-        // The launcher's own intent plus an extra, so the app icon finds this task again instead of stacking a second one.
-        val open = Intent(context, MainActivity::class.java)
-            .setAction(Intent.ACTION_MAIN)
-            .addCategory(Intent.CATEGORY_LAUNCHER)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-        if (kind == ReminderKind.CHECK_IN) open.putExtra(LaunchTarget.EXTRA, LaunchTarget.CHECK_IN.name)
+        val open = launchIntent(context, LaunchTarget.CHECK_IN.takeIf { kind == ReminderKind.CHECK_IN })
         val body = context.getString(text)
         val notification = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)

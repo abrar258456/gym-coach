@@ -38,10 +38,12 @@ import com.company.gymme.profile.model.Profile
 import com.company.gymme.profile.model.formatWeightKg
 import com.company.gymme.profile.model.labelRes
 import com.company.gymme.profile.model.shortLabelRes
+import com.company.gymme.ui.kit.AccentChoice
 import com.company.gymme.ui.kit.GymCard
 import com.company.gymme.ui.kit.SectionHeader
 import com.company.gymme.ui.kit.SegmentedChoice
 import com.company.gymme.ui.theme.GymTheme
+import com.company.gymme.ui.theme.Accent
 import com.company.gymme.ui.theme.ThemeMode
 import java.time.DayOfWeek
 
@@ -50,6 +52,9 @@ fun ProfileScreen(
     state: ProfileUiState,
     onLanguageSelected: (AppLanguage) -> Unit,
     onThemeMode: (ThemeMode) -> Unit,
+    onAccent: (Accent) -> Unit,
+    /** Null when the launcher cannot offer the widget. */
+    onAddWidget: (() -> Unit)?,
     onEdit: (ProfileSection) -> Unit,
     onDefaultPlace: (Place) -> Unit,
     onOpenReminders: () -> Unit,
@@ -137,6 +142,13 @@ fun ProfileScreen(
                     onSelect = onThemeMode,
                 )
                 Text(
+                    stringResource(R.string.profile_accent),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = GymTheme.colors.accentText,
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+                AccentChoice(state.accent, onAccent)
+                Text(
                     stringResource(R.string.profile_language),
                     style = MaterialTheme.typography.labelLarge,
                     color = GymTheme.colors.accentText,
@@ -149,6 +161,11 @@ fun ProfileScreen(
                     onSelect = onLanguageSelected,
                     perRow = 2,
                 )
+            }
+        }
+        if (onAddWidget != null) {
+            GymCard(Modifier.fillMaxWidth(), contentPadding = PaddingValues(0.dp)) {
+                SectionRow(R.string.widget_add, stringResource(R.string.widget_description), onAddWidget)
             }
         }
         OutlinedButton(

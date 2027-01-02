@@ -17,6 +17,8 @@ import com.company.gymme.locale.AppLocaleManager
 import com.company.gymme.locale.SystemLanguageProvider
 import com.company.gymme.locale.toProfileLanguage
 import com.company.gymme.profile.model.Sex
+import com.company.gymme.progress.model.Badge
+import com.company.gymme.progress.model.Badges
 import com.company.gymme.progress.model.BodyTrend
 import com.company.gymme.progress.model.LiftMeasure
 import com.company.gymme.progress.model.LiftPoint
@@ -58,6 +60,8 @@ data class HomeUiState(
     val weekTarget: Int = 0,
     val body: BodyTrend = BodyTrend(null, null, null, null),
     val record: RecordCard? = null,
+    /** A badge earned in the last days. */
+    val newBadge: Badge? = null,
     val tipIndex: Int = 0,
     /** Which outline the body maps use; null without a profile. */
     val sex: Sex? = null,
@@ -120,6 +124,9 @@ class HomeViewModel @Inject constructor(
                             val name = byId[it.exerciseId]?.name?.forLanguage(lang) ?: it.exerciseId
                             RecordCard(it.exerciseId, name, it.measure, it.point)
                         },
+                        newBadge = Badges.latestNew(
+                            Badges.of(sessions, metrics.map { it.date }, trainingDays.size, today, zone), today,
+                        ),
                         tipIndex = HomeStats.tipIndex(today),
                         sex = profile?.sex,
                         recovery = RecoveryMap.of(sessions, byId, today, zone),

@@ -8,9 +8,12 @@ import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** What a notification asks the app to open. */
+/** What a notification or the widget asks the app to open. */
 enum class LaunchTarget {
     CHECK_IN,
+
+    /** The same as the bar's start button. */
+    START,
     ;
 
     companion object {
@@ -25,7 +28,22 @@ enum class LaunchTarget {
     }
 }
 
-/** Hands a tapped notification's target from the activity to the main screen, once. */
+/** What [LaunchTarget.START] does next on the screen being shown. */
+enum class StartStep {
+    WAIT, STAY, GO_HOME, START;
+
+    companion object {
+        /** [busy]: in a workout, or something is being filled in that leaving would lose. */
+        fun of(busy: Boolean, onTab: Boolean, ready: Boolean): StartStep = when {
+            busy -> STAY
+            !onTab -> GO_HOME
+            ready -> START
+            else -> WAIT
+        }
+    }
+}
+
+/** Hands the target of a tapped notification or widget from the activity to the main screen, once. */
 @Singleton
 class LaunchRequests @Inject constructor() {
     private val state = MutableStateFlow<LaunchTarget?>(null)

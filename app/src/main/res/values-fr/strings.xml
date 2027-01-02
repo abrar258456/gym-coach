@@ -817,4 +817,45 @@
     <string name="group_problem_already">Vous avez déjà un groupe. Quittez-le d\'abord.</string>
     <string name="group_problem_cheer_limit">Déjà 10 encouragements aujourd\'hui. La suite demain !</string>
     <string name="group_glance">Ont fait une séance cette semaine : %1$s sur %2$s</string>
+
+    <!-- Accent colour, badges and widget -->
+    <string name="profile_accent">Couleur</string>
+    <string name="accent_lime">Vert citron</string>
+    <string name="accent_blue">Bleu</string>
+    <string name="accent_pink">Rose</string>
+    <string name="accent_violet">Violet</string>
+    <string name="badges_title">Badges</string>
+    <string name="badges_intro">Les badges récompensent la régularité, jamais les charges lourdes.</string>
+    <string name="badges_count">%1$s sur %2$s obtenus</string>
+    <string name="badge_family_first_steps">Premiers pas</string>
+    <string name="badge_family_sessions">Séances terminées</string>
+    <string name="badge_family_weeks">Semaines d\'affilée</string>
+    <string name="badge_family_check_ins">Bilans du corps</string>
+    <string name="badge_first_steps_name">Deux premières semaines terminées</string>
+    <string name="badge_first_steps_hint">Faites une séance après vos deux premières semaines.</string>
+    <string name="badge_next">%1$s sur %2$s pour le prochain badge</string>
+    <string name="badge_next_weeks">Série en cours : %1$s sur %2$s semaines</string>
+    <string name="badges_all_done">Tout est obtenu. Bravo !</string>
+    <string name="badge_locked">À obtenir</string>
+    <string name="badge_locked_cd">%1$s, pas encore obtenu</string>
+    <string name="badge_earned_cd">%1$s, obtenu le %2$s</string>
+    <string name="home_badge_title">Nouveau badge</string>
+    <string name="widget_name">Séance du jour</string>
+    <string name="widget_description">La séance du jour sur votre écran d\'accueil</string>
+    <string name="widget_add">Ajouter le widget</string>
+    <string name="widget_walk">Aujourd\'hui : 30 à 40 min de marche</string>
+    <string name="widget_open_app">Ouvrez l\'application pour commencer</string>
+    <string name="widget_session_details">%1$s · environ %2$s</string>
+    <string name="widget_preview_title">Corps entier A</string>
+    <string name="widget_preview_details">6 exercices · environ 45 min</string>
+    <plurals name="badge_weeks_name">
+        <item quantity="one">%1$s semaine d\'affilée</item>
+        <item quantity="many">%1$s semaines d\'affilée</item>
+        <item quantity="other">%1$s semaines d\'affilée</item>
+    </plurals>
+    <plurals name="badge_check_ins_name">
+        <item quantity="one">%1$s bilan du corps</item>
+        <item quantity="many">%1$s bilans du corps</item>
+        <item quantity="other">%1$s bilans du corps</item>
+    </plurals>
 </resources>

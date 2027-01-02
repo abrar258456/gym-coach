@@ -885,4 +885,51 @@
     <string name="group_problem_already">أنت في مجموعة بالفعل. غادرها أولًا.</string>
     <string name="group_problem_cheer_limit">أرسلت 10 تشجيعات اليوم. نكمل غدًا!</string>
     <string name="group_glance">تدرّب هذا الأسبوع: %1$s من %2$s</string>
+
+    <!-- Accent colour, badges and widget -->
+    <string name="profile_accent">اللون</string>
+    <string name="accent_lime">ليموني</string>
+    <string name="accent_blue">أزرق</string>
+    <string name="accent_pink">وردي</string>
+    <string name="accent_violet">بنفسجي</string>
+    <string name="badges_title">الشارات</string>
+    <string name="badges_intro">تكافئ الشارات انتظامك، لا الأوزان الثقيلة أبدًا.</string>
+    <string name="badges_count">حصلت على %1$s من %2$s</string>
+    <string name="badge_family_first_steps">الخطوات الأولى</string>
+    <string name="badge_family_sessions">الحصص المنجزة</string>
+    <string name="badge_family_weeks">أسابيع متتالية</string>
+    <string name="badge_family_check_ins">متابعات الجسم</string>
+    <string name="badge_first_steps_name">إتمام أول أسبوعين</string>
+    <string name="badge_first_steps_hint">أنجز حصة بعد أول أسبوعين لك.</string>
+    <string name="badge_next">%1$s من %2$s للشارة التالية</string>
+    <string name="badge_next_weeks">السلسلة الحالية بالأسابيع: %1$s من %2$s</string>
+    <string name="badges_all_done">حصلت عليها كلها. أحسنت!</string>
+    <string name="badge_locked">لم تُنَل بعد</string>
+    <string name="badge_locked_cd">%1$s، لم تحصل عليها بعد</string>
+    <string name="badge_earned_cd">%1$s، حصلت عليها في %2$s</string>
+    <string name="home_badge_title">شارة جديدة</string>
+    <string name="widget_name">حصة اليوم</string>
+    <string name="widget_description">حصة اليوم على شاشتك الرئيسية</string>
+    <string name="widget_add">إضافة الأداة</string>
+    <string name="widget_walk">اليوم: 30–40 دقيقة من المشي</string>
+    <string name="widget_open_app">افتح التطبيق للبدء</string>
+    <string name="widget_session_details">%1$s · نحو %2$s</string>
+    <string name="widget_preview_title">الجسم كاملًا A</string>
+    <string name="widget_preview_details">6 تمارين · نحو 45 د</string>
+    <plurals name="badge_weeks_name">
+        <item quantity="zero">%1$s أسبوع متتالٍ</item>
+        <item quantity="one">أسبوع واحد</item>
+        <item quantity="two">أسبوعان متتاليان</item>
+        <item quantity="few">%1$s أسابيع متتالية</item>
+        <item quantity="many">%1$s أسبوعًا متتاليًا</item>
+        <item quantity="other">%1$s أسبوع متتالٍ</item>
+    </plurals>
+    <plurals name="badge_check_ins_name">
+        <item quantity="zero">%1$s متابعة للجسم</item>
+        <item quantity="one">متابعة واحدة للجسم</item>
+        <item quantity="two">متابعتان للجسم</item>
+        <item quantity="few">%1$s متابعات للجسم</item>
+        <item quantity="many">%1$s متابعة للجسم</item>
+        <item quantity="other">%1$s متابعة للجسم</item>
+    </plurals>
 </resources>

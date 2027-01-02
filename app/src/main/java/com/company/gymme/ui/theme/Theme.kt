@@ -7,12 +7,15 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 
-internal val DarkColors: ColorScheme = darkColorScheme(
-    primary = Lime, onPrimary = OnLime,
-    primaryContainer = NightPrimaryContainer, onPrimaryContainer = NightOnPrimaryContainer,
-    secondary = Info, onSecondary = NightOnSecondary,
-    secondaryContainer = NightPrimaryContainer, onSecondaryContainer = NightOnPrimaryContainer,
+internal fun colorScheme(accent: Accent, dark: Boolean): ColorScheme = if (dark) darkColors(accent) else lightColors(accent)
+
+private fun darkColors(a: Accent): ColorScheme = darkColorScheme(
+    primary = a.color, onPrimary = a.onColor,
+    primaryContainer = a.nightContainer, onPrimaryContainer = a.onNightContainer,
+    secondary = a.info, onSecondary = a.onInfo,
+    secondaryContainer = a.nightContainer, onSecondaryContainer = a.onNightContainer,
     tertiary = Amber, onTertiary = NightOnTertiary,
     tertiaryContainer = NightTertiaryContainer, onTertiaryContainer = NightOnTertiaryContainer,
     background = NightBackground, onBackground = NightText,
@@ -23,14 +26,14 @@ internal val DarkColors: ColorScheme = darkColorScheme(
     outline = NightOutline, outlineVariant = NightBorder,
     error = NightError, onError = NightOnError,
     errorContainer = NightErrorContainer, onErrorContainer = NightOnErrorContainer,
-    inverseSurface = NightText, inverseOnSurface = Ink, inversePrimary = LimeDeep,
+    inverseSurface = NightText, inverseOnSurface = Ink, inversePrimary = a.deep,
 )
 
-internal val LightColors: ColorScheme = lightColorScheme(
-    primary = Ink, onPrimary = Lime,
-    primaryContainer = Lime, onPrimaryContainer = OnLime,
-    secondary = InfoLight, onSecondary = DayWhite,
-    secondaryContainer = DaySecondaryContainer, onSecondaryContainer = DayOnSecondaryContainer,
+private fun lightColors(a: Accent): ColorScheme = lightColorScheme(
+    primary = Ink, onPrimary = a.color,
+    primaryContainer = a.color, onPrimaryContainer = a.onColor,
+    secondary = a.infoDeep, onSecondary = DayWhite,
+    secondaryContainer = a.dayContainer, onSecondaryContainer = a.onDayContainer,
     tertiary = AmberLight, onTertiary = DayWhite,
     tertiaryContainer = DayTertiaryContainer, onTertiaryContainer = NightOnTertiary,
     background = DayBackground, onBackground = Ink,
@@ -41,14 +44,16 @@ internal val LightColors: ColorScheme = lightColorScheme(
     outline = DayOutline, outlineVariant = DayBorder,
     error = DayError, onError = DayWhite,
     errorContainer = DayErrorContainer, onErrorContainer = DayOnErrorContainer,
-    inverseSurface = Ink, inverseOnSurface = NightText, inversePrimary = Lime,
+    inverseSurface = Ink, inverseOnSurface = NightText, inversePrimary = a.color,
 )
 
 @Composable
-fun GymCoachTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalGymColors provides if (dark) DarkGymColors else LightGymColors) {
+fun GymCoachTheme(accent: Accent = Accent.LIME, dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+    val colors = remember(accent, dark) { gymColors(accent, dark) }
+    val scheme = remember(accent, dark) { colorScheme(accent, dark) }
+    CompositionLocalProvider(LocalGymColors provides colors) {
         MaterialTheme(
-            colorScheme = if (dark) DarkColors else LightColors,
+            colorScheme = scheme,
             typography = AppTypography,
             shapes = AppShapes,
             content = content,

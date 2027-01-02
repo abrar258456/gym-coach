@@ -25,6 +25,8 @@ Built for two real users who train in different gyms with different goals.
 - **Progress.** Charts for lifts, body weight and waist, sets per muscle group, and workout history.
 - **Training group.** 2 to 8 people join with an invite code, cheer each other on and share one challenge at a time.
   No ranking, and weights stay private.
+- **Badges.** They reward coming regularly, never lifting heavy.
+- **Home-screen widget.** Today's session and a start button, in the app's colour: lime, blue, pink or violet.
 - **Three languages.** English, French and Arabic, with full right-to-left layout, in light and dark themes.
 
 ## Status

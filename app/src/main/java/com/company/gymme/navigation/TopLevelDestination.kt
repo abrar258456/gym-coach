@@ -38,6 +38,7 @@ sealed interface Route {
     @Serializable data object AddPastSession : Route
     @Serializable data object Reminders : Route
     @Serializable data object Group : Route
+    @Serializable data object Badges : Route
 
     /** [month] as "2026-12"; empty for the current one. */
     @Serializable data class MonthRecap(val month: String = "") : Route

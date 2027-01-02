@@ -37,6 +37,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
@@ -45,6 +46,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.company.gymme.R
+import kotlinx.coroutines.flow.first
 import com.company.gymme.group.GroupActions
 import com.company.gymme.group.GroupGlanceViewModel
 import com.company.gymme.group.GroupScreen
@@ -92,6 +94,7 @@ import com.company.gymme.profile.ProfileScreen
 import com.company.gymme.profile.ProfileViewModel
 import com.company.gymme.profile.model.Place
 import com.company.gymme.progress.LiftDetailScreen
+import com.company.gymme.progress.BadgesScreen
 import com.company.gymme.progress.LiftDetailViewModel
 import com.company.gymme.progress.MonthRecapScreen
 import com.company.gymme.progress.MonthRecapViewModel
@@ -107,6 +110,7 @@ import com.company.gymme.ui.KeepScreenOn
 import com.company.gymme.ui.kit.FloatingNavBar
 import com.company.gymme.ui.kit.NavBarItem
 import com.company.gymme.today.TodayViewModel
+import com.company.gymme.widget.WidgetOfferViewModel
 import com.company.gymme.workout.ExerciseLoggerScreen
 import com.company.gymme.workout.ExerciseLoggerViewModel
 import com.company.gymme.workout.PickExerciseScreen
@@ -153,11 +157,10 @@ fun MainTabs() {
     val launch = hiltViewModel<LaunchViewModel>()
     val launchTarget by launch.pending.collectAsStateWithLifecycle()
     LaunchedEffect(launchTarget) {
-        when (launchTarget) {
-            LaunchTarget.CHECK_IN -> checkInVm.open()
-            null -> return@LaunchedEffect
+        if (launchTarget == LaunchTarget.CHECK_IN) {
+            checkInVm.open()
+            launch.consumed()
         }
-        launch.consumed()
     }
     var expressOpen by rememberSaveable { mutableStateOf(false) }
     var startSheetOpen by rememberSaveable { mutableStateOf(false) }
@@ -191,6 +194,24 @@ fun MainTabs() {
     // The bar shows only on the top-level screens, so never during a workout.
     val selectedTab = TopLevelDestination.entries.indexOfFirst { currentDestination?.hasRoute(it.route::class) == true }
     val barShown = selectedTab >= 0
+
+    // The widget's start button: the bar's own, once its screen and today's options are there.
+    LaunchedEffect(launchTarget, currentDestination != null, inWorkout, barShown, startOptions) {
+        // The back stack can only be read once the first screen is there.
+        if (launchTarget != LaunchTarget.START || currentDestination == null) return@LaunchedEffect
+        val busy = inWorkout || checkInVm.draft.value != null || navController.hasOpenForm()
+        when (StartStep.of(busy, barShown, startOptions.isNotEmpty())) {
+            StartStep.WAIT -> Unit
+            StartStep.STAY -> launch.consumed()
+            StartStep.GO_HOME -> navController.popBackStack(Route.Today, inclusive = false)
+            StartStep.START -> {
+                backStackEntry?.lifecycle?.currentStateFlow?.first { it == Lifecycle.State.RESUMED }
+                expressOpen = false
+                onStart()
+                launch.consumed()
+            }
+        }
+    }
 
     Scaffold(
         bottomBar = {
@@ -241,7 +262,12 @@ fun MainTabs() {
                     onOpenRecap = { if (entry.isResumed()) navController.navigate(Route.MonthRecap(it.toString())) },
                     group = groupVm.glance.collectAsStateWithLifecycle().value,
                     onOpenGroup = { if (entry.isResumed()) navController.navigate(Route.Group) },
+                    onOpenBadges = { if (entry.isResumed()) navController.navigate(Route.Badges) },
                 )
+            }
+            composable<Route.Badges> { entry ->
+                val state = hiltViewModel<ProgressViewModel>().uiState.collectAsStateWithLifecycle().value
+                BadgesScreen(state.loading, state.badges, onBack = { if (entry.isResumed()) navController.popBackStack() })
             }
             composable<Route.MonthRecap> { entry ->
                 val vm = hiltViewModel<MonthRecapViewModel>()
@@ -667,6 +693,7 @@ fun MainTabs() {
                     onCancelDelete = vm::cancelDelete,
                     onOpenLift = { if (entry.isResumed()) navController.navigate(Route.LiftDetail(it)) },
                     onOpenHistory = { if (entry.isResumed()) navController.navigate(Route.History) },
+                    onOpenBadges = { if (entry.isResumed()) navController.navigate(Route.Badges) },
                 )
             }
             composable<Route.MuscleGroups> { entry ->
@@ -700,10 +727,13 @@ fun MainTabs() {
             }
             composable<Route.Profile> { entry ->
                 val vm = hiltViewModel<ProfileViewModel>(entry)
+                val widget = hiltViewModel<WidgetOfferViewModel>()
                 ProfileScreen(
                     state = vm.uiState.collectAsStateWithLifecycle().value,
                     onLanguageSelected = vm::onLanguageSelected,
                     onThemeMode = vm::onThemeMode,
+                    onAccent = vm::onAccent,
+                    onAddWidget = widget::add.takeIf { widget.canAdd },
                     onEdit = { navController.navigate(Route.ProfileEdit(it)) },
                     onDefaultPlace = vm::onDefaultPlace,
                     onOpenReminders = { if (entry.isResumed()) navController.navigate(Route.Reminders) },
@@ -808,3 +838,15 @@ private fun LibraryScaffold(onBack: () -> Unit, content: @Composable (PaddingVal
 
 // Ignores a second tap on a screen that is already leaving.
 private fun NavBackStackEntry.isResumed() = lifecycle.currentState == Lifecycle.State.RESUMED
+
+/** A form or a plan being built is open, maybe under another screen: leaving it would lose the work. */
+private fun NavController.hasOpenForm(): Boolean =
+    has<Route.AddMachine>() || has<Route.AddPastSession>() || has<Route.ProfileEdit>() ||
+        has<Route.GymEquipment>() || has<Route.PlanReview>()
+
+private inline fun <reified T : Any> NavController.has(): Boolean = try {
+    getBackStackEntry<T>()
+    true
+} catch (_: IllegalArgumentException) {
+    false
+}

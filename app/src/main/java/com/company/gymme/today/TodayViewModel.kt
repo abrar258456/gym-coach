@@ -28,7 +28,6 @@ import com.company.gymme.plan.model.PlanRules
 import com.company.gymme.plan.model.PlanSource
 import com.company.gymme.plan.model.WeekGuide
 import com.company.gymme.profile.model.FocusArea
-import com.company.gymme.profile.model.Goal
 import com.company.gymme.profile.model.Place
 import com.company.gymme.profile.model.Profile
 import com.company.gymme.workout.WorkoutFormat
@@ -363,35 +362,11 @@ class TodayViewModel @Inject constructor(
     ): TodayPlan? {
         val dayIndex = plans.nextDayIndex(plan, inputs.lastPlanDayId)
         val gymDay = plan.days.getOrNull(dayIndex) ?: return null
-        // The hero describes the session at today's place.
-        val placeDay = inputs.homeDays.getOrNull(dayIndex)?.takeIf { place == Place.HOME }
-            ?.let { gymDay.copy(warmup = it.warmup, exercises = it.exercises, finisher = null) }
-            ?: gymDay
-        // This week's sets, as the session will start with them.
-        val day = guide?.let { placeDay.copy(exercises = it.dose.applyTo(placeDay.exercises)) } ?: placeDay
-        // The latest planned session of any plan is the one to check: if any finished today, it did.
-        val doneToday = inputs.lastPlannedFinishedAt?.let { localDate(it, zone) == today } == true
-        val mode = when {
-            doneToday -> TodayMode.DONE
-            today.dayOfWeek in profile.trainingDays -> TodayMode.TRAIN
-            else -> TodayMode.REST
-        }
-        val ids = day.exercises.map { it.exerciseId }
-        return TodayPlan(
-            planId = plan.id,
-            dayIndex = dayIndex,
-            exerciseIds = ids,
-            mode = mode,
-            walkTip = Goal.LOSE_FAT in profile.goals && mode != TodayMode.TRAIN,
-            exerciseCount = day.exercises.size,
-            setCount = PlanEstimate.setCount(day),
-            estimatedMinutes = PlanEstimate.minutes(day, inputs.library),
-            focusAreas = PlanEstimate.focusAreas(day, inputs.library),
-            muscles = PlanEstimate.muscles(day, inputs.library),
-            dayName = gymDay.name,
-            walkMinutes = PlanEstimate.finisherMinutes(day),
-            express = express(day, profile, inputs.library, lang),
-        )
+        // The hero describes the session at today's place, with this week's sets, as the session will start.
+        val day = TodayPlans.day(gymDay, inputs.homeDays.getOrNull(dayIndex)?.takeIf { place == Place.HOME }, guide)
+        val mode = TodayPlans.mode(profile, inputs.lastPlannedFinishedAt?.let { localDate(it, zone) }, today)
+        return TodayPlans.of(plan.id, dayIndex, day, mode, profile, inputs.library)
+            .copy(express = express(day, profile, inputs.library, lang))
     }
 
     private fun express(day: PlanDay, profile: Profile, library: Map<String, Exercise>, lang: String): ExpressPreview? {

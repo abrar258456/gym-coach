@@ -168,7 +168,8 @@ class ReminderRunnerTest {
         manager = WorkManager.getInstance(context)
         val name = WorkReminderQueue.workName(ReminderKind.SESSION)
         WorkReminderQueue(manager, clock).plan(ReminderKind.SESSION, target, ReminderQueue.Mode.KEEP)
-        val job = manager.getWorkInfosForUniqueWork(name).get().single().id
+        // A job due now may already have run and left its successor, which waits longer.
+        val job = manager.getWorkInfosForUniqueWork(name).get().minBy { it.initialDelayMillis }.id
         WorkManagerTestInitHelper.getTestDriver(context)!!.setInitialDelayMet(job)
         return withContext(Dispatchers.Default) {
             withTimeout(5_000) {

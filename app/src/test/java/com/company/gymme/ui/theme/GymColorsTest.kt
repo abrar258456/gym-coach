@@ -52,17 +52,40 @@ class GymColorsTest {
         check("$label bodySecond/card", g.bodySecond, g.card, 3.0)
     }
 
-    @Test fun darkContrast() = verify("dark", DarkGymColors, DarkColors)
+    @Test fun darkContrast() = Accent.entries.forEach { verify("dark $it", gymColors(it, dark = true), colorScheme(it, dark = true)) }
 
-    @Test fun lightContrast() = verify("light", LightGymColors, LightColors)
+    @Test fun lightContrast() = Accent.entries.forEach { verify("light $it", gymColors(it, dark = false), colorScheme(it, dark = false)) }
+
+    private fun hue(c: Color): Float = FloatArray(3).also {
+        val max = maxOf(c.red, c.green, c.blue)
+        val d = max - minOf(c.red, c.green, c.blue)
+        it[0] = 60 * when (max) {
+            c.red -> ((c.green - c.blue) / d + 6) % 6
+            c.green -> (c.blue - c.red) / d + 2
+            else -> (c.red - c.green) / d + 4
+        }
+    }[0]
+
+    /** Good and pain, or added and removed, are told apart by these colours. */
+    @Test fun theAccentIsNotTakenForAWarningOrAnError() {
+        for (accent in Accent.entries) for (dark in listOf(true, false)) {
+            val g = gymColors(accent, dark)
+            for (other in listOf(g.warn, colorScheme(accent, dark).error)) {
+                val d = kotlin.math.abs(hue(g.accentText) - hue(other))
+                assertWithMessage("$accent dark=$dark").that(minOf(d, 360 - d)).isAtLeast(30f)
+            }
+        }
+    }
 
     @Test fun specValues() {
-        assertThat(DarkColors.primary).isEqualTo(Color(0xFFC8F53C))
-        assertThat(DarkColors.background).isEqualTo(Color(0xFF0D0F12))
-        assertThat(LightColors.primary).isEqualTo(Color(0xFF14171A))
-        assertThat(LightColors.background).isEqualTo(Color(0xFFF4F5F1))
-        assertThat(LightGymColors.accentText).isEqualTo(Color(0xFF4A6800))
-        assertThat(DarkGymColors.card).isEqualTo(Color(0xFF16191E))
-        assertThat(DarkColors.surfaceContainerHighest.toArgb()).isEqualTo(Color(0xFF2A2F38).toArgb())
+        val dark = colorScheme(Accent.LIME, dark = true)
+        val light = colorScheme(Accent.LIME, dark = false)
+        assertThat(dark.primary).isEqualTo(Color(0xFFC8F53C))
+        assertThat(dark.background).isEqualTo(Color(0xFF0D0F12))
+        assertThat(light.primary).isEqualTo(Color(0xFF14171A))
+        assertThat(light.background).isEqualTo(Color(0xFFF4F5F1))
+        assertThat(gymColors(Accent.LIME, dark = false).accentText).isEqualTo(Color(0xFF4A6800))
+        assertThat(gymColors(Accent.LIME, dark = true).card).isEqualTo(Color(0xFF16191E))
+        assertThat(dark.surfaceContainerHighest.toArgb()).isEqualTo(Color(0xFF2A2F38).toArgb())
     }
 }

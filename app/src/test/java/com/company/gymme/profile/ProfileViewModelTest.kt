@@ -81,6 +81,7 @@ class ProfileViewModelTest {
     private val reminderQueue = com.company.gymme.testing.FakeReminderQueue()
     private val reminders = com.company.gymme.testing.testReminders(queue = reminderQueue)
     private val themeModes = com.company.gymme.testing.FakeThemeModeStore()
+    private val accents = com.company.gymme.testing.FakeAccentStore()
 
     @Before fun setUp() {
         Dispatchers.setMain(dispatcher)
@@ -124,7 +125,7 @@ class ProfileViewModelTest {
     }
 
     private fun newViewModel(locale: FakeLocaleManager = FakeLocaleManager(SYSTEM)) = vmScope.create {
-        ProfileViewModel(auth, repo, workouts, plans, machines, bodyMetrics, com.company.gymme.testing.testGroups(db, ApplicationProvider.getApplicationContext()), locale, syncScheduler(), SystemLanguageProvider { systemLanguage }, restTimer, themeModes, reminders)
+        ProfileViewModel(auth, repo, workouts, plans, machines, bodyMetrics, com.company.gymme.testing.testGroups(db, ApplicationProvider.getApplicationContext()), locale, syncScheduler(), SystemLanguageProvider { systemLanguage }, restTimer, themeModes, accents, reminders)
     }
 
     private fun syncScheduler() =
@@ -180,6 +181,13 @@ class ProfileViewModelTest {
         assertThat(vm.uiState.value.themeMode).isEqualTo(com.company.gymme.ui.theme.ThemeMode.LIGHT)
         vm.onThemeMode(com.company.gymme.ui.theme.ThemeMode.LIGHT)
         assertThat(themeModes.sets).containsExactly(com.company.gymme.ui.theme.ThemeMode.LIGHT)
+    }
+
+    @Test fun accentIsStoredAndShown() = runTest(dispatcher) {
+        val vm = newViewModel()
+        vm.onAccent(com.company.gymme.ui.theme.Accent.PINK)
+        assertThat(accents.accent.value).isEqualTo(com.company.gymme.ui.theme.Accent.PINK)
+        assertThat(vm.uiState.value.accent).isEqualTo(com.company.gymme.ui.theme.Accent.PINK)
     }
 
     @Test fun optionsListAllFourInOrder() {

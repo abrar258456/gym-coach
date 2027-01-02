@@ -3,6 +3,8 @@ package com.company.gymme.ui.theme
 import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
@@ -14,22 +16,25 @@ fun ThemeMode.toNightMode(): Int = when (this) {
 }
 
 interface ThemeModeStore {
-    fun get(): ThemeMode
+    val mode: StateFlow<ThemeMode>
+    fun get(): ThemeMode = mode.value
 
     /** Stores the mode, then applies it to the app. */
     fun set(mode: ThemeMode)
 }
 
 class PrefsThemeModeStore @Inject constructor(
-    @param:ApplicationContext private val context: Context,
+    @ApplicationContext context: Context,
 ) : ThemeModeStore {
-    private val prefs get() = context.getSharedPreferences("ui_prefs", Context.MODE_PRIVATE)
-
-    override fun get(): ThemeMode =
-        ThemeMode.entries.firstOrNull { it.name == prefs.getString("theme_mode", null) } ?: ThemeMode.DARK
+    private val prefs = context.getSharedPreferences("ui_prefs", Context.MODE_PRIVATE)
+    private val state = MutableStateFlow(
+        ThemeMode.entries.firstOrNull { it.name == prefs.getString("theme_mode", null) } ?: ThemeMode.DARK,
+    )
+    override val mode: StateFlow<ThemeMode> = state
 
     override fun set(mode: ThemeMode) {
         prefs.edit().putString("theme_mode", mode.name).apply()
+        state.value = mode
         AppCompatDelegate.setDefaultNightMode(mode.toNightMode())
     }
 }

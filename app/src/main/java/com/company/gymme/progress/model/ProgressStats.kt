@@ -132,9 +132,12 @@ object ProgressStats {
         LiftMeasure.SECONDS -> a.seconds > than.seconds
     }
 
+    /** The sessions a week needs to count in a streak. */
+    fun weekBar(trainingDays: Int): Int = if (trainingDays <= 0) 1 else minOf(2, trainingDays)
+
     /** Consecutive Monday-start weeks meeting the bar; the current week counts only once it meets it. */
-    private fun streak(dates: List<LocalDate>, trainingDays: Int, today: LocalDate): Int {
-        val bar = if (trainingDays <= 0) 1 else minOf(2, trainingDays)
+    fun streak(dates: List<LocalDate>, trainingDays: Int, today: LocalDate): Int {
+        val bar = weekBar(trainingDays)
         val perWeek = dates.groupingBy { it.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)) }.eachCount()
         var week = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
         if ((perWeek[week] ?: 0) < bar) week = week.minusWeeks(1)

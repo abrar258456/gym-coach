@@ -5,9 +5,11 @@ import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.company.gymme.navigation.LaunchRequests
 import com.company.gymme.navigation.LaunchTarget
 import com.company.gymme.navigation.RootNavHost
+import com.company.gymme.ui.theme.AccentStore
 import com.company.gymme.ui.theme.GymCoachTheme
 import com.company.gymme.workout.AppVisibility
 import dagger.hilt.android.AndroidEntryPoint
@@ -17,6 +19,7 @@ import javax.inject.Inject
 class MainActivity : AppCompatActivity() {
     @Inject lateinit var launchRequests: LaunchRequests
     @Inject lateinit var visibility: AppVisibility
+    @Inject lateinit var accents: AccentStore
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,7 +27,7 @@ class MainActivity : AppCompatActivity() {
         if (savedInstanceState == null) launchRequests.open(LaunchTarget.from(intent))
         enableEdgeToEdge()
         setContent {
-            GymCoachTheme {
+            GymCoachTheme(accent = accents.accent.collectAsStateWithLifecycle().value) {
                 RootNavHost()
             }
         }
